@@ -1,0 +1,16 @@
+{
+  "name": "Corduroy",
+  "short_name": "Corduroy",
+  "description": "Track your ski day, score it with Shred and race your crew on a hidden leaderboard.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#DAE6EF",
+  "theme_color": "#2A72B2",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

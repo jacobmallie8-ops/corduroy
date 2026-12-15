@@ -2,6 +2,14 @@
 <title>Corduroy</title>
 <meta name="theme-color" content="#2A72B2">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="icons/splash-750x1334.png">
 <meta name="apple-mobile-web-app-title" content="Corduroy">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Corduroy tracks your ski day, scores it with Shred and ranks your crew with a hidden leaderboard.">
@@ -467,6 +475,9 @@ body.login-open{overflow:hidden}
 .nearhit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--accent)}
 .nearhit b{display:block;font-family:var(--font-d)}.nearhit span{font-size:13px;color:var(--ink-2)}
 .ms.away{color:var(--accent);font-weight:600}
+
+.installhint{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--surface);box-shadow:0 12px 34px rgba(16,40,61,.22);border:1px solid var(--line);max-width:520px;margin:0 auto}
+.installhint>div{min-width:0;display:grid;gap:2px}.installhint b{font-family:var(--font-d)}.installhint span{font-size:14px;color:var(--ink-2)}.installhint .btn{flex:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
@@ -1529,8 +1540,9 @@ async function afterLogin(u){
     var hs=chk(await SB.from('ski_days').select('summary').order('day_date',{ascending:true}));
     CLOUDHIST=(hs||[]).map(function(x){return x.summary}).filter(function(x){return x&&x.id});
   }catch(e){console.warn(e)}
-  syncNav();showWelcome();
+  syncNav();showWelcome();syncLocalHist();
   if(S.screen==='history')renderHistory();if(S.screen==='groups')openGroups();
+  setTimeout(installHint,1500);
 }
 function showWelcome(){
   var w=$('#welcome');if(!w)return;
@@ -1542,7 +1554,7 @@ function showWelcome(){
 function goHome(){closeSheet();closePop();S.editing=false;show('onboard');goStep(0);renderAbility();renderGear();refreshOnboardReadouts();showWelcome()}
 function openAccount(){
   var h='<h2>Your account</h2><p class="note" style="margin-bottom:12px">Signed in as '+esc(prettyPhone(PHONE))+'. Your profile and ski days sync to your account and follow you to other devices.</p><label class="fieldlabel" for="acNick" style="margin-bottom:6px">Display name</label><input class="search" id="acNick" type="text" maxlength="20" autocomplete="off" value="'+esc(S.nick||'')+'" placeholder="Pick any name or nickname"><p class="note" style="margin-top:8px">Crew mates see this name on the leaderboard.</p><div class="arow" style="margin-top:14px"><button class="btn primary" type="button" id="acSave">Save</button><button class="btn ghost" type="button" id="sheetClose">Close</button></div>';
-  h+='<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><p class="note" style="margin-bottom:8px">Made a mistake in setup?</p><div class="arow"><button class="btn ghost sm" type="button" id="acHome">Start over from the beginning</button><button class="btn ghost sm" type="button" id="acOut">Sign out</button></div></div>';
+  h+=''+(isStandalone()?'':'<p class="note" style="margin-top:14px">'+(isIOS()?'Add Corduroy to your home screen: tap Share, then Add to Home Screen.':'Install Corduroy from your browser menu to open it like an app.')+'</p>')+'<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><p class="note" style="margin-bottom:8px">Made a mistake in setup?</p><div class="arow"><button class="btn ghost sm" type="button" id="acHome">Start over from the beginning</button><button class="btn ghost sm" type="button" id="acOut">Sign out</button></div></div>';
   openSheet(h);$('#sheetClose').onclick=closeSheet;$('#acHome').onclick=goHome;
   $('#acOut').onclick=async function(){closeSheet();closeGroup();await SB.auth.signOut();['profile','history','day','uid'].forEach(function(k){try{localStorage.removeItem('skiday.'+k)}catch(e){}});location.reload()};
   $('#acSave').onclick=function(){S.nick=($('#acNick').value||'').trim().slice(0,20);persist();syncNav();closeSheet();toast('Saved')};
@@ -1977,6 +1989,25 @@ function refreshGps(){
   el.innerHTML='<div class="gpsrow"><div><h2><i class="gdot g-'+GPS.state+'"></i>'+lab+'</h2><p class="note">Auto tracking is on'+(GPS.acc!=null?' · GPS within '+fElev(GPS.acc).replace(/ /,' '):'')+(GPS.logged?' · '+GPS.logged+(GPS.logged===1?' run':' runs')+' logged':'')+'</p></div><button class="btn ghost sm" type="button" id="gpsOff">Turn off</button></div><p class="note gpsfine">Keep Corduroy open on screen. Locking your phone pauses tracking in the web version.</p>';
   $('#gpsOff').onclick=function(){gpsStop()};
 }
+
+
+/* ---------- Install hint, offline sync, service worker ---------- */
+function isStandalone(){return window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}
+function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function installHint(){
+  if(isStandalone()||store.get('installSeen',false))return;
+  var el=document.createElement('div');el.className='installhint';el.setAttribute('role','status');
+  el.innerHTML='<div><b>Put Corduroy on your home screen</b><span>'+(isIOS()?'Tap the Share button, then Add to Home Screen. It opens full screen like an app.':'Open your browser menu and choose Install app or Add to Home screen.')+'</span></div><button type="button" class="btn ghost sm" aria-label="Dismiss">Got it</button>';
+  el.querySelector('button').onclick=function(){store.set('installSeen',true);el.remove()};
+  document.body.appendChild(el);
+}
+async function syncLocalHist(){
+  if(!CLOUD||!navigator.onLine)return;
+  store.get('history',[]).forEach(function(h){cloudSaveDay(h)});
+}
+window.addEventListener('online',function(){if(CLOUD){syncLocalHist();cloudSaveProfile();toast('Back online. Synced your days.')}});
+window.addEventListener('offline',function(){toast('No signal. Corduroy keeps logging and syncs later.')});
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 
 /* ---------- Init ---------- */
 function init(){
