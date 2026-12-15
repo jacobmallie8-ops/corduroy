@@ -1021,7 +1021,7 @@ function show(name){
 function pickResort(id){
   var rz=RESORTS.filter(function(r){return r.id===id})[0];
   if(S.resortId!==id||!S.day){R=rz;S.resortId=id;applySchemeVars();newDay()}else{R=rz}
-  show('day');refreshDay();startTick();cloudSaveProfile();
+  show('day');refreshDay();startTick();cloudSaveProfile();if(navigator.onLine)trailsLoad(rz);
 }
 function applySchemeVars(){var sc=SCHEMES[R.scheme],st=document.documentElement.style;sc.colors.forEach(function(c,i){st.setProperty('--lv'+(i+1),c)})}
 function chipHTML(){var g=GEAR[S.gear.type];return '<div class="gimg">'+gearSVG(S.gear.type,40)+'</div><div><b>'+abLabel(S.ability)+'</b><span>'+g.n+' · '+S.gear.length+' cm</span></div>'}
@@ -1967,6 +1967,57 @@ function findNear(btn){
   },{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
 }
 
+/* ---------- Real trail names ----------
+   Trail lines come from OpenStreetMap (free, ODbL). Where the resort publishes an
+   official run list, its names and colors win, because OpenStreetMap colors are
+   sometimes wrong. A GPS run gets the trail it stayed closest to the longest. */
+var TR={id:null,ways:null,official:null,status:'none',lat0:0,lng0:0};
+var OFFICIAL={breck:'trails/breck.json'};
+var OSM_LV={novice:'G',easy:'G',intermediate:'B',advanced:'K',expert:'DK',freeride:'DK',extreme:'DK'};
+var CODE_NAME={G:'green',B:'blue',K:'black',DK:'double black',P:'park'};
+function tnorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/four/g,'4').replace(/[^a-z0-9]/g,'')}
+function tXY(lat,lng){return[(lng-TR.lng0)*Math.cos(TR.lat0*Math.PI/180)*111320,(lat-TR.lat0)*110540]}
+function codeToLvl(c){if(!c)return 0;if(c==='P')return 5;if(R.scheme==='eu')return c==='G'?1:c==='B'?2:3;return{G:1,B:2,K:3,DK:4}[c]||0}
+function codeLabel(c){if(R.scheme==='eu')return{G:'blue',B:'red',K:'black',DK:'black',P:'park'}[c]||'';return CODE_NAME[c]||''}
+function tPrep(w){return w.map(function(x){var p=x.g.map(function(q){return tXY(q[0],q[1])}),xs=p.map(function(a){return a[0]}),ys=p.map(function(a){return a[1]});
+  return{n:x.n,d:x.d,p:p,x0:Math.min.apply(null,xs),x1:Math.max.apply(null,xs),y0:Math.min.apply(null,ys),y1:Math.max.apply(null,ys)}})}
+async function trailsLoad(rz){
+  if(!rz||rz.lat==null)return;
+  if(TR.id===rz.id&&(TR.status==='ready'||TR.status==='loading'))return;
+  TR={id:rz.id,ways:null,official:null,status:'loading',lat0:rz.lat,lng0:rz.lng};refreshGps();
+  var me=TR;
+  if(OFFICIAL[rz.id]){try{me.official=(await (await fetch(OFFICIAL[rz.id])).json()).trails}catch(e){}}
+  var key='skiday.pistes.'+rz.id,c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
+  if(c&&c.w&&Date.now()-c.t<30*864e5){if(TR!==me)return;me.ways=tPrep(c.w);me.status=c.w.length?'ready':'none';refreshGps();return}
+  var q='[out:json][timeout:40];way["piste:type"="downhill"](around:9000,'+rz.lat+','+rz.lng+');out tags geom;';
+  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'],j=null;
+  for(var i=0;i<hosts.length&&!j;i++){try{var r=await fetch(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok)j=await r.json()}catch(e){}}
+  if(TR!==me)return;
+  if(!j){me.status=c&&c.w?'ready':'error';if(c&&c.w)me.ways=tPrep(c.w);refreshGps();return}
+  var w=(j.elements||[]).filter(function(e){return e.geometry&&e.geometry.length>1}).map(function(e){var t=e.tags||{};return{n:t.name||t['piste:name']||'',d:OSM_LV[t['piste:difficulty']]||'',g:e.geometry.map(function(p){return[+p.lat.toFixed(5),+p.lon.toFixed(5)]})}});
+  try{localStorage.setItem(key,JSON.stringify({t:Date.now(),w:w}))}catch(e){}
+  me.ways=tPrep(w);me.status=w.length?'ready':'none';refreshGps();
+}
+function dSeg(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=t<0?0:t>1?1:t;var x=ax+t*dx-px,y=ay+t*dy-py;return Math.sqrt(x*x+y*y)}
+function dWay(P,w){var m=1e9;for(var i=1;i<w.p.length;i++){var d=dSeg(P[0],P[1],w.p[i-1][0],w.p[i-1][1],w.p[i][0],w.p[i][1]);if(d<m)m=d}return m}
+function trailMatch(pts){
+  if(!TR.ways||!TR.ways.length||!pts||pts.length<4)return null;
+  var P=pts.map(function(q){return tXY(q[0],q[1])}),N=P.length,grp={},first={},M=45;
+  P.forEach(function(pt,i){
+    var best=null,bd=M;
+    for(var k=0;k<TR.ways.length;k++){var w=TR.ways[k];if(pt[0]<w.x0-M||pt[0]>w.x1+M||pt[1]<w.y0-M||pt[1]>w.y1+M)continue;var d=dWay(pt,w);if(d<bd){bd=d;best=w}}
+    if(best){var key=best.n?tnorm(best.n):'_'+best.d;(grp[key]=grp[key]||{w:best,c:0}).c++;if(first[key]==null)first[key]=i}
+  });
+  var ks=Object.keys(grp).sort(function(a,b){return grp[b].c-grp[a].c});
+  if(!ks.length||grp[ks[0]].c/N<.3)return null;
+  var named=ks.filter(function(k){return k[0]!=='_'&&grp[k].c/N>=.25}).sort(function(a,b){return first[a]-first[b]}).slice(0,2);
+  var main=named.slice().sort(function(a,b){return grp[b].c-grp[a].c})[0];
+  function disp(k){var o=TR.official&&TR.official[k];return o?o[0]:grp[k].w.n}
+  function code(k){var o=TR.official&&TR.official[k];return o?o[1]:grp[k].w.d}
+  if(main){return{name:named.map(disp).join(' into '),code:code(main),src:TR.official&&TR.official[main]?'official':'osm',cover:Math.round(grp[main].c/N*100)}}
+  var u=grp[ks[0]].w;return u.d?{name:'',code:u.d,src:'osm',cover:Math.round(grp[ks[0]].c/N*100)}:null;
+}
+
 /* ---------- GPS auto tracking ----------
    Reads position about once a second while Corduroy is open. A run is a stretch of
    steady descent at skiing speed. The level is guessed from average steepness and
@@ -1986,6 +2037,7 @@ function gpsStart(){
   if(d.speed>1){setSpeed(1)}
   GPS.on=true;GPS.buf=[];GPS.state='wait';GPS.cand=null;GPS.run=null;GPS.noAlt=0;GPS.fixes=0;GPS.acc=null;
   GPS.watch=navigator.geolocation.watchPosition(gpsFix,gpsErr,{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  trailsLoad(R);
   gpsWake();refreshDay();
 }
 function gpsStop(silent){
@@ -2005,7 +2057,7 @@ function gpsFix(p){
   if(c.accuracy>50){GPS.state='wait';refreshGps();return}
   var s={t:t,lat:c.latitude,lng:c.longitude,alt:c.altitude};
   GPS.buf.push(s);while(GPS.buf.length&&GPS.buf[0].t<t-90000)GPS.buf.shift();
-  if(GPS.run){var lp=GPS.run.last;GPS.run.dist+=hav(lp,s);GPS.run.minAlt=Math.min(GPS.run.minAlt,s.alt);GPS.run.last=s;GPS.run.lastT=t}
+  if(GPS.run){var lp=GPS.run.last;GPS.run.dist+=hav(lp,s);GPS.run.minAlt=Math.min(GPS.run.minAlt,s.alt);GPS.run.last=s;GPS.run.lastT=t;if(t-GPS.run.ptT>=2000){GPS.run.pts.push([s.lat,s.lng]);GPS.run.ptT=t}}
   /* motion over the last 20 seconds */
   var w=null;for(var i=0;i<GPS.buf.length;i++){if(GPS.buf[i].t>=t-20000){w=GPS.buf[i];break}}
   var cand='still';
@@ -2018,7 +2070,7 @@ function gpsFix(p){
   var held=t-GPS.candT;
   if(S.day.active){GPS.state=cand==='run'?'run':cand==='lift'?'lift':'still';refreshGps();return}
   if(!GPS.run&&cand==='run'&&held>=12000){
-    var st=w||s;GPS.run={startT:st.t,startAlt:Math.max(st.alt,s.alt),minAlt:s.alt,dist:hav(st,s),last:s,lastT:t,lastRunT:t};
+    var st=w||s;GPS.run={startT:st.t,startAlt:Math.max(st.alt,s.alt),minAlt:s.alt,dist:hav(st,s),last:s,lastT:t,lastRunT:t,ptT:t,pts:GPS.buf.filter(function(b){return b.t>=st.t}).filter(function(b,i){return i%2===0}).map(function(b){return[b.lat,b.lng]})};
   }
   if(GPS.run){
     if(cand==='run')GPS.run.lastRunT=t;
@@ -2031,13 +2083,16 @@ function gpsEndRun(endT){
   var r=GPS.run;GPS.run=null;if(!r)return;
   var drop=r.startAlt-r.minAlt,min=(endT-r.startT)/60000,dist=Math.max(r.dist,drop*1.5);
   if(drop<25||min<.6)return;
-  var d=S.day,lvl=gpsLevel(drop/Math.max(dist,1)),st=gpsMin(r.startT),en=gpsMin(endT);
+  var d=S.day,lvl=gpsLevel(drop/Math.max(dist,1)),st=gpsMin(r.startT),en=gpsMin(endT),tm=null;
+  try{tm=trailMatch(r.pts)}catch(err){console.warn(err)}
+  if(tm&&codeToLvl(tm.code))lvl=codeToLvl(tm.code);
   if(d.lastEnd!=null&&st<d.lastEnd)st=d.lastEnd+.01;
   addGap(st);
-  var e=pushEv({kind:'run',lvl:lvl,name:shortName(lvl)+' run '+(runCount()+1),startMin:st,endMin:Math.max(st+.3,en),hr:0,distOv:Math.round(dist),dropOv:Math.round(drop),gps:true});
-  d.lastEnd=e.endMin;finalizeEvent(e);GPS.logged++;var gl=glogLoad();gl.runs.push({start:r.startT,end:endT,drop:Math.round(drop),dist:Math.round(dist),lvl:lvl});glogSave(true);refreshDay();
-  toast(e.name+' logged by GPS: '+fMS(e.endMin-e.startMin)+', '+fElev(drop)+' down. Tap Edit to change the color.');
+  var e=pushEv({kind:'run',lvl:lvl,name:(tm&&tm.name)||shortName(lvl)+' run '+(runCount()+1),startMin:st,endMin:Math.max(st+.3,en),hr:0,distOv:Math.round(dist),dropOv:Math.round(drop),gps:true,trail:tm&&tm.name||null,trailSrc:tm?tm.src:null});
+  d.lastEnd=e.endMin;finalizeEvent(e);GPS.logged++;var gl=glogLoad();gl.runs.push({start:r.startT,end:endT,drop:Math.round(drop),dist:Math.round(dist),lvl:lvl,trail:tm});glogSave(true);refreshDay();
+  toast(tm&&tm.name?e.name+', '+codeLabel(tm.code)+(tm.src==='official'?'':' (map color)')+': '+fMS(e.endMin-e.startMin)+', '+fElev(drop)+' down':e.name+' logged by GPS: '+fMS(e.endMin-e.startMin)+', '+fElev(drop)+' down. Tap Edit to change the color.');
 }
+function trailNote(){if(TR.id!==(R&&R.id))return '';if(TR.status==='loading')return 'Loading the trail map.';if(TR.status==='ready')return 'Runs get real trail names'+(TR.official?' and official colors':'')+'. Trail map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.';if(TR.status==='error')return 'Could not load the trail map, so runs get colors from steepness.';return 'No trail map for this mountain, so runs get colors from steepness.'}
 function refreshGps(){
   var el=$('#gpsCard');if(!el)return;
   if(!GPS.on){
@@ -2046,7 +2101,7 @@ function refreshGps(){
     $('#gpsOn').onclick=gpsStart;var gb=$('#gpsLog');if(gb)gb.onclick=glogExport;return;
   }
   var lab={wait:'Finding a GPS signal',run:'Skiing',lift:'Riding up',still:'Stopped'}[GPS.state]||'Tracking';
-  el.innerHTML='<div class="gpsrow"><div><h2><i class="gdot g-'+GPS.state+'"></i>'+lab+'</h2><p class="note">Auto tracking is on'+(GPS.acc!=null?' · GPS within '+fElev(GPS.acc).replace(/ /,' '):'')+(GPS.logged?' · '+GPS.logged+(GPS.logged===1?' run':' runs')+' logged':'')+'</p></div><button class="btn ghost sm" type="button" id="gpsOff">Turn off</button></div><p class="note gpsfine">Keep Corduroy open on screen. Locking your phone pauses tracking in the web version.</p><button class="lglink gpslog" type="button" id="gpsLog">Send today\'s GPS log</button>';
+  el.innerHTML='<div class="gpsrow"><div><h2><i class="gdot g-'+GPS.state+'"></i>'+lab+'</h2><p class="note">Auto tracking is on'+(GPS.acc!=null?' · GPS within '+fElev(GPS.acc).replace(/ /,' '):'')+(GPS.logged?' · '+GPS.logged+(GPS.logged===1?' run':' runs')+' logged':'')+'</p></div><button class="btn ghost sm" type="button" id="gpsOff">Turn off</button></div><p class="note gpsfine">'+trailNote()+' Keep Corduroy open on screen. Locking your phone pauses tracking in the web version.</p><button class="lglink gpslog" type="button" id="gpsLog">Send today\'s GPS log</button>';
   $('#gpsOff').onclick=function(){gpsStop()};$('#gpsLog').onclick=glogExport;
 }
 
@@ -2140,7 +2195,7 @@ function init(){
   $('#brandHome').onclick=goHome;
   restoreDay();
   initCloud();
-  window.__ski={S:S,pickResort:pickResort,get R(){return R}};
+  window.__ski={S:S,pickResort:pickResort,get R(){return R},trailMatch:trailMatch,trailsLoad:trailsLoad,get TR(){return TR}};
 }
 init();
 })();
