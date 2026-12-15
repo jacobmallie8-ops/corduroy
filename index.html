@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Corduroy">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Corduroy tracks your ski day, scores it with Shred and ranks your crew with a hidden leaderboard.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@400;500;600&display=swap">
@@ -478,6 +478,10 @@ body.login-open{overflow:hidden}
 
 .installhint{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--surface);box-shadow:0 12px 34px rgba(16,40,61,.22);border:1px solid var(--line);max-width:520px;margin:0 auto}
 .installhint>div{min-width:0;display:grid;gap:2px}.installhint b{font-family:var(--font-d)}.installhint span{font-size:14px;color:var(--ink-2)}.installhint .btn{flex:none}
+
+.lgbtn svg{margin-right:8px;flex:none}
+.lglink{background:none;border:0;color:var(--accent);font:600 15px var(--font-b);padding:8px;cursor:pointer;justify-self:center}
+.lglink:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
@@ -1481,47 +1485,95 @@ function navGo(go){
 /* sign in */
 function e164(v){var d=String(v||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d.length>=11&&d.length<=15?'+'+d:null}
 function prettyPhone(p){var d=String(p||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')return '('+d.slice(1,4)+') '+d.slice(4,7)+'-'+d.slice(7);return p?'+'+d:''}
+/* Sign in. Face ID (a passkey) is the main way in. A new account gets a hidden
+   random email and password that nobody sees, because Supabase only lets a
+   confirmed account hold a passkey. The two test phone numbers stay available. */
+var SYN_DOMAIN='users.corduroy.app';
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function pkErr(e){var m=String(e&&(e.message||e.name||e.code)||e||'');
+  if(/NotAllowed|cancel|abort|timed out|not allowed/i.test(m))return 'Face ID was cancelled. Try again when you are ready.';
+  if(/not_found|credential_not_found|no passkey/i.test(m))return 'No Corduroy account is saved on this device yet. Create one below.';
+  if(/passkey_disabled/i.test(m))return 'Face ID sign in is switched off right now.';
+  if(/WebAuthn|support/i.test(m))return 'This browser cannot use Face ID or passkeys. Try Safari or Chrome.';
+  if(/fetch|network/i.test(m))return 'No connection. Try again when you have signal.';
+  return 'That did not work. Try again.'}
 function showLogin(stage){
   var el=$('#login');el.hidden=false;document.body.classList.add('login-open');
   var h='<div class="lgcard"><div class="lgbrand">'+$('#brandHome').innerHTML+'</div>';
-  if(stage!=='code'){
-    h+='<h1>Sign in with your phone</h1><p class="sub">We text you a 6 digit code. No passwords, no email.</p><label class="fieldlabel" for="lgPhone">Phone number</label><input class="search lgin" id="lgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0100" value="'+esc(PHONE?prettyPhone(PHONE):'')+'"><button class="btn primary lgbtn" type="button" id="lgSend">Text me a code</button><p class="note lgfine">US numbers by default. Add a + and country code for other countries.</p>';
-  }else{
-    h+='<h1>Enter your code</h1><p class="sub">Sent to '+esc(prettyPhone(PHONE))+'.</p><label class="fieldlabel" for="lgCode">6 digit code</label><input class="search lgin lgcode" id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button class="btn primary lgbtn" type="button" id="lgVerify">Sign in</button><button class="btn ghost sm" type="button" id="lgBack">Use a different number</button>';
+  if(!stage||stage==='start'){
+    h+='<h1>Welcome to Corduroy</h1><p class="sub">Sign in with Face ID. No password, no email and no phone number.</p>'
+     +'<button class="btn primary lgbtn" type="button" id="lgPk">'+faceIc()+'Sign in with Face ID</button>'
+     +'<button class="btn soft lgbtn" type="button" id="lgNew">Create an account</button>'
+     +'<button class="lglink" type="button" id="lgTest">Use a test phone number</button>';
+  }else if(stage==='new'){
+    h+='<h1>Create your account</h1><p class="sub">Pick the name your crew will see. You can change it later.</p><label class="fieldlabel" for="lgName">Display name</label><input class="search lgin" id="lgName" type="text" maxlength="20" autocomplete="nickname" placeholder="Jake" value="'+esc(S.nick||'')+'">'
+     +'<button class="btn primary lgbtn" type="button" id="lgMake">Create account</button><button class="lglink" type="button" id="lgBack">Back</button>';
+  }else if(stage==='face'){
+    h+='<h1>Turn on Face ID</h1><p class="sub">Your account is ready. Save it to Face ID so you can sign in on this phone with one look. Your phone keeps it in iCloud Keychain, so it follows you to a new iPhone.</p>'
+     +'<button class="btn primary lgbtn" type="button" id="lgReg">'+faceIc()+'Turn on Face ID</button><button class="lglink" type="button" id="lgSkip">Not now</button>';
+  }else if(stage==='phone'){
+    h+='<h1>Test phone number</h1><p class="sub">For testing only. Real texts are off, so only the two test numbers work.</p><label class="fieldlabel" for="lgPhone">Phone number</label><input class="search lgin" id="lgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0100" value="'+esc(PHONE?prettyPhone(PHONE):'')+'"><button class="btn primary lgbtn" type="button" id="lgSend">Get a code</button><button class="lglink" type="button" id="lgBack">Back</button>';
+  }else if(stage==='code'){
+    h+='<h1>Enter your code</h1><p class="sub">For '+esc(prettyPhone(PHONE))+'.</p><label class="fieldlabel" for="lgCode">6 digit code</label><input class="search lgin lgcode" id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button class="btn primary lgbtn" type="button" id="lgVerify">Sign in</button><button class="lglink" type="button" id="lgBack">Use a different number</button>';
   }
   h+='<p class="lgerr" id="lgErr" role="alert"></p></div>';
   el.innerHTML=h;
-  var err=function(t){$('#lgErr').textContent=t};
-  if(stage!=='code'){
+  var err=function(t){$('#lgErr').textContent=t||''};
+  var busy=function(b,on,txt){b.disabled=on;if(txt!=null)b.lastChild.textContent=txt};
+  var on=function(id,fn){var x=$(id);if(x)x.onclick=fn};
+  on('#lgBack',function(){showLogin(stage==='code'?'phone':'start')});
+  on('#lgTest',function(){showLogin('phone')});
+  on('#lgNew',function(){showLogin('new')});
+  on('#lgPk',async function(){
+    var b=$('#lgPk');err('');busy(b,true,'Waiting for Face ID');
+    try{var r=await SB.auth.signInWithPasskey();if(r.error)throw r.error;hideLogin();await afterLogin(r.data.user||(r.data.session&&r.data.session.user))}
+    catch(e){console.warn(e);busy(b,false,'Sign in with Face ID');err(pkErr(e))}
+  });
+  on('#lgMake',async function(){
+    var nm=($('#lgName').value||'').trim().slice(0,20);if(!nm){err('Add a display name');return}
+    var b=$('#lgMake');err('');b.disabled=true;b.textContent='Creating your account';
+    try{
+      var r=await SB.auth.signUp({email:'skier-'+rnd(8)+'@'+SYN_DOMAIN,password:rnd(24),options:{data:{nick:nm,hidden_login:true}}});
+      if(r.error)throw r.error;if(!r.data.session)throw new Error('no_session');
+      S.nick=nm;persist();showLogin('face');
+    }catch(e){console.warn(e);b.disabled=false;b.textContent='Create account';err(/no_session/.test(String(e&&e.message))?'Account sign up needs a settings change on our side. Tell Claude.':/rate/i.test(String(e&&e.message))?'Too many new accounts from here. Try again in a bit.':pkErr(e))}
+  });
+  on('#lgReg',async function(){
+    var b=$('#lgReg');err('');busy(b,true,'Waiting for Face ID');
+    try{var r=await SB.auth.registerPasskey();if(r.error)throw r.error;var s=await SB.auth.getSession();hideLogin();await afterLogin(s.data.session.user);toast('Face ID is on. Sign in with one look next time.')}
+    catch(e){console.warn(e);busy(b,false,'Turn on Face ID');err(pkErr(e))}
+  });
+  on('#lgSkip',async function(){var s=await SB.auth.getSession();hideLogin();if(s.data.session)await afterLogin(s.data.session.user);toast('Turn on Face ID later from Account, or you will not be able to sign back in.')});
+  if(stage==='phone'){
     var go=async function(){
       var p=e164($('#lgPhone').value);if(!p){err('Enter a full phone number');return}
       var b=$('#lgSend');b.disabled=true;b.textContent='Sending';
       var r=await SB.auth.signInWithOtp({phone:p});
-      if(r.error){b.disabled=false;b.textContent='Text me a code';err(/rate|seconds/i.test(r.error.message)?'Wait a minute before asking for another code':'Could not send a code. Check the number and try again.');console.warn(r.error);return}
+      if(r.error){b.disabled=false;b.textContent='Get a code';err('Only the two test numbers work right now.');console.warn(r.error);return}
       PHONE=p;showLogin('code');
     };
     $('#lgSend').onclick=go;$('#lgPhone').onkeydown=function(e){if(e.key==='Enter')go()};
-    setTimeout(function(){try{$('#lgPhone').focus()}catch(e){}},50);
-  }else{
+  }
+  if(stage==='code'){
     var ver=async function(){
       var t=($('#lgCode').value||'').replace(/\D/g,'');if(t.length!==6){err('Codes have 6 digits');return}
       var b=$('#lgVerify');b.disabled=true;b.textContent='Checking';
       var r=await SB.auth.verifyOtp({phone:PHONE,token:t,type:'sms'});
-      if(r.error){b.disabled=false;b.textContent='Sign in';err(/expired/i.test(r.error.message)?'That code expired. Go back and request a new one.':'That code did not work. Check it and try again.');console.warn(r.error);return}
+      if(r.error){b.disabled=false;b.textContent='Sign in';err('That code did not work.');console.warn(r.error);return}
       hideLogin();await afterLogin(r.data.user);
     };
     $('#lgVerify').onclick=ver;$('#lgCode').oninput=function(){if(this.value.replace(/\D/g,'').length===6)ver()};
-    $('#lgBack').onclick=function(){showLogin('phone')};
-    setTimeout(function(){try{$('#lgCode').focus()}catch(e){}},50);
   }
+  var f=$('#lgName')||$('#lgPhone')||$('#lgCode');if(f)setTimeout(function(){try{f.focus()}catch(e){}},50);
 }
+function faceIc(){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0"/></svg>'}
 function hideLogin(){var el=$('#login');el.hidden=true;el.innerHTML='';document.body.classList.remove('login-open')}
 async function initCloud(){
   if(!window.supabase){$('#login').hidden=false;$('#login').innerHTML='<div class="lgcard"><h1>Cannot connect</h1><p class="sub">Corduroy could not load. Check your connection and reload the page.</p></div>';return}
-  SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-  SB.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){CLOUD=false;UID=null;showLogin('phone')}});
+  SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}});
+  SB.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){CLOUD=false;UID=null;showLogin('start')}});
   var s=await SB.auth.getSession(),u=s&&s.data&&s.data.session&&s.data.session.user;
-  if(u)await afterLogin(u);else showLogin('phone');
+  if(u)await afterLogin(u);else showLogin('start');
 }
 async function afterLogin(u){
   UID=u.id;ME=u;PHONE=u.phone?'+'+String(u.phone).replace(/\D/g,''):PHONE;CLOUD=true;CANW=true;
@@ -1553,9 +1605,12 @@ function showWelcome(){
 }
 function goHome(){closeSheet();closePop();S.editing=false;show('onboard');goStep(0);renderAbility();renderGear();refreshOnboardReadouts();showWelcome()}
 function openAccount(){
-  var h='<h2>Your account</h2><p class="note" style="margin-bottom:12px">Signed in as '+esc(prettyPhone(PHONE))+'. Your profile and ski days sync to your account and follow you to other devices.</p><label class="fieldlabel" for="acNick" style="margin-bottom:6px">Display name</label><input class="search" id="acNick" type="text" maxlength="20" autocomplete="off" value="'+esc(S.nick||'')+'" placeholder="Pick any name or nickname"><p class="note" style="margin-top:8px">Crew mates see this name on the leaderboard.</p><div class="arow" style="margin-top:14px"><button class="btn primary" type="button" id="acSave">Save</button><button class="btn ghost" type="button" id="sheetClose">Close</button></div>';
-  h+=''+(isStandalone()?'':'<p class="note" style="margin-top:14px">'+(isIOS()?'Add Corduroy to your home screen: tap Share, then Add to Home Screen.':'Install Corduroy from your browser menu to open it like an app.')+'</p>')+'<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><p class="note" style="margin-bottom:8px">Made a mistake in setup?</p><div class="arow"><button class="btn ghost sm" type="button" id="acHome">Start over from the beginning</button><button class="btn ghost sm" type="button" id="acOut">Sign out</button></div></div>';
+  var h='<h2>Your account</h2><p class="note" style="margin-bottom:12px">'+(PHONE?'Signed in as '+esc(prettyPhone(PHONE))+'.':'Signed in.')+' Your profile and ski days sync to your account and follow you to other devices.</p><label class="fieldlabel" for="acNick" style="margin-bottom:6px">Display name</label><input class="search" id="acNick" type="text" maxlength="20" autocomplete="off" value="'+esc(S.nick||'')+'" placeholder="Pick any name or nickname"><p class="note" style="margin-top:8px">Crew mates see this name on the leaderboard.</p><div class="arow" style="margin-top:14px"><button class="btn primary" type="button" id="acSave">Save</button><button class="btn ghost" type="button" id="sheetClose">Close</button></div>';
+  h+=''+(isStandalone()?'':'<p class="note" style="margin-top:14px">'+(isIOS()?'Add Corduroy to your home screen: tap Share, then Add to Home Screen.':'Install Corduroy from your browser menu to open it like an app.')+'</p>')+'<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><p class="note" id="acPkSt" style="margin-bottom:8px">Checking Face ID</p><button class="btn soft sm" type="button" id="acPk">Turn on Face ID</button></div><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><p class="note" style="margin-bottom:8px">Made a mistake in setup?</p><div class="arow"><button class="btn ghost sm" type="button" id="acHome">Start over from the beginning</button><button class="btn ghost sm" type="button" id="acOut">Sign out</button></div></div>';
   openSheet(h);$('#sheetClose').onclick=closeSheet;$('#acHome').onclick=goHome;
+  var pk=$('#acPk');
+  if(pk&&SB.auth.passkey){SB.auth.passkey.list().then(function(r){var n=(r&&r.data&&(r.data.passkeys||r.data).length)||0;var st=$('#acPkSt');if(st)st.textContent=n?'Face ID sign in is on for this account.':'Face ID is not set up yet. Without it you cannot sign back in after signing out.';pk.textContent=n?'Add Face ID on another device':'Turn on Face ID'}).catch(function(){})}
+  if(pk)pk.onclick=async function(){pk.disabled=true;try{var r=await SB.auth.registerPasskey();if(r.error)throw r.error;closeSheet();toast('Face ID is on for this account')}catch(e){console.warn(e);toast(pkErr(e))}pk.disabled=false};
   $('#acOut').onclick=async function(){closeSheet();closeGroup();await SB.auth.signOut();['profile','history','day','uid'].forEach(function(k){try{localStorage.removeItem('skiday.'+k)}catch(e){}});location.reload()};
   $('#acSave').onclick=function(){S.nick=($('#acNick').value||'').trim().slice(0,20);persist();syncNav();closeSheet();toast('Saved')};
 }
