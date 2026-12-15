@@ -109,6 +109,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .ob-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
 .search{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit}
 .mlist{display:grid;gap:10px;max-height:330px;overflow:auto;padding:2px 2px 4px}
+.marea{display:flex;margin:10px 0}.marea button{flex:1}
 .mcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 14px 10px 10px;border-radius:18px;border:2px solid var(--line);background:var(--surface-2);transition:border-color .2s,transform .2s}
 .mcard:hover{border-color:var(--accent);transform:translateY(-2px)}
 .mcard svg.sky{flex:none;width:96px;height:56px;border-radius:12px}
@@ -520,7 +521,7 @@ body.login-open{overflow:hidden}
             <p class="eyebrow" data-eyebrow>Step 5 of 5</p>
             <h1>Pick your mountain</h1>
             <p class="sub">Pick where you are skiing. You will log each run with a start and stop timer.</p>
-            <input class="search" id="mSearch" type="search" placeholder="Search mountains" aria-label="Search mountains">
+            <input class="search" id="mSearch" type="search" placeholder="Search 150 mountains" aria-label="Search mountains"><div class="seg marea" id="mArea" role="group" aria-label="Area"><button type="button" data-a="all" aria-pressed="true">All</button><button type="button" data-a="usa" aria-pressed="false">USA</button><button type="button" data-a="canada" aria-pressed="false">Canada</button><button type="button" data-a="europe" aria-pressed="false">Europe</button></div>
             <div class="mlist" id="mList"></div>
             <p class="note">Auto-detecting your mountain by location arrives in the phone app.</p>
           </div>
@@ -605,13 +606,172 @@ var RESORTS=[
         {name:'Gletscher Pendelbahn',type:'gondola',b:[-.52,.60],t:[-.46,.05],runs:3}],
  names:['Edelweiss Weg','Gletscher Piste','Alpenrose','Steinbock','Murmeli','Lärchenwald','Firn Express','Gemse','Silberhorn Run','Wintersonne','Bergfrieden','Kristall','Talabfahrt']}
 ];
+/* More mountains: [id, name, region, trail scheme, base m, top lift-served m, lat, lng]. Elevations are published resort figures, rounded. Michigan figures are approximate. */
+var MORE_RESORTS=[
+['aspen-snowmass','Aspen Snowmass','Colorado, USA','na',2473,3813,39.209,-106.950],
+['aspen-mountain','Aspen Mountain','Colorado, USA','na',2422,3418,39.186,-106.818],
+['aspen-highlands','Aspen Highlands','Colorado, USA','na',2451,3559,39.182,-106.856],
+['beaver-creek','Beaver Creek','Colorado, USA','na',2255,3488,39.604,-106.517],
+['keystone','Keystone','Colorado, USA','na',2829,3651,39.605,-105.954],
+['copper','Copper Mountain','Colorado, USA','na',2926,3753,39.502,-106.151],
+['abasin','Arapahoe Basin','Colorado, USA','na',3286,3978,39.642,-105.872],
+['winter-park','Winter Park','Colorado, USA','na',2743,3676,39.887,-105.763],
+['steamboat','Steamboat','Colorado, USA','na',2103,3221,40.457,-106.805],
+['telluride','Telluride','Colorado, USA','na',2659,4008,37.937,-107.812],
+['crested-butte','Crested Butte','Colorado, USA','na',2775,3707,38.900,-106.966],
+['loveland','Loveland','Colorado, USA','na',3292,3965,39.680,-105.898],
+['eldora','Eldora','Colorado, USA','na',2804,3231,39.938,-105.584],
+['purgatory','Purgatory','Colorado, USA','na',2682,3299,37.630,-107.814],
+['wolf-creek','Wolf Creek','Colorado, USA','na',3139,3628,37.472,-106.793],
+['monarch','Monarch Mountain','Colorado, USA','na',3289,3643,38.512,-106.332],
+['park-city','Park City','Utah, USA','na',2080,3049,40.651,-111.508],
+['deer-valley','Deer Valley','Utah, USA','na',2003,2917,40.624,-111.478],
+['alta','Alta','Utah, USA','na',2600,3216,40.588,-111.638],
+['snowbird','Snowbird','Utah, USA','na',2365,3353,40.581,-111.657],
+['brighton','Brighton','Utah, USA','na',2669,3200,40.598,-111.583],
+['solitude','Solitude','Utah, USA','na',2435,3059,40.620,-111.592],
+['snowbasin','Snowbasin','Utah, USA','na',1966,2850,41.216,-111.857],
+['powder-mountain','Powder Mountain','Utah, USA','na',2103,2872,41.380,-111.780],
+['sundance','Sundance','Utah, USA','na',1859,2515,40.393,-111.588],
+['brian-head','Brian Head','Utah, USA','na',2926,3353,37.702,-112.850],
+['jackson-hole','Jackson Hole','Wyoming, USA','na',1924,3185,43.587,-110.828],
+['grand-targhee','Grand Targhee','Wyoming, USA','na',2393,3048,43.788,-110.958],
+['big-sky','Big Sky','Montana, USA','na',2072,3403,45.284,-111.401],
+['whitefish','Whitefish Mountain','Montana, USA','na',1361,2078,48.484,-114.354],
+['bridger-bowl','Bridger Bowl','Montana, USA','na',1859,2652,45.817,-110.897],
+['sun-valley','Sun Valley','Idaho, USA','na',1753,2789,43.670,-114.367],
+['schweitzer','Schweitzer','Idaho, USA','na',1219,1951,48.368,-116.623],
+['palisades','Palisades Tahoe','California, USA','na',1890,2750,39.197,-120.235],
+['heavenly','Heavenly','California, USA','na',1902,3068,38.935,-119.940],
+['northstar','Northstar','California, USA','na',1929,2624,39.275,-120.121],
+['kirkwood','Kirkwood','California, USA','na',2377,2987,38.685,-120.065],
+['mammoth','Mammoth Mountain','California, USA','na',2424,3369,37.631,-119.033],
+['sugar-bowl','Sugar Bowl','California, USA','na',2098,2555,39.304,-120.334],
+['bear-mountain','Big Bear Mountain','California, USA','na',2073,2685,34.227,-116.860],
+['mt-rose','Mt. Rose','Nevada, USA','na',2499,2956,39.315,-119.885],
+['mt-bachelor','Mt. Bachelor','Oregon, USA','na',1738,2763,43.979,-121.688],
+['mt-hood-meadows','Mt. Hood Meadows','Oregon, USA','na',1378,2225,45.331,-121.665],
+['timberline','Timberline Lodge','Oregon, USA','na',1478,2603,45.331,-121.711],
+['crystal-wa','Crystal Mountain','Washington, USA','na',1341,2137,46.935,-121.475],
+['stevens-pass','Stevens Pass','Washington, USA','na',1238,1782,47.745,-121.089],
+['mt-baker','Mt. Baker','Washington, USA','na',1067,1551,48.857,-121.665],
+['taos','Taos Ski Valley','New Mexico, USA','na',2804,3804,36.596,-105.454],
+['snowbowl-az','Arizona Snowbowl','Arizona, USA','na',2804,3505,35.330,-111.710],
+['alyeska','Alyeska','Alaska, USA','na',76,838,60.970,-149.098],
+['stowe','Stowe','Vermont, USA','na',390,1105,44.530,-72.781],
+['killington','Killington','Vermont, USA','na',355,1293,43.620,-72.797],
+['sugarbush','Sugarbush','Vermont, USA','na',452,1245,44.136,-72.894],
+['jay-peak','Jay Peak','Vermont, USA','na',553,1209,44.938,-72.505],
+['okemo','Okemo','Vermont, USA','na',349,1019,43.402,-72.717],
+['mount-snow','Mount Snow','Vermont, USA','na',579,1097,42.960,-72.920],
+['stratton','Stratton','Vermont, USA','na',571,1181,43.113,-72.907],
+['smuggs','Smugglers’ Notch','Vermont, USA','na',314,1109,44.588,-72.790],
+['mad-river-glen','Mad River Glen','Vermont, USA','na',488,1109,44.202,-72.917],
+['loon','Loon Mountain','New Hampshire, USA','na',290,930,44.036,-71.621],
+['bretton-woods','Bretton Woods','New Hampshire, USA','na',457,945,44.258,-71.441],
+['cannon','Cannon Mountain','New Hampshire, USA','na',579,1244,44.156,-71.698],
+['waterville','Waterville Valley','New Hampshire, USA','na',605,1220,43.951,-71.528],
+['sugarloaf','Sugarloaf','Maine, USA','na',427,1291,45.031,-70.313],
+['sunday-river','Sunday River','Maine, USA','na',244,957,44.473,-70.857],
+['whiteface','Whiteface','New York, USA','na',372,1337,44.366,-73.903],
+['gore','Gore Mountain','New York, USA','na',457,1097,43.673,-74.006],
+['hunter','Hunter Mountain','New York, USA','na',488,975,42.203,-74.230],
+['windham','Windham Mountain','New York, USA','na',469,945,42.293,-74.257],
+['holiday-valley','Holiday Valley','New York, USA','na',457,686,42.263,-78.668],
+['seven-springs','Seven Springs','Pennsylvania, USA','na',683,913,40.023,-79.297],
+['snowshoe','Snowshoe','West Virginia, USA','na',1020,1478,38.409,-79.993],
+['boyne-mountain','Boyne Mountain','Michigan, USA','na',230,382,45.163,-84.931],
+['the-highlands','The Highlands','Michigan, USA','na',232,400,45.464,-84.927],
+['nubs-nob','Nub’s Nob','Michigan, USA','na',230,360,45.475,-84.912],
+['crystal-mi','Crystal Mountain','Michigan, USA','na',250,364,44.519,-85.995],
+['mt-bohemia','Mt. Bohemia','Michigan, USA','na',333,607,47.392,-88.020],
+['whistler','Whistler Blackcomb','British Columbia, Canada','na',675,2284,50.115,-122.949],
+['revelstoke','Revelstoke','British Columbia, Canada','na',512,2225,50.958,-118.163],
+['kicking-horse','Kicking Horse','British Columbia, Canada','na',1190,2450,51.297,-117.048],
+['fernie','Fernie','British Columbia, Canada','na',1068,2134,49.462,-115.087],
+['big-white','Big White','British Columbia, Canada','na',1508,2319,49.722,-118.929],
+['sun-peaks','Sun Peaks','British Columbia, Canada','na',1255,2152,50.882,-119.886],
+['red-mountain','RED Mountain','British Columbia, Canada','na',1185,2075,49.103,-117.819],
+['panorama','Panorama','British Columbia, Canada','na',1140,2365,50.460,-116.239],
+['banff-sunshine','Banff Sunshine','Alberta, Canada','na',1660,2730,51.078,-115.763],
+['lake-louise','Lake Louise','Alberta, Canada','na',1646,2637,51.442,-116.162],
+['norquay','Mt. Norquay','Alberta, Canada','na',1636,2133,51.204,-115.601],
+['marmot','Marmot Basin','Alberta, Canada','na',1698,2612,52.800,-118.084],
+['tremblant','Mont Tremblant','Quebec, Canada','na',265,875,46.210,-74.585],
+['mont-sainte-anne','Mont-Sainte-Anne','Quebec, Canada','na',175,800,47.075,-70.905],
+['le-massif','Le Massif de Charlevoix','Quebec, Canada','na',36,806,47.284,-70.573],
+['chamonix','Chamonix','Haute-Savoie, France','eu',1035,3275,45.924,6.870],
+['val-disere','Val d’Isère','Savoie, France','eu',1785,3456,45.448,6.980],
+['tignes','Tignes','Savoie, France','eu',1550,3456,45.468,6.906],
+['courchevel','Courchevel','Savoie, France','eu',1300,3230,45.415,6.634],
+['meribel','Méribel','Savoie, France','eu',1400,2952,45.396,6.566],
+['val-thorens','Val Thorens','Savoie, France','eu',1800,3230,45.298,6.580],
+['les-arcs','Les Arcs','Savoie, France','eu',1200,3226,45.572,6.803],
+['la-plagne','La Plagne','Savoie, France','eu',1250,3250,45.507,6.677],
+['alpe-dhuez','Alpe d’Huez','Isère, France','eu',1250,3330,45.092,6.069],
+['les-2-alpes','Les 2 Alpes','Isère, France','eu',1300,3600,45.008,6.123],
+['avoriaz','Avoriaz','Haute-Savoie, France','eu',1100,2466,46.191,6.772],
+['megeve','Megève','Haute-Savoie, France','eu',1113,2353,45.857,6.617],
+['la-clusaz','La Clusaz','Haute-Savoie, France','eu',1100,2600,45.904,6.424],
+['serre-chevalier','Serre Chevalier','Hautes-Alpes, France','eu',1200,2800,44.944,6.557],
+['verbier','Verbier','Valais, Switzerland','eu',821,3330,46.096,7.228],
+['saas-fee','Saas-Fee','Valais, Switzerland','eu',1800,3600,46.108,7.928],
+['crans-montana','Crans-Montana','Valais, Switzerland','eu',1500,3000,46.311,7.478],
+['st-moritz','St. Moritz','Graubünden, Switzerland','eu',1772,3303,46.498,9.839],
+['davos','Davos Klosters','Graubünden, Switzerland','eu',1124,2844,46.802,9.836],
+['laax','Laax','Graubünden, Switzerland','eu',1100,3018,46.839,9.256],
+['engelberg','Engelberg','Obwalden, Switzerland','eu',1050,3020,46.820,8.403],
+['jungfrau','Jungfrau Region','Bern, Switzerland','eu',943,2971,46.624,8.039],
+['andermatt','Andermatt','Uri, Switzerland','eu',1444,2961,46.634,8.594],
+['st-anton','St. Anton','Tyrol, Austria','eu',1304,2811,47.129,10.268],
+['lech-zurs','Lech Zürs','Vorarlberg, Austria','eu',1444,2811,47.208,10.142],
+['ischgl','Ischgl','Tyrol, Austria','eu',1377,2872,47.012,10.293],
+['kitzbuehel','Kitzbühel','Tyrol, Austria','eu',800,2000,47.446,12.392],
+['soelden','Sölden','Tyrol, Austria','eu',1350,3340,46.966,11.007],
+['obergurgl','Obergurgl-Hochgurgl','Tyrol, Austria','eu',1793,3082,46.871,11.027],
+['mayrhofen','Mayrhofen','Tyrol, Austria','eu',630,2500,47.167,11.864],
+['hintertux','Hintertux Glacier','Tyrol, Austria','eu',1500,3250,47.072,11.683],
+['stubai','Stubai Glacier','Tyrol, Austria','eu',1695,3210,46.993,11.118],
+['saalbach','Saalbach','Salzburg, Austria','eu',1003,2096,47.391,12.637],
+['zell-am-see','Zell am See','Salzburg, Austria','eu',757,2000,47.324,12.794],
+['bad-gastein','Bad Gastein','Salzburg, Austria','eu',860,2686,47.115,13.134],
+['cortina','Cortina d’Ampezzo','Veneto, Italy','eu',1224,2828,46.540,12.136],
+['val-gardena','Val Gardena','South Tyrol, Italy','eu',1236,2518,46.557,11.727],
+['alta-badia','Alta Badia','South Tyrol, Italy','eu',1324,2778,46.553,11.882],
+['cervinia','Cervinia','Aosta Valley, Italy','eu',2050,3480,45.934,7.630],
+['courmayeur','Courmayeur','Aosta Valley, Italy','eu',1224,2755,45.791,6.970],
+['livigno','Livigno','Lombardy, Italy','eu',1816,2797,46.538,10.136],
+['bormio','Bormio','Lombardy, Italy','eu',1225,3012,46.467,10.371],
+['madonna','Madonna di Campiglio','Trentino, Italy','eu',1550,2504,46.230,10.826],
+['sestriere','Sestriere','Piedmont, Italy','eu',1350,2823,44.958,6.879],
+['garmisch','Garmisch-Partenkirchen','Bavaria, Germany','eu',708,2720,47.492,11.096],
+['grandvalira','Grandvalira','Andorra','eu',1710,2640,42.567,1.667],
+['baqueira','Baqueira-Beret','Catalonia, Spain','eu',1500,2610,42.700,0.932],
+['sierra-nevada','Sierra Nevada','Andalusia, Spain','eu',2100,3300,37.093,-3.398],
+['are','Åre','Jämtland, Sweden','eu',380,1274,63.399,13.081],
+['hemsedal','Hemsedal','Viken, Norway','eu',640,1450,60.863,8.555],
+['trysil','Trysil','Innlandet, Norway','eu',447,1132,61.315,12.264]
+];
+
+(function(){
+  var LL={breck:[39.480,-106.067],vail:[39.640,-106.374],zermatt:[46.024,7.749]};
+  RESORTS.forEach(function(r){var p=LL[r.id];if(p){r.lat=p[0];r.lng=p[1]}});
+  function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  MORE_RESORTS.forEach(function(a){
+    var h=hs(a[0]),rnd=function(){h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296},vert=a[5]-a[4];
+    var bumps=[0,1,2,3].map(function(){return{u:-.7+1.4*rnd(),v:-.85+1.1*rnd(),su:.12+.24*rnd(),sv:.1+.2*rnd(),a:(rnd()<.8?1:-.6)*vert*(.08+.14*rnd())}});
+    RESORTS.push({id:a[0],name:a[1],region:a[2],scheme:a[3],baseM:a[4],summitM:a[5],lat:a[6],lng:a[7],spanM:Math.round(Math.min(8000,Math.max(1500,vert*5.5))),vexag:vert<500?3:2.2,seed:1+hs(a[0])%97,rough:Math.round(vert*.03+8),ridge:Math.round(vert*.15),skirt:Math.round(vert*.13),tree:.45,profile:1,bumps:bumps,village:{u:0,v:.84},lifts:[],names:[]});
+  });
+})();
+function areaOf(r){return /USA$/.test(r.region)?'usa':/Canada$/.test(r.region)?'canada':'europe'}
+
 /* Photos from Wikimedia Commons, shown with their credit lines */
 var PHOTOS={
  breck:{src:'photos/breckenridge.jpg',by:'Ahodges7 via Wikimedia Commons',lic:'CC BY-SA 3.0'},
  vail:{src:'photos/vail.jpg',by:'Zach Dischner via Wikimedia Commons',lic:'CC BY 2.0'},
  zermatt:{src:'photos/zermatt.jpg',by:'Zermatt photos via Wikimedia Commons',lic:'CC BY-SA 3.0'}
 };
-var SOON=[['Whistler Blackcomb','British Columbia, Canada'],['Banff Sunshine','Alberta, Canada'],['Les Trois Vallées','Savoie, France'],['Park City','Utah, USA'],['Jackson Hole','Wyoming, USA'],['Stowe','Vermont, USA'],['St. Anton','Tyrol, Austria'],['Verbier','Valais, Switzerland'],['Niseko','Hokkaido, Japan']];
+var SOON=[];
 var SCHEMES={
  na:{colors:['#2FA36B','#2D7FD6','#1C2631','#0B0F14','#EC8A64'],hex:[0x2FA36B,0x2D7FD6,0x1C2631,0x0B0F14,0xEC8A64],names:['Green','Blue','Black','Double black','Terrain park'],show:[1,2,3,4,5]},
  eu:{colors:['#2D7FD6','#D9473F','#1C2631','#1C2631','#EC8A64'],hex:[0x2D7FD6,0xD9473F,0x1C2631,0x1C2631],names:['Blue, easy','Red, intermediate','Black, difficult','Black, difficult','Terrain park'],show:[1,2,3,5]}
@@ -776,8 +936,9 @@ function renderGear(){
   $('#bootNote').textContent=BN[S.gear.boot]||'';
 }
 function renderMountains(){
-  var q=($('#mSearch').value||'').trim().toLowerCase(),html='',vis=0;
-  RESORTS.forEach(function(r){if(q&&(r.name+' '+r.region).toLowerCase().indexOf(q)<0)return;vis++;
+  var q=($('#mSearch').value||'').trim().toLowerCase(),html='',vis=0,ar=S.area||'all';
+  var fold=function(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};q=fold(q);
+  RESORTS.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(r){if(ar!=='all'&&areaOf(r)!==ar)return;if(q&&fold(r.name+' '+r.region).indexOf(q)<0)return;vis++;
     var ph=PHOTOS[r.id],pic=ph?'<img class="ph" src="'+ph.src+'" alt="'+esc(r.name)+'" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb="">':skyline(r);
     html+='<button type="button" class="mcard" data-id="'+r.id+'">'+pic+'<div class="mt"><b>'+r.name+'</b><span class="ms">'+r.region+'</span><br><span class="ms">'+fElev(r.baseM)+' to '+fElev(r.summitM)+' · <span class="nw">'+fElev(r.summitM-r.baseM)+' vertical</span></span>'+(ph?'<span class="cr">Photo: '+esc(ph.by)+', '+esc(ph.lic)+'</span>':'')+'</div></button>'});
   var soon=SOON.filter(function(s){return !q||(s[0]+' '+s[1]).toLowerCase().indexOf(q)>=0});
@@ -809,6 +970,7 @@ function bindOnboarding(){
   $('#obBack').onclick=function(){if(S.step>0)goStep(S.step-1)};
   $('#obNext').onclick=function(){if(S.editing&&S.step===3){S.editing=false;show('day');refreshDay();toast('Setup saved. New runs use your changes.');return}goStep(S.step+1)};
   $('#mSearch').oninput=renderMountains;
+  $$('#mArea button').forEach(function(b){b.onclick=function(){S.area=b.dataset.a;$$('#mArea button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderMountains();$('#mList').scrollTop=0}});
   $$('#unitSeg button').forEach(function(b){b.onclick=function(){S.units=b.dataset.u;persist();refreshOnboardReadouts();if(S.step===4)renderMountains();if(S.screen==='day')refreshDay();if(S.screen==='report')showReport(true)}});
 }
 
@@ -1467,11 +1629,11 @@ function createSheet(){
   var mode='individual',rid=S.resortId||RESORTS[0].id;
   var h='<h2>Start a crew</h2><div class="fields"><div><label for="gcName">Crew name</label><input class="search" id="gcName" type="text" maxlength="30" autocomplete="off" placeholder="Saturday crew"></div></div>';
   h+='<p class="fieldlabel" style="margin:14px 0 6px">How does the crew log?</p><div class="cards two" id="gcMode"><button type="button" class="opt" data-k="individual" aria-pressed="true"><b>Everyone logs</b><span class="d">Each skier times their own runs and posts their day.</span></button><button type="button" class="opt" data-k="captain" aria-pressed="false"><b>Ski captain</b><span class="d">You log the runs once and score the whole crew from them.</span></button></div>';
-  h+='<p class="fieldlabel" style="margin:14px 0 6px">Mountain</p><div class="seg" id="gcRz" style="display:flex;flex-wrap:wrap">'+RESORTS.map(function(r){return '<button type="button" data-k="'+r.id+'" aria-pressed="'+(r.id===rid)+'">'+r.name+'</button>'}).join('')+'</div>';
+  h+='<p class="fieldlabel" style="margin:14px 0 6px">Mountain</p><select class="search" id="gcRz" aria-label="Mountain">'+RESORTS.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(r){return '<option value="'+r.id+'"'+(r.id===rid?' selected':'')+'>'+esc(r.name)+' · '+esc(r.region)+'</option>'}).join('')+'</select>';
   h+='<div class="arow" style="margin-top:16px"><button class="btn primary" type="button" id="gcGo">Create crew</button><button class="btn ghost" type="button" id="gcX">Cancel</button></div>';
   openSheet(h);
   $$('#gcMode .opt').forEach(function(b){b.onclick=function(){mode=b.dataset.k;$$('#gcMode .opt').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}});
-  $$('#gcRz button').forEach(function(b){b.onclick=function(){rid=b.dataset.k;$$('#gcRz button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}});
+  $('#gcRz').onchange=function(){rid=this.value};
   $('#gcX').onclick=closeSheet;
   $('#gcGo').onclick=async function(){
     var nm=($('#gcName').value||'').trim();if(!nm){toast('Give the crew a name');return}
