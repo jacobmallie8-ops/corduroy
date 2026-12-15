@@ -452,6 +452,21 @@ body.login-open{overflow:hidden}
 .lgbtn{width:100%;justify-content:center;margin-top:4px}
 .lgfine{margin:4px 0 0}
 .lgerr{margin:0;min-height:1.2em;color:#C2452D;font-weight:600;font-size:14px}
+
+.gpscard{padding:16px 18px}
+.gpsrow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.gpsrow>div{min-width:0}
+.gpsrow h2{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:17px}
+.gpsrow .btn{flex:none}
+.gpsfine{margin:8px 0 0}
+.gdot{width:10px;height:10px;border-radius:50%;background:var(--ink-3);flex:none}
+.gdot.g-run{background:#2FA36B;box-shadow:0 0 0 4px rgba(47,163,107,.2);animation:gpulse 1.6s ease-in-out infinite}
+.gdot.g-lift{background:#2D7FD6}.gdot.g-still{background:#E0AC3A}.gdot.g-wait{background:var(--ink-3)}
+@keyframes gpulse{50%{box-shadow:0 0 0 8px rgba(47,163,107,0)}}
+.nearbtn{width:100%;justify-content:center;margin:0 0 10px}
+.nearhit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--accent)}
+.nearhit b{display:block;font-family:var(--font-d)}.nearhit span{font-size:13px;color:var(--ink-2)}
+.ms.away{color:var(--accent);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
@@ -521,9 +536,8 @@ body.login-open{overflow:hidden}
             <p class="eyebrow" data-eyebrow>Step 5 of 5</p>
             <h1>Pick your mountain</h1>
             <p class="sub">Pick where you are skiing. You will log each run with a start and stop timer.</p>
-            <input class="search" id="mSearch" type="search" placeholder="Search 150 mountains" aria-label="Search mountains"><div class="seg marea" id="mArea" role="group" aria-label="Area"><button type="button" data-a="all" aria-pressed="true">All</button><button type="button" data-a="usa" aria-pressed="false">USA</button><button type="button" data-a="canada" aria-pressed="false">Canada</button><button type="button" data-a="europe" aria-pressed="false">Europe</button></div>
+            <input class="search" id="mSearch" type="search" placeholder="Search 150 mountains" aria-label="Search mountains"><div class="seg marea" id="mArea" role="group" aria-label="Area"><button type="button" data-a="all" aria-pressed="true">All</button><button type="button" data-a="usa" aria-pressed="false">USA</button><button type="button" data-a="canada" aria-pressed="false">Canada</button><button type="button" data-a="europe" aria-pressed="false">Europe</button></div><button class="btn soft sm nearbtn" type="button" id="mNear">Mountains near me</button>
             <div class="mlist" id="mList"></div>
-            <p class="note">Auto-detecting your mountain by location arrives in the phone app.</p>
           </div>
         </div>
         <div class="ob-nav"><button class="btn ghost" type="button" id="obBack">Back</button><button class="btn primary" type="button" id="obNext">Continue</button></div>
@@ -534,6 +548,7 @@ body.login-open{overflow:hidden}
       <div class="day-grid">
         <div class="stack">
           <div class="dayhead"><button class="chip" type="button" id="chip" aria-haspopup="dialog" aria-expanded="false"></button><span class="pill" id="resortPill"></span><div class="setup-pop" id="setupPop" hidden></div></div>
+          <div class="card gpscard" id="gpsCard"></div>
           <div class="card trk" id="trk"></div>
           <div class="card"><h2>Today's log</h2><div class="log" id="log"></div></div>
         </div>
@@ -938,13 +953,17 @@ function renderGear(){
 function renderMountains(){
   var q=($('#mSearch').value||'').trim().toLowerCase(),html='',vis=0,ar=S.area||'all';
   var fold=function(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};q=fold(q);
-  RESORTS.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(r){if(ar!=='all'&&areaOf(r)!==ar)return;if(q&&fold(r.name+' '+r.region).indexOf(q)<0)return;vis++;
+  var near=ar==='near'&&S.nearPos,list=RESORTS.slice();
+  if(near){list.forEach(function(r){r._d=hav(S.nearPos,r)});list.sort(function(a,b){return a._d-b._d});list=list.slice(0,20);
+    if(list[0]._d<25000&&!q)html+='<div class="nearhit"><div><b>You look to be at '+esc(list[0].name)+'</b><span>'+fAway(list[0]._d)+'</span></div><button class="btn primary sm" type="button" data-go="'+list[0].id+'">Start here</button></div>'}
+  else list.sort(function(a,b){return a.name.localeCompare(b.name)});
+  list.forEach(function(r){if(!near&&ar!=='all'&&areaOf(r)!==ar)return;if(q&&fold(r.name+' '+r.region).indexOf(q)<0)return;vis++;
     var ph=PHOTOS[r.id],pic=ph?'<img class="ph" src="'+ph.src+'" alt="'+esc(r.name)+'" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb="">':skyline(r);
-    html+='<button type="button" class="mcard" data-id="'+r.id+'">'+pic+'<div class="mt"><b>'+r.name+'</b><span class="ms">'+r.region+'</span><br><span class="ms">'+fElev(r.baseM)+' to '+fElev(r.summitM)+' · <span class="nw">'+fElev(r.summitM-r.baseM)+' vertical</span></span>'+(ph?'<span class="cr">Photo: '+esc(ph.by)+', '+esc(ph.lic)+'</span>':'')+'</div></button>'});
+    html+='<button type="button" class="mcard" data-id="'+r.id+'">'+pic+'<div class="mt"><b>'+r.name+'</b><span class="ms">'+r.region+'</span><br><span class="ms">'+fElev(r.baseM)+' to '+fElev(r.summitM)+' · <span class="nw">'+fElev(r.summitM-r.baseM)+' vertical</span></span>'+(near?'<br><span class="ms away">'+fAway(r._d)+'</span>':'')+(ph?'<span class="cr">Photo: '+esc(ph.by)+', '+esc(ph.lic)+'</span>':'')+'</div></button>'});
   var soon=SOON.filter(function(s){return !q||(s[0]+' '+s[1]).toLowerCase().indexOf(q)>=0});
   if(soon.length)html+='<div><p class="note" style="margin:4px 0 8px">More mountains on the way</p><div class="soonrow">'+soon.map(function(s){return '<span class="soon">'+s[0]+'</span>'}).join('')+'</div></div>';
   if(!vis&&!soon.length)html='<p class="empty">No mountains match that search yet.</p>';
-  $('#mList').innerHTML=html;$$('#mList .mcard').forEach(function(b){b.onclick=function(){pickResort(b.dataset.id)}});
+  $('#mList').innerHTML=html;$$('#mList .mcard').forEach(function(b){b.onclick=function(){pickResort(b.dataset.id)}});$$('#mList [data-go]').forEach(function(b){b.onclick=function(){pickResort(b.dataset.go)}});
 }
 function skyline(r){
   var f=makeElev(r),pts=[],n=48,lo=r.baseM-100,hi=r.summitM+300;
@@ -970,6 +989,7 @@ function bindOnboarding(){
   $('#obBack').onclick=function(){if(S.step>0)goStep(S.step-1)};
   $('#obNext').onclick=function(){if(S.editing&&S.step===3){S.editing=false;show('day');refreshDay();toast('Setup saved. New runs use your changes.');return}goStep(S.step+1)};
   $('#mSearch').oninput=renderMountains;
+  $('#mNear').onclick=function(){findNear(this)};
   $$('#mArea button').forEach(function(b){b.onclick=function(){S.area=b.dataset.a;$$('#mArea button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderMountains();$('#mList').scrollTop=0}});
   $$('#unitSeg button').forEach(function(b){b.onclick=function(){S.units=b.dataset.u;persist();refreshOnboardReadouts();if(S.step===4)renderMountains();if(S.screen==='day')refreshDay();if(S.screen==='report')showReport(true)}});
 }
@@ -999,7 +1019,7 @@ function ringSVG(pct,color,r,sw){var c=2*Math.PI*r;return '<svg viewBox="0 0 '+(
 
 function refreshDay(){
   $('#chip').innerHTML=chipHTML();$('#resortPill').textContent=R.name;
-  refreshTrk();refreshStats();refreshActions();refreshLog();
+  refreshTrk();refreshStats();refreshActions();refreshLog();refreshGps();saveDay();
 }
 function refreshTrk(){
   var d=S.day,a=d.active,sc=schemeOf(),h='',el=$('#trk');
@@ -1495,7 +1515,7 @@ async function initCloud(){
 async function afterLogin(u){
   UID=u.id;ME=u;PHONE=u.phone?'+'+String(u.phone).replace(/\D/g,''):PHONE;CLOUD=true;CANW=true;
   var lastUid=store.get('uid',null);
-  if(lastUid&&lastUid!==UID){['profile','history','day'].forEach(function(k){try{localStorage.removeItem('skiday.'+k)}catch(e){}})}
+  if(lastUid&&lastUid!==UID){['profile','history','day'].forEach(function(k){try{localStorage.removeItem('skiday.'+k)}catch(e){}});if(S.day){gpsStop(true);S.day=null;goHome()}}
   store.set('uid',UID);
   try{
     var hadLocal=!!store.get('profile',{}).height;
@@ -1851,6 +1871,113 @@ function renderHistory(){
   el.innerHTML=h;
 }
 
+/* ---------- Saved day: survives reloads ---------- */
+function saveDay(){if(!S.day||!R)return;store.set('day',{day:S.day,resortId:R.id,uid:S.uid||0,gps:GPS.on})}
+function restoreDay(){
+  var sv=store.get('day',null);if(!sv||!sv.day||!sv.resortId)return false;
+  if(new Date(sv.day.id).toDateString()!==new Date().toDateString()){try{localStorage.removeItem('skiday.day')}catch(e){}return false}
+  var rz=RESORTS.filter(function(r){return r.id===sv.resortId})[0];if(!rz)return false;
+  R=rz;S.resortId=rz.id;S.day=sv.day;S.uid=Math.max(S.uid||0,sv.uid||0);applySchemeVars();show('day');refreshDay();startTick();
+  if(sv.gps)setTimeout(function(){toast('Tap Turn on auto tracking to resume GPS')},600);
+  return true;
+}
+
+/* ---------- Distance helpers ---------- */
+function hav(a,b){var R6=6371000,t=Math.PI/180,dLa=(b.lat-a.lat)*t,dLo=(b.lng-a.lng)*t,x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dLo/2)*Math.sin(dLo/2);return 2*R6*Math.asin(Math.min(1,Math.sqrt(x)))}
+function fAway(m){return S.units==='metric'?(m<10000?(m/1000).toFixed(1):Math.round(m/1000))+' km away':(m<16093?(m/1609.344).toFixed(1):Math.round(m/1609.344))+' mi away'}
+
+/* ---------- Mountains near me ---------- */
+function findNear(btn){
+  if(!navigator.geolocation){toast('This browser cannot share your location');return}
+  if(btn){btn.disabled=true;btn.textContent='Finding you'}
+  navigator.geolocation.getCurrentPosition(function(p){
+    S.nearPos={lat:p.coords.latitude,lng:p.coords.longitude};S.area='near';
+    $$('#mArea button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    if(btn){btn.disabled=false;btn.textContent='Mountains near me'}
+    $('#mSearch').value='';renderMountains();$('#mList').scrollTop=0;
+  },function(e){
+    if(btn){btn.disabled=false;btn.textContent='Mountains near me'}
+    toast(e.code===1?'Location is off for this site. Allow it in your browser settings.':'Could not find your location. Try again outside.');
+  },{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+}
+
+/* ---------- GPS auto tracking ----------
+   Reads position about once a second while Corduroy is open. A run is a stretch of
+   steady descent at skiing speed. The level is guessed from average steepness and
+   can be changed afterwards with Edit. Lifts and breaks fill the gaps as with timers. */
+var GPS={on:false,watch:null,buf:[],state:'wait',cand:null,candT:0,run:null,acc:null,noAlt:0,fixes:0,lock:null,logged:0};
+function gpsMin(ts){var d=S.day;return d.t0+d.offset+(ts-d.baseReal)/60000*d.speed}
+function gpsLevel(g){if(R.scheme==='eu')return g<.13?1:g<.24?2:3;return g<.11?1:g<.19?2:g<.3?3:4}
+async function gpsWake(){try{if('wakeLock' in navigator&&!GPS.lock){GPS.lock=await navigator.wakeLock.request('screen');GPS.lock.addEventListener('release',function(){GPS.lock=null})}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(GPS.on&&document.visibilityState==='visible')gpsWake()});
+function gpsStart(){
+  if(!navigator.geolocation){toast('This browser cannot share your location');return}
+  var d=S.day;if(d.active){toast('Finish the current timer first');return}
+  if(d.speed>1){setSpeed(1)}
+  GPS.on=true;GPS.buf=[];GPS.state='wait';GPS.cand=null;GPS.run=null;GPS.noAlt=0;GPS.fixes=0;GPS.acc=null;
+  GPS.watch=navigator.geolocation.watchPosition(gpsFix,gpsErr,{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  gpsWake();refreshDay();
+}
+function gpsStop(silent){
+  if(GPS.watch!=null){try{navigator.geolocation.clearWatch(GPS.watch)}catch(e){}}
+  if(GPS.run)gpsEndRun(GPS.run.lastT);
+  GPS.watch=null;GPS.on=false;GPS.state='wait';
+  try{if(GPS.lock)GPS.lock.release()}catch(e){}GPS.lock=null;
+  if(!silent)refreshDay();
+}
+function gpsErr(e){
+  if(e.code===1){gpsStop(true);refreshDay();toast('Location is off for this site. Allow it in your browser settings to use auto tracking.')}
+  else{GPS.state='wait';refreshGps()}
+}
+function gpsFix(p){
+  var c=p.coords,t=p.timestamp||Date.now();GPS.fixes++;GPS.acc=c.accuracy;
+  if(c.altitude==null){GPS.noAlt++;if(GPS.noAlt>=8&&GPS.fixes===GPS.noAlt){gpsStop(true);refreshDay();toast('This browser is not sharing altitude, so auto tracking cannot tell up from down. Use the timer buttons.')}return}
+  if(c.accuracy>50){GPS.state='wait';refreshGps();return}
+  var s={t:t,lat:c.latitude,lng:c.longitude,alt:c.altitude};
+  GPS.buf.push(s);while(GPS.buf.length&&GPS.buf[0].t<t-90000)GPS.buf.shift();
+  if(GPS.run){var lp=GPS.run.last;GPS.run.dist+=hav(lp,s);GPS.run.minAlt=Math.min(GPS.run.minAlt,s.alt);GPS.run.last=s;GPS.run.lastT=t}
+  /* motion over the last 20 seconds */
+  var w=null;for(var i=0;i<GPS.buf.length;i++){if(GPS.buf[i].t>=t-20000){w=GPS.buf[i];break}}
+  var cand='still';
+  if(w&&t-w.t>=8000){
+    var dt=(t-w.t)/1000,vz=(s.alt-w.alt)/dt,hs=hav(w,s)/dt;
+    if(vz<-.45&&hs>2.2)cand='run';else if(vz>.3&&hs<9)cand='lift';else if(hs<.8)cand='still';else cand='move';
+  }
+  if(cand!==GPS.cand){GPS.cand=cand;GPS.candT=t}
+  var held=t-GPS.candT;
+  if(S.day.active){GPS.state=cand==='run'?'run':cand==='lift'?'lift':'still';refreshGps();return}
+  if(!GPS.run&&cand==='run'&&held>=12000){
+    var st=w||s;GPS.run={startT:st.t,startAlt:Math.max(st.alt,s.alt),minAlt:s.alt,dist:hav(st,s),last:s,lastT:t,lastRunT:t};
+  }
+  if(GPS.run){
+    if(cand==='run')GPS.run.lastRunT=t;
+    else if(t-GPS.run.lastRunT>=35000)gpsEndRun(GPS.run.lastRunT);
+  }
+  GPS.state=GPS.run?'run':cand==='lift'&&held>=12000?'lift':cand==='run'?'run':'still';
+  refreshGps();
+}
+function gpsEndRun(endT){
+  var r=GPS.run;GPS.run=null;if(!r)return;
+  var drop=r.startAlt-r.minAlt,min=(endT-r.startT)/60000,dist=Math.max(r.dist,drop*1.5);
+  if(drop<25||min<.6)return;
+  var d=S.day,lvl=gpsLevel(drop/Math.max(dist,1)),st=gpsMin(r.startT),en=gpsMin(endT);
+  if(d.lastEnd!=null&&st<d.lastEnd)st=d.lastEnd+.01;
+  addGap(st);
+  var e=pushEv({kind:'run',lvl:lvl,name:shortName(lvl)+' run '+(runCount()+1),startMin:st,endMin:Math.max(st+.3,en),hr:0,distOv:Math.round(dist),dropOv:Math.round(drop),gps:true});
+  d.lastEnd=e.endMin;finalizeEvent(e);GPS.logged++;refreshDay();
+  toast(e.name+' logged by GPS: '+fMS(e.endMin-e.startMin)+', '+fElev(drop)+' down. Tap Edit to change the color.');
+}
+function refreshGps(){
+  var el=$('#gpsCard');if(!el)return;
+  if(!GPS.on){
+    el.innerHTML='<div class="gpsrow"><div><h2>Auto tracking</h2><p class="note">Uses GPS to log each run on its own while Corduroy is open. You can still use the buttons below.</p></div><button class="btn primary sm" type="button" id="gpsOn">Turn on</button></div>';
+    $('#gpsOn').onclick=gpsStart;return;
+  }
+  var lab={wait:'Finding a GPS signal',run:'Skiing',lift:'Riding up',still:'Stopped'}[GPS.state]||'Tracking';
+  el.innerHTML='<div class="gpsrow"><div><h2><i class="gdot g-'+GPS.state+'"></i>'+lab+'</h2><p class="note">Auto tracking is on'+(GPS.acc!=null?' · GPS within '+fElev(GPS.acc).replace(/ /,' '):'')+(GPS.logged?' · '+GPS.logged+(GPS.logged===1?' run':' runs')+' logged':'')+'</p></div><button class="btn ghost sm" type="button" id="gpsOff">Turn off</button></div><p class="note gpsfine">Keep Corduroy open on screen. Locking your phone pauses tracking in the web version.</p>';
+  $('#gpsOff').onclick=function(){gpsStop()};
+}
+
 /* ---------- Init ---------- */
 function init(){
   bindOnboarding();renderAbility();renderGear();refreshOnboardReadouts();goStep(0);
@@ -1859,6 +1986,7 @@ function init(){
   syncPdfBtn();
   $$('#navrow button').forEach(function(b){b.onclick=function(){navGo(b.dataset.go)}});
   $('#brandHome').onclick=goHome;
+  restoreDay();
   initCloud();
   window.__ski={S:S,pickResort:pickResort,get R(){return R}};
 }
