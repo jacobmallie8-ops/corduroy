@@ -484,6 +484,13 @@ body.login-open{overflow:hidden}
 .lgbtn svg{margin-right:8px;flex:none}
 .lglink{background:none;border:0;color:var(--accent);font:600 15px var(--font-b);padding:8px;cursor:pointer;justify-self:center}
 .lglink:hover{text-decoration:underline}
+
+.tsug{display:grid;gap:4px;margin-top:6px;padding:6px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.tsug button{display:flex;align-items:center;gap:10px;padding:10px 10px;border:0;border-radius:12px;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.tsug button:hover,.tsug button:focus-visible{background:var(--surface-2)}
+.tsug .tn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsug small{color:var(--ink-3);font-size:13px;flex:none}
+.tsug .tq{width:18px;text-align:center;color:var(--ink-3);font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
@@ -908,7 +915,7 @@ function startRun(lvl){var d=S.day;if(d.active)return;d.active={kind:'run',lvl:l
 function stopRun(){
   var d=S.day,a=d.active;if(!a||a.kind!=='run')return;var end=nowMin();
   if(end-a.startMin<.1){d.active=null;refreshDay();toast('Run was too short to log');return}
-  var nm=($('#runName').value||'').trim(),hr=parseInt($('#hrIn').value,10)||0;if(hr<60||hr>220)hr=0;
+  var nm=(($('#runName')||{}).value||a.name||'').trim(),hr=parseInt($('#hrIn').value,10)||0;if(hr<60||hr>220)hr=0;
   addGap(a.startMin);
   var e=pushEv({kind:'run',lvl:a.lvl,name:nm||shortName(a.lvl)+' run '+(runCount()+1),startMin:a.startMin,endMin:end,hr:hr});
   d.lastEnd=end;d.active=null;finalizeEvent(e);refreshDay();toast(e.name+' logged: '+fMS(end-a.startMin));
@@ -1036,7 +1043,7 @@ function ringSVG(pct,color,r,sw){var c=2*Math.PI*r;return '<svg viewBox="0 0 '+(
 
 function refreshDay(){
   $('#chip').innerHTML=chipHTML();$('#resortPill').textContent=R.name;
-  refreshTrk();refreshStats();refreshActions();refreshLog();refreshGps();saveDay();
+  refreshTrk();wireTrailPickers();refreshStats();refreshActions();refreshLog();refreshGps();saveDay();
 }
 function refreshTrk(){
   var d=S.day,a=d.active,sc=schemeOf(),h='',el=$('#trk');
@@ -1049,7 +1056,7 @@ function refreshTrk(){
     h+='<div id="brkRow" class="breaks" style="margin-top:10px" hidden><button class="btn ghost sm" type="button" data-b="Quick rest" data-m="10">Rest 10 min</button><button class="btn ghost sm" type="button" data-b="Cocoa break" data-m="20">Cocoa 20 min</button><button class="btn ghost sm" type="button" data-b="Lunch" data-m="45">Lunch 45 min</button><button class="btn warm sm" type="button" id="timedBrk">Start a timer</button></div>';
   }else if(a.kind==='run'){
     h+='<div class="runhead">'+glyph(a.lvl,44)+'<div><b>'+sc.names[a.lvl-1]+'</b><span><i class="live"></i>Run in progress</span></div></div><div class="bigtimer" id="timer">0:00</div>';
-    h+='<div class="fields"><div><label for="runName">Run name (optional)</label><input class="search" id="runName" type="text" maxlength="40" autocomplete="off" placeholder="Name this run"></div><div><label for="hrIn">Average heart rate (optional)</label><input class="search" id="hrIn" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="bpm, from your watch"></div></div>';
+    h+='<div class="fields"><div><label for="runName">Trail (optional)</label><input class="search" id="runName" type="text" maxlength="40" autocomplete="off" placeholder="Name this run"></div><div><label for="hrIn">Average heart rate (optional)</label><input class="search" id="hrIn" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="bpm, from your watch"></div></div>';
     h+='<div class="arow"><button class="btn primary" type="button" id="stopBtn">Finish run</button><button class="btn ghost" type="button" id="cancelBtn">Cancel</button></div>';
   }else{
     h+='<div class="runhead"><div class="brkicon">'+'<svg width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M14 9h1.5a2 2 0 0 1 0 4H14M7 3v2M10 3v2"/></svg></div><div><b>Break</b><span><i class="live"></i>Timer running</span></div></div><div class="bigtimer" id="timer">0:00</div><div class="arow"><button class="btn primary" type="button" id="endBrk">End break</button><button class="btn ghost" type="button" id="cancelBtn">Cancel</button></div>';
@@ -1111,14 +1118,15 @@ function runSheet(id){
   var e=id?d.events.filter(function(x){return x.id===id})[0]:null;
   sheetLvl=e?e.lvl:(sc.show.indexOf(2)>=0?2:1);
   var mins=e?Math.round((e.endMin-e.startMin)*10)/10:7;
-  var h='<h2>'+(e?'Edit run':'Add a run')+'</h2><p class="note" style="margin-bottom:12px">Pick the trail color and how long the run took. Everything else is optional.</p>';
+  var h='<h2>'+(e?'Edit run':'Add a run')+'</h2><p class="note" style="margin-bottom:12px">'+(trailList().length?'Type the trail name and its color fills in, or pick a color yourself. ':'Pick the trail color and how long the run took. ')+'Everything else is optional.</p>';
   h+='<div class="lvbtns" id="shLv">'+sc.show.map(function(l){return '<button type="button" class="lvb" data-l="'+l+'" aria-pressed="'+(l===sheetLvl)+'">'+glyph(l,28)+'<div><b>'+sc.names[l-1]+'</b></div></button>'}).join('')+'</div>';
-  h+='<div class="fields"><div><label for="shName">Run name</label><input class="search" id="shName" type="text" maxlength="40" autocomplete="off" value="'+esc(e&&e.name||'')+'"></div>';
+  h+='<div class="fields"><div><label for="shName">Trail or run name</label><input class="search" id="shName" type="text" maxlength="40" autocomplete="off" value="'+esc(e&&e.name||'')+'"></div>';
   h+='<div class="fgrid"><div><label for="shMin">Minutes</label><input class="search" id="shMin" type="text" inputmode="decimal" autocomplete="off" value="'+mins+'"></div><div><label for="shHr">Avg heart rate</label><input class="search" id="shHr" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="bpm" value="'+(e&&e.hr>0?e.hr:'')+'"></div></div>';
   h+='<details class="exact"><summary>Know the exact numbers?</summary><div class="fgrid" style="margin-top:8px"><div><label for="shDist">Distance ('+dUnit()+')</label><input class="search" id="shDist" type="text" inputmode="decimal" autocomplete="off" value="'+(e&&e.distOv>0?dNum(e.distOv).toFixed(2):'')+'"></div><div><label for="shVert">Vertical ('+eUnit()+')</label><input class="search" id="shVert" type="text" inputmode="numeric" autocomplete="off" value="'+(e&&e.dropOv>0?Math.round(eNum(e.dropOv)):'')+'"></div></div></details></div>';
   h+='<div class="arow" style="margin-top:14px"><button class="btn primary" type="button" id="shSave">'+(e?'Save changes':'Add run')+'</button>'+(e?'<button class="btn ghost" type="button" id="shDel">Delete</button>':'')+'<button class="btn ghost" type="button" id="shCancel">Cancel</button></div>';
   openSheet(h);
   $$('#shLv .lvb').forEach(function(b){b.onclick=function(){sheetLvl=+b.dataset.l;$$('#shLv .lvb').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}});
+  attachTrailPicker($('#shName'),function(t){var l=codeToLvl(t.c);if(l){sheetLvl=l;$$('#shLv .lvb').forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.l===l))})}});
   $('#shCancel').onclick=closeSheet;
   if(e)$('#shDel').onclick=function(){d.events=d.events.filter(function(x){return x.id!==e.id});closeSheet();refreshDay();toast('Run deleted')};
   $('#shSave').onclick=function(){
@@ -1943,7 +1951,7 @@ function restoreDay(){
   var sv=store.get('day',null);if(!sv||!sv.day||!sv.resortId)return false;
   if(new Date(sv.day.id).toDateString()!==new Date().toDateString()){try{localStorage.removeItem('skiday.day')}catch(e){}return false}
   var rz=RESORTS.filter(function(r){return r.id===sv.resortId})[0];if(!rz)return false;
-  R=rz;S.resortId=rz.id;S.day=sv.day;S.uid=Math.max(S.uid||0,sv.uid||0);applySchemeVars();show('day');refreshDay();startTick();
+  R=rz;S.resortId=rz.id;S.day=sv.day;S.uid=Math.max(S.uid||0,sv.uid||0);applySchemeVars();show('day');refreshDay();startTick();if(navigator.onLine)trailsLoad(rz);
   if(sv.gps)setTimeout(function(){toast('Tap Turn on auto tracking to resume GPS')},600);
   return true;
 }
@@ -1996,7 +2004,7 @@ async function trailsLoad(rz){
   if(!j){me.status=c&&c.w?'ready':'error';if(c&&c.w)me.ways=tPrep(c.w);refreshGps();return}
   var w=(j.elements||[]).filter(function(e){return e.geometry&&e.geometry.length>1}).map(function(e){var t=e.tags||{};return{n:t.name||t['piste:name']||'',d:OSM_LV[t['piste:difficulty']]||'',g:e.geometry.map(function(p){return[+p.lat.toFixed(5),+p.lon.toFixed(5)]})}});
   try{localStorage.setItem(key,JSON.stringify({t:Date.now(),w:w}))}catch(e){}
-  me.ways=tPrep(w);me.status=w.length?'ready':'none';refreshGps();
+  me.ways=tPrep(w);me.status=w.length?'ready':'none';refreshGps();var rn=$('#runName');if(rn&&trailList().length)rn.placeholder='Start typing a trail name';
 }
 function dSeg(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=t<0?0:t>1?1:t;var x=ax+t*dx-px,y=ay+t*dy-py;return Math.sqrt(x*x+y*y)}
 function dWay(P,w){var m=1e9;for(var i=1;i<w.p.length;i++){var d=dSeg(P[0],P[1],w.p[i-1][0],w.p[i-1][1],w.p[i][0],w.p[i][1]);if(d<m)m=d}return m}
@@ -2016,6 +2024,43 @@ function trailMatch(pts){
   function code(k){var o=TR.official&&TR.official[k];return o?o[1]:grp[k].w.d}
   if(main){return{name:named.map(disp).join(' into '),code:code(main),src:TR.official&&TR.official[main]?'official':'osm',cover:Math.round(grp[main].c/N*100)}}
   var u=grp[ks[0]].w;return u.d?{name:'',code:u.d,src:'osm',cover:Math.round(grp[ks[0]].c/N*100)}:null;
+}
+
+
+/* trail picker: type a few letters of a real trail, pick it, its color fills in */
+function trailList(){
+  if(!R||TR.id!==R.id)return[];
+  if(TR._list)return TR._list;
+  var m={};
+  if(TR.official){Object.keys(TR.official).forEach(function(k){var o=TR.official[k];if(o[1]&&o[1]!=='P'&&o[1]!=='?')m[k]={n:o[0],c:o[1]}})}
+  else if(TR.ways){TR.ways.forEach(function(w){if(!w.n)return;var k=tnorm(w.n);if(!m[k]||(!m[k].c&&w.d))m[k]={n:w.n,c:w.d||''}})}
+  var L=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.n.localeCompare(b.n)});
+  if(L.length)TR._list=L;return L;
+}
+function attachTrailPicker(inp,onPick){
+  if(!inp||inp._tp)return;inp._tp=true;
+  var box=document.createElement('div');box.className='tsug';box.hidden=true;box.setAttribute('role','listbox');inp.insertAdjacentElement('afterend',box);
+  if(trailList().length){inp.placeholder='Start typing a trail name';inp.setAttribute('autocomplete','off')}
+  function render(){
+    var L=trailList(),q=tnorm(inp.value);if(!L.length||!q){box.hidden=true;return}
+    var hits=L.filter(function(t){return tnorm(t.n).indexOf(q)>=0}).sort(function(a,b){return tnorm(a.n).indexOf(q)-tnorm(b.n).indexOf(q)||a.n.length-b.n.length}).slice(0,6);
+    if(!hits.length){box.hidden=true;return}
+    box.innerHTML=hits.map(function(t,i){var l=codeToLvl(t.c);return '<button type="button" role="option" data-i="'+i+'">'+(l?glyph(l,18):'<span class="tq">?</span>')+'<span class="tn">'+esc(t.n)+'</span><small>'+esc(codeLabel(t.c)||'color unknown')+'</small></button>'}).join('');
+    box.hidden=false;
+    $$('button',box).forEach(function(b){b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){var t=hits[+b.dataset.i];inp.value=t.n;box.hidden=true;onPick(t)}});
+  }
+  inp.addEventListener('input',render);
+  inp.addEventListener('focus',render);
+  inp.addEventListener('blur',function(){setTimeout(function(){box.hidden=true},180)});
+}
+function wireTrailPickers(){
+  var rn=$('#runName'),a=S.day&&S.day.active;if(!rn||!a||a.kind!=='run')return;
+  rn.value=a.name||'';rn.addEventListener('input',function(){a.name=rn.value;saveDay()});
+  attachTrailPicker(rn,function(t){
+    a.name=t.n;var l=codeToLvl(t.c);if(l)a.lvl=l;saveDay();
+    var hd=$('#trk .runhead');if(hd&&l){var sc=schemeOf();hd.innerHTML=glyph(l,44)+'<div><b>'+sc.names[l-1]+'</b><span><i class="live"></i>Run in progress</span></div>'}
+    toast(t.n+(l?', '+codeLabel(t.c):''));
+  });
 }
 
 /* ---------- GPS auto tracking ----------
