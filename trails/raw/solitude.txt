@@ -1,0 +1,91 @@
+# www.solitudemountain.com mountain report, 2026-12-16
+Dean's Dash|G
+Easy Street|G
+Home Run|B
+Last Run|B
+Little Dollie|G
+Same Street|G
+Tude Dudes|G
+Upper Tude Dudes Terrain Park|G
+Abba's Alley|B
+Blue Spruce|B
+Challenger|K
+Concord|K
+Diamond Lane|K
+Eagle Ridge|B
+Fleet Street|B
+Fluid Drive|B
+Gary's Glade|B
+Grumble Lower|B
+Grumble Upper|K
+Hal's Hollow|B
+Inspiration Lower|B
+Inspiration Upper|K
+Main Street|B
+Main Street Terrain Park|B
+Olympia|B
+Paradise|K
+Paradise Lost|K
+Post Card|B
+Rhapsody|K
+Rumble Lower|B
+Rumble Upper|K
+Serenity Lower|B
+Serenity Upper|K
+Shady Lane|B
+Stumble Lower|B
+Stumble Upper|K
+Sundancer Lower|B
+Sundancer Upper|B
+Sunshine Bowl|B
+TBD|B
+Vertigo|K
+Wall Street|B
+Wanderer|B
+Alta Bird|B
+Back Door|B
+Broadway|B
+Cathedral Cirque|DK
+Corner Chute|K
+Dynamite|B
+Front Door|B
+Headwall Forest|DK
+Liberty|B
+Middle Slope|DK
+Milk Run|DK
+Mine|B
+North Star|B
+Parachute|DK
+Polaris|B
+Powderhorn Cirque|K
+Roller Coaster|K
+Scree Slope|K
+Sensation|B
+Shaft|K
+SolBright|B
+South Star|B
+Summit Access East|B
+Summit Access West|B
+Timberline|B
+Zip-A-Dee|B
+Black Bess|K
+Black Forest|K
+Boundary Chutes|K
+Buckeye Junior|K
+Crystal Point|DK
+Here Be Dragons|DK
+Honeycomb Return|B
+Memorial Chutes|K
+Navarone|DK
+No Man's Land|DK
+Prince of Wales|K
+Queen Bess|DK
+Voltaire|K
+Woodlawn|K
+Barrett's Glade|DK
+Dead Tree|DK
+Evening Star|K
+Evergreen Chutes|DK
+Highway to Heaven|DK
+Black Bess Chutes|DK
+Honeycomb Chutes|DK
