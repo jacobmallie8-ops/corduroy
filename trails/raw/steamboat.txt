@@ -1,0 +1,197 @@
+# www.steamboat.com mountain report, 2026-12-16
+Alarm Clock|K
+Ambush|K
+Arc|G
+BC Lift Line|K
+BC Ski Way|G
+Baby Powder|B
+Bail Out|B
+Barrows' Bend|G
+Bashor|B
+Bear Claw|B
+Between|B
+Betwixt|B
+Big Foot|B
+Big Meadow|B
+Bird's Beak|DK
+Biscuits|K
+Black Powder|K
+Blizzard|B
+Boulder Field|DK
+Boulevard|G
+Broadway|G
+Buckshot|B
+Buddy's Run Lower|B
+Buddy's Run Upper|B
+Bugs' Run|K
+Cabin Fever|K
+Calf Roper|B
+Chaps|B
+Cheesy Grits|K
+Christmas Tree Bowl|DK
+Chuckwagon|K
+Chute 1|DK
+Chute 2|DK
+Chute 3|DK
+Closets|K
+Concentration|K
+Corridor|K
+Cowboy Coffee|B
+Crowtrack|K
+Cub|B
+Cyclone|K
+Dawn|K
+Daybreak|B
+Diamond Hitch|K
+Distraction|K
+Drop Out|K
+Dusk|B
+Eagles Nest|B
+East Face|DK
+Eclipse|B
+Edge of the World|K
+Ego|B
+Endless Gully|DK
+Fairway|K
+Fawn|B
+Fetcher Glade|K
+First Chance|K
+Flatout|G
+Flintlock|B
+Flying Z|K
+Flying Z Gulch|B
+Fools Gold|K
+Four Points Lift Line|K
+Frying Pan|K
+Giggle Gulch|G
+Granola Bowl|DK
+Gravy|K
+Half Hitch|B
+Headwall|B
+Heavenly Daze|B
+High Noon|B
+Highline|B
+Hot Cakes|K
+Huevos|K
+Huffman's|B
+Hurricane|K
+Jess' Cut-Off|B
+Jump Start|K
+Kit|B
+Kuus' Cruise|K
+Lariat|B
+Last Chance|K
+Legends Trees|K
+Lightning|B
+Lights Out|K
+Longhorn|B
+Lower Concentration|B
+Lower High Noon|B
+Lower Valley View|K
+Mahogany Ridge Lift Line|K
+Meadow Lane|B
+Middle Rib|K
+Moonlight|B
+Morningside Liftline|K
+Mother Nature|K
+Nash Junction|K
+Nelson's Run|K
+No Names|DK
+North St. Pats|DK
+Norther|B
+Nostrils|DK
+One O'Clock|B
+Oops|K
+Outlaw|K
+Over Easy|B
+Park Lane|G
+Perry Park|K
+Pony Express Liftline|K
+Pressure Drop|K
+Pup|B
+Quickdraw|B
+Rainbow Lower|B
+Rainbow Upper|B
+Ramrod|B
+Rendezvous Way|G
+Right-O-Way|G
+Rolex|K
+Rooster|B
+Rough Rider|G
+Rowel|B
+Royal Flush|K
+Rudi's Run|B
+See Me|K
+Shadows|K
+Short Cut|G
+Sideburn|K
+Sitz|B
+Sitzback|G
+Skeeter's Run|B
+Skidaddle|B
+Skyline|B
+Snooze Bar|B
+So What|G
+South Peak Flats|G
+Spike|B
+Spur Run|G
+Stampede|G
+Storm Peak Catwalk|K
+Storm Peak North|K
+Storm Peak South|K
+Sundial|G
+Sundown Liftline|K
+Sunnyside|B
+Sunset|B
+Sunshine Lift Line Lower|B
+Sunshine Lift Line Upper|B
+Surprise|B
+Swinger|G
+Ted's Ridge|K
+The Gully|DK
+The Ridge|K
+Thick of It|K
+Three O'Clock|K
+Tomahawk|G
+Tomahawk Face|B
+Tornado|K
+Tornado Lane|B
+Tower|B
+Traverse|B
+Triangle 3|K
+Trick Roper|B
+Twilight|K
+Twister|K
+Two O'Clock|B
+Two Step|DK
+Typhoon|K
+Ultimate Glades|DK
+Vagabond Lower|B
+Vagabond Upper|B
+Valley View|K
+Velvet|B
+Vertigo|K
+Vogue|B
+Voo Doo|K
+Vortex|K
+WJW|K
+Wake Up Call|K
+Wapiti|B
+West Side|K
+White Out|K
+Why Not Lower|G
+Why Not Upper|G
+Wild Blue Way|G
+Yoo Hoo|G
+Lil' Rodeo Park|P
+Maverick's Half Pipe|P
+Rabbit Ears Terrain Park|P
+Gate 1|DK
+Gate 2|DK
+Gate 3|DK
+Gate 4|DK
+Gate 5|DK
+Gate 6|DK
+Gate 7|DK
+Gate 8|DK
+Hogan Park|DK
