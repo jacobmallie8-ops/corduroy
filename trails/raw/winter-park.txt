@@ -1,0 +1,173 @@
+# www.winterparkresort.com mountain report, 2026-12-16
+Allan Phipps|G
+Ambush|P
+Balch|K
+Bill Wilsons Way|G
+Bobcat|G
+Bradleys Bash|B
+Brians Run|K
+Butchs Breezeway|B
+Cheshire Cat|B
+Cranmer|B
+Dilly Dally Alley|B
+Dormouse|G
+Easy Way|G
+Engeldive|K
+High Lonesome Trail|G
+Hobo Alley|G
+Hook Up|G
+Hughes|B
+Jabberwocky|B
+Jack Kendrick|G
+Larry Sale|B
+Little Pierre|B
+Lonesome Whistle Lower|B
+Lonesome Whistle Upper|G
+Lower Hughes|B
+Lower Parkway|B
+Mad Tea Party|G
+March Hare|B
+March Hare Upper|G
+Marmot Flats|G
+Mock Turtle|G
+Mulligans Mile|K
+Norwegian|K
+Outrigger Trail|K
+Over n Underwood|B
+Parkway|G
+Porcupine|G
+Quick Getaway|B
+Rendezvous|B
+Rettas Run|K
+Ski Papa|G
+Sorensen Park|G
+Switchyard|G
+Turnpike|G
+Turnpike - Parkway Bypass|G
+Tweedle Dee|B
+Tweedle Dum|B
+Village Way - Mountain Road|G
+Village Way - Parkway Bypass|G
+Village Way - Switchyard to Mountain Road|G
+Village Way - Tunnel to Parkway|G
+Vista Dome|G
+Vista Dome Cutoff|B
+Whistlestop|G
+White Rabbit|B
+White Rabbit Lower|G
+Ashcat|P
+Bouncer|P
+Gangway|P
+Lower Railyard|P
+Rail Yard®, including Halfpipe|P
+Re-railer|P
+Starter Park|P
+Arrowhead Loop Lower|B
+Arrowhead Loop Upper|K
+Awe Chute|DK
+Baldys Chute|DK
+Bellmar Bowl|B
+Better Not|DK
+Bluebell|B
+Boiler|K
+Brakeman|K
+Branch Line|K
+Cannonball|K
+Columbine Lower|K
+Columbine Upper|B
+Corona Way|B
+Corridor Mary Jane to Winter Park|G
+Coupler|K
+Derailer|K
+Drunken Frenchman|K
+Edelweiss|B
+Freeriders|K
+Gandy Dancer|B
+Golden Spike|K
+Hole in the Wall|DK
+Iron Horse Trail|K
+Jeffs Chute|DK
+Key Hole|DK
+Little Ten|K
+Long Haul|K
+Mary Jane|B
+Mary Jane Upper|B
+Narrow Gauge|B
+Needles Eye|K
+Olympia Spur|G
+Outhouse|K
+Phantom Bridge|K
+Pine Cliffs|K
+Pony Express Trail|K
+Railbender|K
+Rainbow Cut|B
+Riflesight Notch|K
+Rollins Ridge|B
+Roundhouse|B
+Roundhouse Face|B
+Roundhouse Upper|B
+Runaway|K
+Shoo Fly|G
+Short Haul|K
+Sidetrack|B
+Sleeper|B
+Sleepy Hollow|B
+Sluice Box|K
+Sober Englishman|B
+Sterling Way|K
+Super Gauge Trail|K
+Tie Siding|G
+Trestle|K
+Village Way - Switchyard|G
+Wildwood Glade|B
+Calypso|B
+Fireberry Glade|B
+Forever Eva|B
+Forget-Me-Not|B
+Johnstones Junction|B
+Juniper|B
+Kinnikinnic|B
+Larkspur|B
+Lupin|B
+Paintbrush|B
+Parrys Peek|B
+Primrose|B
+Sky Pilot|B
+Village Way - Bowl|B
+Willets Way|B
+Aces & Eights|K
+Big Valley|G
+Buckaroo|B
+Chuck Wagon|B
+Gambler|K
+Gunbarrel|G
+Lower Egress|B
+Quickdraw|B
+Shootout|B
+Stagecoach|B
+Sundance|B
+Tinhorn|G
+Wagon Train|G
+Wild Spur Trail Lower|B
+Wild Spur Trail Upper|K
+Belle Fourche|K
+Black Coal|K
+Eagle Wind|K
+Left Hand|K
+Little Raven|K
+Medicine Man|K
+Sharpnose|K
+Thunderbird|K
+Thunderbird Traverse|K
+100s|DK
+Alphabet Chutes|DK
+Eldorado|DK
+Jelly Roll|DK
+Jelly Roll Glades|K
+Rollover|DK
+Shadow Chute|DK
+South Basin|K
+South Headwall|DK
+Upper Egress|B
+Waterfall|K
+West Headwall|DK
