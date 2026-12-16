@@ -2053,7 +2053,7 @@ function findNear(btn){
    official run list, its names and colors win, because OpenStreetMap colors are
    sometimes wrong. A GPS run gets the trail it stayed closest to the longest. */
 var TR={id:null,ways:null,official:null,status:'none',lat0:0,lng0:0};
-var OFFICIAL={breck:'trails/breck.json'};
+var OFFICIAL={'breck':'trails/breck.json','vail':'trails/vail.json','beaver-creek':'trails/beaver-creek.json','keystone':'trails/keystone.json','crested-butte':'trails/crested-butte.json','park-city':'trails/park-city.json','heavenly':'trails/heavenly.json','northstar':'trails/northstar.json','kirkwood':'trails/kirkwood.json','stevens-pass':'trails/stevens-pass.json','stowe':'trails/stowe.json','okemo':'trails/okemo.json','mount-snow':'trails/mount-snow.json','seven-springs':'trails/seven-springs.json','whistler':'trails/whistler.json'};
 var OSM_LV={novice:'G',easy:'G',intermediate:'B',advanced:'K',expert:'DK',freeride:'DK',extreme:'DK'};
 var CODE_NAME={G:'green',B:'blue',K:'black',DK:'double black',P:'park'};
 function tnorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/four/g,'4').replace(/[^a-z0-9]/g,'')}
@@ -2070,7 +2070,7 @@ function trailObj(rz){
   var o=TRC[rz.id];if(o&&o.status!=='error')return o;
   o=TRC[rz.id]={id:rz.id,ways:null,official:null,status:'loading',lat0:rz.lat,lng0:rz.lng};
   o.p=(async function(){
-    if(OFFICIAL[rz.id]){try{o.official=(await (await fetch(OFFICIAL[rz.id])).json()).trails}catch(e){}}
+    if(OFFICIAL[rz.id]){try{var J=await (await fetch(OFFICIAL[rz.id])).json();o.official=J.trails;if(J.alias)Object.keys(J.alias).forEach(function(a){var t=J.trails[J.alias[a]];if(t&&!o.official[a])o.official[a]=t})}catch(e){}}
     var key='skiday.pistes.'+rz.id,c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
     if(c&&c.w&&Date.now()-c.t<30*864e5){o.ways=tPrep(c.w,o);o.status=c.w.length?'ready':'none';return o}
     var q='[out:json][timeout:40];way["piste:type"="downhill"](around:9000,'+rz.lat+','+rz.lng+');out tags geom;';
@@ -2161,7 +2161,7 @@ function gpsSpeedSample(run,s,c){
 function listOf(o){
   if(!o)return[];if(o._list)return o._list;
   var m={};
-  if(o.official){Object.keys(o.official).forEach(function(k){var x=o.official[k];if(x[1]&&x[1]!=='P'&&x[1]!=='?'&&!/^hike/i.test(x[0]))m[k]={k:k,n:x[0],c:x[1]}})}
+  if(o.official){Object.keys(o.official).forEach(function(k){var x=o.official[k];var kk=tnorm(x[0]);if(x[1]&&x[1]!=='P'&&x[1]!=='?'&&!/^hike/i.test(x[0])&&!m[kk])m[kk]={k:kk,n:x[0],c:x[1]}})}
   else if(o.ways){o.ways.forEach(function(w){if(!w.n)return;var k=tnorm(w.n);if(!m[k]||(!m[k].c&&w.d))m[k]={k:k,n:w.n,c:w.d||''}})}
   var L=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.n.localeCompare(b.n)});
   if(L.length)o._list=L;return L;
