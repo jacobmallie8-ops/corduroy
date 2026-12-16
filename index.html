@@ -2090,8 +2090,21 @@ function tPrep(w,o){return w.map(function(x){var p=x.g.map(function(q){return xy
 var TRC={};
 /* Public OpenStreetMap servers get busy, so try three of them, twice. */
 async function ovp(q){
-  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-  for(var i=0;i<hosts.length*2;i++){if(i===hosts.length)await new Promise(function(res){setTimeout(res,4000)});try{var r=await fetch(hosts[i%hosts.length],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok){var x=await r.json();if(x&&x.elements)return x}}catch(e){}}
+  /* Ask all three at once and take the first good answer. Each gets 25 seconds. */
+  var hosts=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+  for(var round=0;round<2;round++){
+    var ctrls=[];
+    var res=await new Promise(function(resolve){
+      var left=hosts.length,done=false;
+      hosts.forEach(function(h){
+        var c=new AbortController();ctrls.push(c);var t=setTimeout(function(){c.abort()},25000);
+        fetch(h,{method:'POST',body:'data='+encodeURIComponent(q),signal:c.signal}).then(function(r){return r.ok?r.json():null}).then(function(x){clearTimeout(t);if(x&&x.elements&&!done){done=true;resolve(x)}else if(--left===0&&!done)resolve(null)}).catch(function(){clearTimeout(t);if(--left===0&&!done)resolve(null)});
+      });
+    });
+    ctrls.forEach(function(c){try{c.abort()}catch(e){}});
+    if(res)return res;
+    if(round===0)await new Promise(function(r){setTimeout(r,3000)});
+  }
   return null;
 }
 function trailObj(rz){
@@ -2336,9 +2349,10 @@ async function openTrailMap(rz){
   $('#tmClose').focus({preventScroll:true});
   $$('#tmF button').forEach(function(b){b.onclick=function(){TM.filt=b.dataset.f;$$('#tmF button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});tmStyle()}});
   var lp=getLifts(rz).catch(function(){return[]});
-  var o=await getTrails(rz).catch(function(){return null});
+  var slow=setTimeout(function(){var n=$('#tmWrap .tmload');if(n&&TM&&TM.el===el)n.textContent='Still loading. The free map servers are busy right now, so this can take up to a minute.'},7000);
+  var o=await getTrails(rz).catch(function(){return null});clearTimeout(slow);
   if(!TM||TM.el!==el)return;
-  if(!o||!o.ways||!o.ways.length){$('#tmWrap').innerHTML='<p class="note tmload">'+(o&&o.status==='error'?'Could not load the trail map. The free map servers may be busy. Try again in a minute.':'This mountain has no runs on the free trail map yet.')+'</p>';return}
+  if(!o||!o.ways||!o.ways.length){var err=!o||o.status==='error';$('#tmWrap').innerHTML='<div class="tmload"><p class="note" style="margin:0 0 12px">'+(err?'Could not reach the free map servers. They get busy at times.':'This mountain has no runs on the free trail map yet.')+'</p>'+(err?'<button class="btn primary sm" type="button" id="tmRetry">Try again</button>':'')+'</div>';var rb=$('#tmRetry');if(rb)rb.onclick=function(){openTrailMap(rz)};return}
   TM.o=o;TM.F=tmFrame(o);TM.sk=skiedOn(rz.id);
   TM.T=o.ways.map(function(w){var i=trailInfo(w,o,rz);i.w=w;i.pts=w.p.map(function(q){var r=TM.F.Pxy(q);return r[0].toFixed(1)+','+r[1].toFixed(1)}).join(' ');return i});
   TM.L=[];
