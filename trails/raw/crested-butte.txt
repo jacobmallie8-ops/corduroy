@@ -1,0 +1,169 @@
+# www.skicb.com terrain status, 2026-12-16
+Bubba's Shortcut|G
+Yellow Brick Road|G
+Bear|B
+Black Eagle|B
+Breakfast Trail|B
+Bushwacker|B
+Conundrum|B
+Daisy|B
+Fallaway|B
+Floresta|B
+Gus' Way|B
+Houston's Access|B
+Lower Canaan|B
+Lower Forest Queen|B
+Lower Gallowich|B
+Lower Ruby Chief|B
+Lower Treasury|B
+Meander|B
+Middle Gallowich|B
+Paradise Access|B
+Paradise Bowl|B
+Rosebush Glades|B
+Ruby Access|B
+Ruby Steep|B
+Short Cut|B
+Upper Canaan|B
+Upper Conundrum|B
+Upper Forest Queen|B
+Upper Gallowich|B
+Upper Ruby Chief|B
+Upper Treasury|B
+Bakery Trees|K
+Double Top Glades|K
+Git Some Glades|K
+Gully Glades|K
+Horseshoe|K
+Horseshoe Springs|K
+Keystone Ridge|K
+Mach 1|K
+Ptarmigan|K
+Resurrection|K
+Robel's|K
+Ruby Road|K
+Roosters Run|DK
+Tower 11 Chutes|DK
+Bubba's Way Jib Park|P
+Aspen Park Road|G
+Big Al's|G
+Houston|G
+Houston Canyon|G
+Kubler|G
+Lower Keystone|G
+Lower Twister|G
+Mineral Point|G
+Peanut|G
+Poverty Gulch|G
+Rollercoaster|G
+T-Bar Road|G
+Upper Roller Coaster|G
+Warming House Hill|G
+Buckley|B
+Lower Smith Hill|B
+Silver Queen Road|B
+Tulsa|B
+Upper Park|B
+Upper Smith Hill|B
+Windy Gap|B
+Banana Exit|K
+Crystal|K
+Hot Rocks|K
+Jokerville|K
+Lower Championship|K
+Lower International|K
+Lower North Star|K
+Middle International|K
+Middle Twister|K
+Monument|K
+Peoria|K
+Sylvanite|K
+Triangle|K
+Twister|K
+Upper Championship|K
+Upper International|K
+Upper Keystone|K
+Banana|DK
+Flatiron|DK
+Forest|DK
+Funnel|DK
+Hockey Rink|DK
+Peel|DK
+Sunset Ridge|DK
+Upper Forest|DK
+Upper Peel|DK
+Lower Twister Terrain Park|P
+Eflin's Way|K
+Banana High Entrance|DK
+Big Chute|DK
+Duey's|DK
+Grounds|DK
+Halfpipe|DK
+Headwall|DK
+Headwall Glades|DK
+Jack In The Box Glades|DK
+Liar's Bench|DK
+Main Street|DK
+Morning Glory|DK
+Morning Woods|DK
+Paradise Cliffs|DK
+Peach Pit|DK
+Peak|DK
+Powder 8 Gully|DK
+Solar Glaze|DK
+Teo 2|DK
+Teo Tongue|DK
+Teocalli Bowl|DK
+Town Park|DK
+Uecker Glades|DK
+Wolf's Lair|DK
+Augusta|G
+Beginner Area - Aspen Conveyor|G
+Beginner Area - Pine Conveyor|G
+Beginner Area - Spruce Conveyor|G
+High Tide|G
+Rustler's Gulch|G
+Avery|K
+Belleview|K
+Rachel's|K
+Schofield Road|K
+Easy Out|DK
+Fredo's North Face Cliffs|DK
+Hard Slab|DK
+Hawk's Nest|DK
+High Nowhere|DK
+Highlife|DK
+Last Steep|DK
+Lower Third Bowl|DK
+Old Pro|DK
+Phoenix Bowl|DK
+Phoenix Steps|DK
+Pinball|DK
+Rambo|DK
+Sock-It-To-Me Ridge|DK
+Spellbound Bowl|DK
+Spellbound Glade|DK
+Staircase|DK
+The Glades|DK
+The North Face|DK
+Third Bowl|DK
+Upper Third Bowl|DK
+Ally Loop|G
+Elk Ave.|G
+Grand Traverse|G
+Gunsight Pass|G
+Little Queen|G
+Mary Jo|G
+Splain's Gulch|G
+Topsy|G
+Twin Bridges|G
+Cascade|B
+Columbine Hill|B
+Deer Pass|B
+Elko Park|B
+Homeowners|B
+Little Lizzy|B
+North Pass|B
+Panion's Run|B
+Prospector|B
+Painter Boy Park|P
