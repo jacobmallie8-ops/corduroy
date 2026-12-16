@@ -1,0 +1,114 @@
+# www.skiheavenly.com terrain status, 2026-12-16
+Enchanted Forest|G
+Groove Trail|G
+Maggie's|G
+Patsy's|G
+Pioneer Trail|G
+Poma Trail|G
+Sky Chute 2|G
+The Meadow|G
+California Trail Lower|B
+Canyonland Left|B
+Canyonland Right|B
+High Five|B
+Liz's Lower|B
+Liz's Upper|B
+Mombo|B
+Mombo Lower|B
+Powderbowl Run|B
+Ridge Run Lower|B
+Ridge Run Upper|B
+Ridge Way|B
+Round-a-Bout|B
+Sky Chute|B
+Skyline trail|B
+Stein's Way|B
+Swing Trail|B
+World Cup|B
+Double Down|K
+East Bowl Woods|K
+Ellie's|K
+Ellie's Swing|K
+Fall Line|K
+Gunbarrel Lower|K
+Maggie's Canyon|K
+Pinnacle Glades|K
+Pinnacles|K
+Pistol|K
+Powder Line|K
+Powderbowl Woods|K
+Ridge Bowl|K
+Ski Way Glades|K
+Sky Canyon|K
+Sky Express Line|K
+Waterfall|K
+West Bowl|K
+East Bowl|DK
+Gunbarrel Upper|DK
+Hogsback|DK
+The Face|DK
+Groove Terrain Park|P
+Lakeview Terrain Park|P
+Boulder Bowl|G
+Boulder Carpet Run|G
+$100 Saddle|B
+Aries|B
+Big Dipper|B
+Bonanza|B
+Boulder Chute|B
+Cloud Nine|B
+Comet|B
+Comstock Lower|B
+Comstock Upper|B
+Cosmic Wave|B
+Crossover|B
+Dipper Return Lower|B
+Dipper Return Upper|B
+Emily's Run|B
+Galaxy|B
+Galaxy Woods|B
+Jack's|B
+Meteor|B
+Mineshaft Lower|B
+Mineshaft Upper|B
+Nevada Trail|B
+North Bowl Upper|B
+Nova|B
+Olympic Down Hill Lower|B
+Olympic Down Hill Upper|B
+Orion|B
+Outlaw|B
+Pepi's|B
+Perimeter|B
+Ponderosa|B
+Stagecoach Lower|B
+Stagecoach Return|B
+Stagecoach Upper|B
+The Pines|B
+Aries Woods|K
+Bohemian Grove|K
+Dipper Bowl|K
+Dipper Line|K
+Dipper Woods|K
+Little Dipper|K
+Milky Way|K
+Milky Way Bowl|K
+Nevada Woods|K
+North Bowl|K
+Stagecoach Woods|K
+The Burn|K
+Killebrew Canyon|DK
+Mott Canyon|DK
+Big Easy|G
+Black Bear Hollow|G
+Easy Street|G
+Red Fir|G
+Tubing Run|G
+Von Schmidt Lower|G
+49er|B
+California Trail Upper|B
+Cascade|B
+Sam's Dream|B
+Silver Spur|B
+Tamarack Return|B
+Von Schmidt Upper|B
