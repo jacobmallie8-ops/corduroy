@@ -1,0 +1,295 @@
+# www.whistlerblackcomb.com terrain status, 2026-12-16
+Greenline Lower|G
+Lot 8 Access|G
+Mainline Lower|G
+Merlin|G
+Village Run|G
+Yellow Brick Road|G
+Cruiser Grub|B
+Cruiser Lower|B
+Gear Jammer Lower|B
+Grubstake|B
+Mainline Upper|B
+School Marm|B
+Shorthorn|B
+Big Easy|G
+Catskinner Traverse|G
+Come-a-long|G
+Crosscut|G
+Dale's Way|G
+Download Road|G
+Easy Out|G
+Greenline Mid|G
+Greenline Upper|G
+Magic Castle|G
+Magic Castle Green|G
+Over Easy|G
+Sunnyside Up|G
+Sunset Boulevard|G
+Buzz Cut|B
+Countdown|B
+Cruiser Bypass|B
+Cruiser Rolls|B
+Cruiser Snoozer|B
+Cruiser Upper|B
+Espresso|B
+Honeycomb Lower|B
+Honeycomb Upper|B
+Jackpot|B
+Magic Castle Blue|B
+Racer Alley|B
+Ross' Gold|B
+Sea to Sky Railway|B
+Slingshot|B
+Slingshot Connector|B
+Springboard|B
+Stoker|B
+Stoker Rolls|B
+Strawline|B
+Zig Zag Foon Alley|B
+Zig Zag Lower|B
+Zig Zag Upper|B
+Bark Sandwich|K
+Black Magic|K
+Catskinner|K
+Cruiser Bumps|K
+Freefall|K
+Gear Jammer Upper|K
+Gnarly Knots|K
+Little Cub|K
+Raptor's Ride|K
+Renegade|K
+So Sweet|K
+Stoker - Bumps|K
+Undercut|K
+Watch Out|K
+Where's Joe|K
+Yard Sale|K
+Choker Park|P
+Grey Line|P
+Highest Level|P
+Mini Pipe|P
+Blackcomb Race Centre|B
+Cougar Milk|B
+Jersey Cream Lower|B
+Jersey Cream Upper|B
+Wally World|B
+Wishbone|B
+Blowdown|K
+Jersey Cream Wall|K
+Staircase|K
+The Bite|K
+Crystal Road|G
+Backstage Pass|B
+Crystal Glide|B
+Glacier Road Lower|B
+Glacier Road Mid|B
+Ridge Runner Lower|B
+Ridge Runner Upper|B
+Rock & Roll Lower|B
+Rock & Roll Upper|B
+Straight Shot Lower|B
+Trapline Lower|B
+Trapline Upper|B
+Twist & Shout|B
+White Light Lower|B
+White Light Upper|B
+Arthur's Choice|K
+Glacier Road Upper|K
+Log Jam|K
+Rider's Revenge|K
+Straight Shot Upper|K
+Outer Limits|DK
+7th Avenue|G
+Expressway|G
+Last Resort|G
+Southside Green|G
+Cloud Nine Lower|B
+Cloud Nine Upper|B
+Hugh's Heaven Lower|B
+Hugh's Heaven Upper|B
+Panorama Lower|B
+Panorama Mid|B
+Panorama Upper|B
+Sluiceway|B
+Angel Dust|K
+Everglades|K
+Lakeside Bowl|K
+Lakeside Traverse|K
+Sunburn|K
+Xhiggy's Meadow|K
+Blue Line|B
+Crystal Traverse|B
+Rock Alley|B
+Blackcomb Glacier|K
+Brownlie Basin|K
+Dakine|K
+Dave's Day Off|K
+Davies Dervish|K
+Entrance to Blackcomb Glacier|K
+Entrance to Grey Zone|K
+Glacier Drive Lower|K
+Glacier Drive Upper|K
+Grey Zone|K
+Overbite|K
+Quasar|K
+Secret Bassin|K
+Secret Bowl|K
+Showcase|K
+Showcase Bowl|K
+Showcase Traverse|K
+Blow Hole|DK
+Cougar Chutes|DK
+Diamond Bowl|DK
+Garnet Bowl|DK
+Horstman Face|DK
+Jersey Cream Bowl|DK
+Pakalolo|DK
+Ruby Bowl|DK
+Sapphire Bowl|DK
+Saudan Couloir|DK
+Spankys Ladder|DK
+Sylvain|DK
+Super Carpet|G
+Olympic Lower|G
+Crabapple Lower|B
+Crabapple Mid|B
+Crabapple Upper|B
+Northern Lights Lower|B
+Ego Bowl Lower|G
+Ego Bowl Upper|G
+Marmot|G
+Olympic Upper|G
+Pig Alley|G
+Ratfink - Lower|G
+Sidewinder|G
+Whiskey Jack Lower|G
+Whiskey Jack Upper|G
+Bean Sprout|B
+Bobcat|B
+Cougar|B
+Coyote|B
+Emerald Forest Lower Entrance|B
+Emerald Forest Upper Entrance|B
+Enchanted Forest Adventure Trail|B
+Green Acres Main|B
+Green Acres Right|B
+Jolly Green Giant|B
+Old Crow|B
+Ptarmigan|B
+School Yard|B
+Seppo's Lower|B
+Ptarmigan Upper|K
+Ratfink|K
+Raven|K
+Seppo's|K
+Zudrell's|K
+Bobcat Park|P
+Chipmunk Park|P
+Ego Park|P
+Banana Peel|G
+Bean Bowl|G
+Bear Cub Lower|G
+Bear Cub Upper|G
+Papoose|G
+Pony Trail Bypass|G
+Pony Trail Cat Track|G
+Pony Trail Mid|G
+Pony Trail Upper|G
+Porcupine|G
+Tree Fort|G
+Fisheye Lower|B
+Fisheye Upper|B
+Franz's Upper|B
+Little Red Run Lower|B
+Little Red Run Upper|B
+Old Man|B
+Orange Peel|B
+Tokum|B
+Bear Paw|K
+Closed Captions|K
+Dave Murray Downhill Upper|K
+Dave Murray Downhill Weasel|K
+Franz's Meadows|K
+Goat's Gully|K
+Jimmy's Joker|K
+Pale Face|K
+Wild Card|K
+Crossroads|B
+Franz's Lower|B
+Franz's Mid|B
+Frondola|B
+Kadenwood Trail|B
+Dave Murray Downhill Fallaway|K
+Dave Murray Downhill Lower|K
+Pika's Traverse|G
+Blue Road|B
+GS - Lower|B
+GS - Upper|B
+Harmony Piste|B
+Harmony Ridge|B
+Krummholz|B
+Rabbit Tracks|B
+The Glades|B
+Boomer Bowl|K
+Camel Humps|K
+Chunky's Choice|K
+Die Hard|K
+Gun Barrels|K
+Harvey's|K
+Kaleidoscope|K
+Little Whistler|K
+Low Roll|K
+McConkey's - Lower|K
+McKonkey's - Upper|K
+Robertson's|K
+Harmony Horseshoes|DK
+Mathews' Traverse|G
+Peak Traverse|G
+Headwall|B
+Highway 86 Lower|B
+Highway 86 Mid|B
+Highway 86 Upper|B
+Peak to Creek Lower|B
+Peak to Creek Upper|B
+Ridge Run|B
+T-Bar Run|B
+Bagel Bowl|K
+Bernie's Bumps|K
+Doom|K
+Dusty's Descent|K
+Glacier Bowl|K
+Gloom|K
+Grand Finale|K
+Shale Slope|K
+Surprise|K
+T-Bar Bowl|K
+The Saddle|K
+West Bowl|K
+West Ridge|K
+Whistler Bowl|K
+Cockalorum|DK
+Monday's|DK
+Stephan's Chute|DK
+The Cirque|DK
+The Couloir|DK
+West Cirque|DK
+Burnt Stew Trail Lower|G
+Burnt Stew Trail Upper|G
+Adagio Lower|B
+Adagio Mid|B
+Adagio Upper|B
+Glissando|B
+Glissando Glades|B
+James Brown|B
+Jeff's Ode to Joy Lower|B
+Jeff's Ode to Joy Upper|B
+Rhapsody Bowl|B
+Staccato Glades|B
+Crescendo|K
+Encore Ridge|K
+Flute Bowl|K
+Flute Road|K
+North Flute Bowl|K
+Sun Bowl|K
+Piccolo Face|DK
