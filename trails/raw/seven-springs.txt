@@ -1,0 +1,53 @@
+# www.7springs.com terrain status, 2026-12-16
+Alpine Pass|G
+Boomerang|G
+Deer Pass|G
+Easy Rider Beginner Area|G
+Fawn Lane|G
+Philips Run|G
+Southwind Bridge|G
+Southwind Gully|G
+Southwind Tunnel|G
+Stowe Beginner Bowl|G
+Tyrol Beginner Area|G
+Uphill Travel: M-F 7-9am, S-S 6-8am|G
+Village Trail|G
+Village Trail Extension|G
+Alpine Meadows|B
+Blitzen|B
+Corkscrew|B
+Cortina Trail|B
+Stowe|B
+Stowe Trail|B
+Sunbowl|B
+Tyrol|B
+Wagner|B
+Avalanche|K
+Alpine Meadows Glades|DK
+Goosebumps|DK
+Arctic Blast|P
+Santa's Beard|P
+The Foggy Bowl|P
+The Spot|P
+The Spot Halfpipe|P
+Lost Boy - Lower|G
+Lost Boy - Upper|G
+Lost Girl|G
+Yodeler Bypass|G
+Giant Boulder|B
+Little Boulder|B
+Little North Face|B
+North Face Bypass|B
+Northwest Passage|B
+Sunset|B
+Giant Steps|K
+Gunnar|K
+Gunnar Chair Line Glades|K
+North Face|K
+Yodeler|K
+North Face Glades|DK
+Turtle Claw Glades|DK
+Turtleneck Glades|DK
+Little North Face Pipe|P
+North Park|P
+The Alley|P
