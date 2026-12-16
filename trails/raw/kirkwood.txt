@@ -1,0 +1,112 @@
+# www.kirkwood.com terrain status, 2026-12-16
+Bud's Alley|B
+Devil's Draw|B
+Easy Rider|B
+Happiness is|B
+Herringbone Straight|B
+Lower Elevator Shaft|B
+Upper Elevator Shaft|B
+Button Bowl|K
+Cold Shoulder|K
+Covered Wagon|K
+Coyote|K
+Deadwood Spur|K
+Hully Gully|K
+Larry's Lip|K
+Sunnyside|K
+The Wave|K
+Upper Devil's Draw|K
+Thimble Peak|DK
+Eagle Bowl|K
+Palisades Bowl|K
+Reuter Bowl|K
+Sentinel Bowl|K
+Wagon Wheel Bowl|DK
+Schneider-Barn Loop-.5km|B
+Schneider-Juniper-2.7km|B
+Schneider-Last Round Up-1.9km|B
+Schneider-Outpost-1.7km|B
+Schneider-Rambler-2.3km|B
+Schneider-Coyote Pass-.8KM|K
+*Meadow Trail System|G
+Caples - Kiddie Kilometer|G
+Caples - Waldear Academy - 1km|G
+*Caples Trail System|B
+*Schneider Trail System - 15+km|B
+Caples - Beaver Pond - .6km|B
+Caples - Caples Creek - 2.5km|B
+Caples - Granite Rock - 1km|B
+Caples - High Trail - 2km|B
+Caples - High Trail Ext. - .5km|B
+Caples - Jobes Jaunt - 1km|B
+Caples - Lynx - 3km|B
+Schneider- Sierra Vista-1.9km|B
+Uphill Access|?
+Hay Flat|G
+Snowkirk|G
+Bark Shanty|B
+Buckboard|B
+Devil's Corral|B
+Flying Carpet|B
+Home Run to Timber Creek|B
+Juniper|B
+Low Whiskey|B
+Lower Monte Wolfe|B
+Lower Zachary|B
+Mokelumne|B
+Race Course|B
+Scott's Run|B
+Whiskey Slide|B
+Conestoga|K
+Fireball|K
+Headwaters|K
+High Whiskey|K
+Jeff's Line|K
+Jim's|K
+KGF|K
+Lightning|K
+Look Out Janek|K
+Lost Cabin|K
+Lower Olympic|K
+Monte Wolfe|K
+Olympic|K
+Rabbit Runs|K
+Sentinel|K
+Short Spoke|K
+Shotgun|K
+Snowsnake Gully|K
+Stump Run|K
+The Drain|K
+Thunder Saddle|K
+Wagon Trail|K
+Zachary|K
+All The Way|DK
+Bogies Slide|DK
+Boylemaker|DK
+Chamoix|DK
+Cliff Chute|DK
+Dick's Drop|DK
+False Peak|DK
+Glove Rock|DK
+Hell's Delight|DK
+Norm's Nose|DK
+Notch Chute|DK
+One Man Chute|DK
+Saddle Chute|DK
+Shot 5|DK
+Sisters Chute|DK
+The Wall|DK
+Two Man Chute|DK
+Funny Bunny|G
+Gold Rush|G
+Graduation|G
+Hide N' Seek|G
+School Run|G
+Squirrel Ridge|G
+Ditch of Doom|B
+Free 'N' Easy|B
+Hole N' Wall|B
+Jambi's Jaunt|B
+Jane's Juant|B
+Trench of Terror|B
+Up N' Over|B
