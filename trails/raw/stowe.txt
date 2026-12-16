@@ -1,0 +1,131 @@
+# www.stowe.com terrain status, 2026-12-16
+Birch Glades|G
+Chapel Lane|G
+Crossover|G
+Jake's Ride|G
+Lower Lord|G
+Lower Tyro|G
+Christiana|B
+Christie Glades|B
+Dalton|B
+Duck Walk|B
+Glades Return|B
+Gulch|B
+Hayride Loop|B
+Houghton's|B
+Lookout Loop|B
+Lord|B
+Lord Loop|B
+Lower Gulch|B
+Lower Hayride|B
+Lower Liftline|B
+Lower Lookout|B
+Lower National|B
+Lower North Slope|B
+Lower Nosedive|B
+Lower Ridgeview|B
+Lower Rimrock|B
+Lower Standard|B
+Lower Starr|B
+Lower T-Line|B
+Mary Mason Glades|B
+North Slope|B
+Nosedive|B
+Ridgeview|B
+Rimrock|B
+Sepp's Run|B
+Standard|B
+Sunrise|B
+T-Line|B
+Tyro|B
+Upper Lord|B
+Upper T-Line|B
+Upper Toll Road|B
+Centerline|K
+Flagg's Ride|K
+Hayride|K
+Maiden Lane|K
+Midway|K
+Nosedive Glades|K
+Shftr's Shot|K
+Upper Hayride|K
+Upper Nosedive|K
+Bypass|DK
+Goat|DK
+Hackett's Highway|DK
+Haychute|DK
+Liftline|DK
+Lookout|DK
+Lookout Glades|DK
+Lower Goat|DK
+National|DK
+National Drop-In|DK
+Phil's Zuggy|DK
+S-53|DK
+Starr|DK
+Tres Amigos Glades|DK
+Upper Goat|DK
+Upper Liftline|DK
+Upper National|DK
+Upper Starr|DK
+Chin Clip Runout|B
+Cliff Trail|B
+Gondolier|B
+High Road|B
+Last Exit|B
+Lower Cliff Trail|B
+Lower Gondolier|B
+Lower Perry Merrill|B
+Lower Switchback|B
+Perry Merrill|B
+Switchback|B
+Upper Gondolier|B
+Upper Perry Merrill|B
+Whitewater Glades|B
+Chin Clip|K
+Waterfall|K
+Easy Mile|G
+Home Run|G
+Lower Toll Road|G
+Mountain Glen|G
+Ryan's Folly|G
+Stowe Derby Trail|G
+Toll Road|G
+Tollhouse|G
+Townhouse|G
+Carpet Learning Area|G
+Catwalk|G
+Easy Street|G
+Inspiration|G
+Meadows|G
+Base Camp Road|B
+Competition Hill|B
+East Run|B
+Football Fields|B
+Jug Handle|B
+Lower Main Street|B
+Lower Smugglers|B
+Lower Sterling|B
+Lower West Run|B
+Meadows East Glades|B
+Ridge Glades|B
+Ridge Run|B
+Side Street|B
+Slalom Hill|B
+Sterling|B
+Upper Meadows|B
+Upper Sterling|B
+West Run|B
+West Slope|B
+Freddie's Chute|K
+Main St. Headwall|K
+Main Street Race|K
+Smugglers|K
+Upper Main Street|K
+Upper Smugglers|K
+West Smugglers|K
+Whirlaway|K
+Spruce Line|DK
+Lower Gulch Terrain Park|P
+Midway Hike Terrain Park|P
+Standard Terrain Park|P
