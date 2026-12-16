@@ -1,0 +1,116 @@
+# www.tremblant.ca mountain report, 2026-12-16
+Beauvallon Bas|G
+Beauvallon Haut|B
+Belvédère|K
+Bière-en-Bas|G
+Bon Vivant|G
+Chalumeau|B
+Charron|B
+Curé Deslauriers|K
+DeSerres|B
+Dernier Cri|K
+Dunzee|K
+Équilibre|G
+Erik Guay|K
+Flying Mile Bas|B
+Flying Mile Haut|DK
+Fripp|K
+Gaétan Boucher|K
+Johannsen|B
+Kandahar|K
+La Crête|G
+La Passe|G
+Le P'tit Parc|P
+Le Plateau|B
+Lucille Wheeler|K
+McCulloch|K
+Mi-Chemin|G
+Nansen|B
+Nansen Bas|G
+Nansen Haut|G
+Onésime|G
+Panache|G
+Parc Adrénaline|P
+Parc Progression|P
+Promenade|B
+Roger McCarthy|B
+Roy Scott|G
+Ryan Bas|DK
+Ryan Haut|K
+Sentier des Pruches|B
+St-Bernard|K
+Standard|G
+TAM-TAM|G
+Taschereau|K
+Toufou|G
+Vertige|DK
+Voyageur|G
+Zig-Zag|DK
+Andy Moe|B
+Archipel Bas|K
+Archipel Haut|B
+Axel|B
+Banzaï|K
+Beauchemin Bas|G
+Beauchemin Haut|B
+Boiling Kettle|DK
+Boomerang|K
+Buzz|DK
+C.B.C.|DK
+Cossak|DK
+Détour|G
+Devil's River|K
+Duncan Bas|B
+Duncan Haut|K
+Dynagriffe|K
+Dynamite|DK
+Expo Bas|B
+Expo Haut|DK
+Fuddle Duddle Bas|G
+Fuddle Duddle Haut|B
+Gagnon Bas|G
+Gagnon Haut|B
+Jasey-Jay Anderson|K
+LTE|B
+La Griffe|K
+La Traverse|K
+Les Rapides|K
+Les Vallons|B
+Letendre|G
+Lowell Thomas|B
+Marie-Claude Asselin|K
+P'Tit Bonheur|G
+Parc Mitik|P
+Rigodon|B
+Rope Tow|B
+Saute-Moutons|K
+Short Cut|K
+Sissy Schuss|B
+Supérieur|K
+Taïga|DK
+Tunnel|K
+Vanier|B
+Windigo|B
+Action|K
+Émotion|DK
+Escapade|B
+Extension|B
+Haute Tension|DK
+Réaction|K
+Sensation Bas|B
+Sensation Haut|DK
+Algonquin|G
+Bon Vieux Temps|K
+Brasse-Camarades|DK
+Cascades|K
+Franc Sud|G
+La Carriole|G
+La Garette|B
+La Jamme|B
+Laurentienne|K
+Les Bouleaux|K
+Orée|G
+Porc-à-Pic|K
+Tapecul|B
+Tiguidou|K
+Toboggan|B
