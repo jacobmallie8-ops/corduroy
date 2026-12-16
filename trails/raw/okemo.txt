@@ -1,0 +1,131 @@
+# www.okemo.com terrain status, 2026-12-16
+Fairway|G
+Galaxy Bowl|G
+Homeward Bound|G
+Hot Dog Hill|G
+Kettle Brook Trail|G
+Ledgewood Trail|G
+Lift Line|G
+Open Slope|G
+Ski School Slope|G
+Snow Trak|G
+Gordon's Garden|P
+Bright Star Basin|G
+Expresso|G
+Fast Track|G
+Inn Bound|G
+Southern Crossing|G
+Spur Line|G
+Sunset Strip|G
+Blue Moon|B
+Lower Limelight|B
+Tuckered out|B
+Eclipse|K
+Quantum Leap|K
+Upper Limelight|K
+Vortex|K
+White Lightning|K
+Big Bang|DK
+Black Hole|DK
+Rolling Thunder|DK
+Supernova|DK
+Tree Tap|P
+Buckhorn|G
+Easy Rider|G
+Easy Street|G
+Green Link|G
+Home Stretch|G
+Lower Arrow|G
+Lower Mtn Road|G
+Mountain Road|G
+Ridge Runner|G
+Sachem|G
+Switchback|G
+Upper Mtn Road|G
+Zip|G
+Chute|B
+Countdown|B
+Cutter's Folly|B
+Double Dipper|B
+Drop Off|B
+Everglade|B
+Fall Line|B
+Jolly Green Giant|B
+Link|B
+Lower Chief|B
+Lower Sapphire|B
+Lower Timberline|B
+Lower Tomahawk|B
+Lower World Cup|B
+Route 103|B
+Rum Run|B
+Scooter|B
+Upper Arrow|B
+Upper Sapphire|B
+Upper Timberline|B
+Upper Tomahawk|B
+Whispering Pines|B
+Whistler|B
+Willie's Way|B
+Black Out|K
+Broken Arrow|K
+Challenger|K
+Fast Lane|K
+Ledges|K
+Lower Sel's|K
+Muellers' Run|K
+Nor'Easter|K
+Searle's Way|K
+Sel's Choice|K
+Side Kick|K
+The Narrows|K
+Triplesec|K
+Turkey Shoot|K
+Upper Chief|K
+Upper Fall Line|K
+Upper World Cup|K
+Wardance|K
+Halfpipe|P
+Progression Park|P
+The Zone|P
+Tomahawk|P
+Coleman Brook|G
+Day Break|G
+Jack-a-lope|G
+Promenade|G
+Rising Star|G
+Roundhouse Run|G
+Sweet Solitude|G
+Village Run|G
+Boomerang|B
+Express Lane|B
+Heavens Gate|B
+Line Drive|B
+Lower Moonshadow|B
+Screamin' Demon|B
+Side Out|B
+Sidewinder|B
+Tree Dancer|B
+Upper Moonshadow|B
+Exhibition|K
+The Plunge|K
+The Shadows|K
+Dream Weaver|G
+Rossi Run|G
+Sun Dog|G
+Suncatcher|G
+Catnap|B
+Moment's Rest|B
+Moon Dog|B
+Off The Rim|B
+Rimrock|B
+Sprint|B
+Blind Faith|K
+Lower Wild Thing|K
+Punch Line|K
+Stump Jumper|K
+Double Diamond|DK
+Forrest Bump|DK
+Loose Spruce|DK
+Outrage|DK
+Upper Wild Thing|DK
