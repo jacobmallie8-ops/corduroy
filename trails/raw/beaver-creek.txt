@@ -1,0 +1,183 @@
+# www.beavercreek.com terrain status, 2026-12-16
+Dakota Skiway|G
+Little Brave Lower|G
+Little Brave Upper|G
+Piece O' Cake|G
+Stirrup|G
+Cresta|B
+Cross Bow|B
+Gallagher Glade|B
+Golden Bear|B
+Pow Wow|B
+Flint|K
+Tomahawk|K
+Wapiti|K
+Intertwine - Upper|G
+Maverick|G
+Sawbuck|G
+Cabin Fever Lower|B
+Cabin Fever Upper|B
+Coyote Glade|B
+Grubstake|B
+Gunder's Lower|B
+Gunder's Upper|B
+Roughlock|B
+Sourdough’s Slide|B
+Springtooth|B
+Leav the Beav|G
+Beginner Area Ch. #2|G
+Cinch - Lower|G
+Dally - Lower|G
+Dally - Upper|G
+Haymeadow|G
+1876|B
+Assay|B
+Barrel Stave|B
+Bear Trap|B
+Big Bark/Little Bark|B
+Centennial - Flats|B
+Corkscrew|B
+Gold Dust|B
+Gold Rush|B
+Harrier - Upper|B
+Latigo Flats|B
+Lower Latigo|B
+Toyota Race Center|B
+Upper Latigo|B
+4 Get About It|K
+Addy's|K
+Bootleg|K
+Buckboard|K
+Centennial - Finish Face|K
+Centennial - Willy's Face|K
+Fools Gold|K
+Gary’s|K
+Golden Eagle Connector|K
+Harrier - Lower|K
+Heads Up|K
+Helmut's|K
+Moonshine|K
+Stickline|K
+Lumber Yard|P
+Booth Gardens|G
+Centennial - Hohum|G
+Cinch - Upper|G
+Mystic Island|G
+Piney|G
+Powell|G
+Red Buffalo|G
+Sheephorn - Upper|G
+Solitude|G
+Jack Rabbit Alley|B
+Mystic Maze|B
+Sheephorn - Escape|B
+Centennial - Spruce Face|K
+Gosawk Connector|K
+Sheephorn|K
+Park 101|P
+Zoom Room|P
+Golden Eagle Flyway|G
+Dally Alley|B
+Redtail|B
+Golden Eagle - Lower|K
+Goshawk Lower|K
+Goshawk Upper|K
+Kestrel  Lower|K
+Kestrel  Middle|K
+Kestrel  Upper|K
+Golden Eagle - Upper|DK
+Middle Golden Eagle|DK
+Peregrine - Lower|DK
+Peregrine - Middle|DK
+Peregrine - Upper|DK
+Borders Loop|B
+Gee|B
+Haw|B
+Home Run|B
+Settlers Way|B
+Camp Robber RD|K
+Raven Ridge - Lower|K
+Raven Ridge - Upper|K
+Royal Elk Glade|K
+Screech Owl|K
+Bald Eagle|DK
+Falcon Park|DK
+Osprey|DK
+Ptarmigan|DK
+Ruffed Grouse|DK
+BC Expressway - Lower|G
+BC Expressway - Upper|G
+Primrose- BG to AH|G
+Blue Bell|B
+Larkspur - Lower|B
+Larkspur - Upper|B
+Paintbrush|B
+Loco|K
+Lupine|K
+Shooting Star|K
+Three Tree Gully|K
+Yarrow|K
+Affinity|G
+Bliss|G
+Enchantment|G
+Exploration|G
+Harmony|G
+Journey|G
+Kinship|G
+Reflection|G
+Sanctuary|G
+Serenity|G
+Splendor|G
+Tranquility|G
+Unwind|G
+Venture|G
+Discovery|B
+Endeavor|B
+Freedom|B
+Anderson's Alley|G
+Bear Paw|G
+Bedstraw|G
+Borders|G
+Charter Skiway|G
+Cold Snap|G
+Creekside|G
+Easy Come Easy Go|G
+Everkrisp|G
+Ford's Way|G
+Highlands Skiway|G
+Homefire|G
+Lamplighter|G
+Legacy|G
+Meander|G
+Pines/Chateau|G
+Rhubarb|G
+Ridge Rider|G
+Ridgepoint|G
+Roughlock|G
+Saddleridge Skiway|G
+Second Chance|G
+Solitaire|G
+Tall Timber|G
+Wampum|G
+Elkhorn Skiway|B
+Holden SKiway|B
+McCoy Skiway|B
+Bridle|G
+Ripperoo's Retreat|G
+C - Prime|B
+Stone Creek Meadows|B
+Cataract|K
+Ripsaw|K
+Spider|K
+Web|K
+Stone Creek Chutes|DK
+Intertwine - Lower|G
+Primrose- Straw. Park to BG|G
+Primrose-Larkspur to Straw|G
+Bitterroot|B
+Overshot|B
+President Ford's - Lower|B
+Stacker - Lower|B
+President Ford's - Upper|K
+Stacker - Upper|K
+Thresher Glade|K
