@@ -1,0 +1,85 @@
+# www.crystalmountainresort.com mountain report, 2026-12-16
+After Burn|B
+Boondoggle|K
+Broadway|G
+Downhill|B
+Gold Hills|B
+Little Magoo|B
+Lower Arwine's|G
+Lower Chappelle's|B
+Lower Magoo|B
+Mr. Magoo|B
+Queens|G
+Rolling Knolls|B
+Sideburn|B
+Snow Garden|G
+Stump Farm|B
+Tinkerbell|G
+Upper Chappelle's|B
+Wally's Way|B
+Berry Patch|K
+Bill's Face|B
+Blazing Elk|K
+Buck|B
+Bull Run|DK
+Deer Fly|K
+Exterminator|DK
+Gandy's Run|B
+Green Valley|B
+Grubstake|K
+Howeirds|B
+Huckleberry|B
+Kelly's Gap Road|B
+Left Angle Trees|DK
+Little Portillo|K
+Little Shot|B
+Lower Ferk's|K
+Lucky Shot|B
+Mel's Left|B
+Mel's Right|B
+Melby's|K
+Memorial Forest|K
+Middle Ferk's|K
+Pro Course|B
+Right Angle|K
+Right Angle Trees|DK
+Sheppard|B
+Sled Face|K
+Sluiceway|K
+Snorting Elk|K
+Snorting Elk Bowl|DK
+Sunnyside|K
+The Doors|K
+Upper Arwine's|B
+Upper Ferk's|B
+West Face|K
+Willie's Run|K
+Bear Pits|DK
+Campbell Basin|DK
+Powder Bowl|DK
+The Throne|DK
+Brand X|DK
+Bruce's Bowl|DK
+Employee Housing|DK
+Glory Days|K
+I-5|K
+Lower Brand-X Cliff|DK
+Lower Otto Bahn|K
+Morning Glory Bowl|DK
+Niagaras|DK
+Northway|K
+O-Meadows|DK
+Paradise|K
+Paradise Bowl|DK
+Paradise Trees|DK
+Penny Dawg's|DK
+Pucker's Gulch|DK
+Spook Hill|K
+The Nose|DK
+Upper Northway|K
+Upper Otto Bahn|K
+Whit's End|K
+A-Basin|DK
+Silver Basin|DK
+Silver King|DK
+Three Way Peak|DK
