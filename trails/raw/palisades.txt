@@ -1,0 +1,297 @@
+# www.palisadestahoe.com mountain report, 2026-12-16
+Bill's Boardwalk|B
+Bullet|K
+CII Ridge|K
+Chicken Bowl|K
+Chimney|DK
+Classic|DK
+Cornice Bowl|K
+Extra|DK
+Garbage Chutes|K
+Groove Tube|B
+Headwall Face|K
+Hogsback|K
+Horse Trails|K
+Hourglass|DK
+Jagged Edge|K
+Killy's|B
+Kitchen Wall|DK
+Light Towers|DK
+Main|DK
+National|DK
+Newport|B
+Norm's|K
+North Bowl|DK
+Racers|B
+Ridge Run|B
+Siberia Bowl|K
+Siberia Lift Line|K
+Siberia Ridge|K
+Slot|DK
+Sun Bowl|K
+To Mountain Run|B
+Yellow Trail|B
+Backside|K
+Emigrant Face|B
+Emigrant Gully|B
+Funnel|DK
+Gold Coast|B
+Gold Coast Face|B
+Jimmy Heuga Raceway|G
+Mainline Pocket|DK
+Monument Ridge|B
+Mystery|B
+Ramp Run|G
+Riviera|G
+Snow Flower|G
+The Mora|G
+Akja Cache Pockets|K
+Bailey's Cirque|DK
+Billy's|K
+Broken Arrow|K
+Burkhart's|B
+Fatal Attraction|K
+Gate 1|DK
+Gate 2|DK
+Gate 3|DK
+Gate 4|DK
+Gate 5|DK
+Gate 6|DK
+Gate 7|K
+Gate 8|K
+Hanging Gardens|DK
+Home Run|B
+Jake's|K
+Kathmandu|DK
+Kima's Paw|DK
+Land Bridge|K
+Larkspur|G
+Little Yosemite|K
+Lost Lake Loop|B
+Lower Yellow|G
+Lupine|G
+Medusa|DK
+Monkey Flower|G
+Mountain Run|B
+Mules Ear|G
+Olympic High|B
+Oregon Trail|K
+Packers|B
+Poppy|G
+Powerline Face|K
+Shooting Star|G
+Spring Bowl|B
+Stump Farm|K
+Summer Road|B
+Summer Road Pockets|K
+Sunnyside|B
+Swale|K
+The Far Side|K
+Tower 12 Cliffs|K
+Tower 16|K
+Trail 90|K
+Tram Bowl|DK
+American River Traverse|K
+Arete|K
+Atkinson's - 3rd Tree|B
+Attic|K
+Backside Exit|K
+Black Forest|K
+Bottleneck Gully|K
+Break It Out|K
+Carnell's|K
+Corkscrew|DK
+Crooks' Gulch|K
+Freeway|B
+Granite Chief Peak|DK
+Hidden Bowl|K
+High Traverse|K
+High Voltage|K
+Hill's - 2nd Tree|B
+Inside Ledge|K
+Joe's Garage|B
+Juniper Ledge|K
+Little Rock Pile|K
+Magoos|K
+Main Backside|K
+Marillac's - 5th Tree|B
+Meadow Ledge|K
+Mid Meadow|K
+Paradise Alley|K
+Punch Bowl|K
+Rainbow Bowl|B
+Reuter's - 6th Tree|B
+Rock Pile|K
+Sam's Sun Runs|K
+Shirley Bowl|B
+Snag Ledge|K
+Standteiner's - 4th Tree|B
+Teenage Wasteland|B
+To Solitude|B
+Tomlinson's - 1st Tree|B
+Upper Meadow|K
+Voltage Ledge|K
+White Pine Ledge|K
+Champs Elysees|B
+Christmas Tree|K
+Costello's|K
+Cushman's|K
+Knob Hill|B
+Lake View|B
+Lower Champs Elysees|K
+Lower Dog Leg|K
+Montezuma's|K
+Paris Glades|K
+Pioneer|G
+Poulsen's Gully|DK
+Red Dog Face|K
+Red Dog Glades|K
+Secret Garden|K
+Start Me Up|G
+Strainer|K
+Upper Dog Leg|K
+Valley View|B
+2nd West Face|DK
+3rd|DK
+4th|DK
+5th|DK
+Alt 75|DK
+Arnie's|K
+Chute 75|DK
+Dead Tree|DK
+Downhill Cliffs|K
+East Face Cliffs|K
+East Face Gully|K
+Easy Street|B
+Enchanted Forest|K
+Fingers|DK
+GS Bowl|K
+GS Cliffs|K
+Heidi's|K
+Heidi's Glades|K
+Julia's Gold|B
+McConkey's|DK
+Moseley's|DK
+Nose|K
+Nose Chutes|DK
+Powder Horn|K
+Red Dog Ridge|K
+Red Trail|K
+Rock Garden|DK
+Saddle|K
+Saddle Face|K
+Schimmelpfennig Bowl|K
+Strawberry Fields|K
+Tamara's|DK
+Tom's Tumble|DK
+Waterfall Gully|K
+Women's Downhill|K
+Belmont Park|P
+Gold Coast Park|P
+High Camp Start Park|P
+Riviera Boardercross|P
+SnoVentures Start Park|P
+Alpine Bowl|B
+Banana Chute|B
+Beaver Bowl|DK
+Bernie's Bowl|DK
+Big Bend Bowl|K
+Big Bend Keyhole|K
+Boomerang|B
+CB Chute|K
+CK Bench|K
+Charity|B
+D5|K
+D6|K
+D7|K
+D8|K
+Dance Floor|B
+East Runout|B
+Estelle Bowl|DK
+Fall Line|B
+Grouse Rock|DK
+Grouse Saddle|DK
+Gunner's Knob|K
+High Yellow Face|DK
+High Yellow Gully|DK
+Hot Wheels Gully|K
+Idiot's Delight|DK
+Kangaroo Main Run|B
+Kangaroo Ridge|B
+Keyhole Slopes|DK
+Ladies' Slalom|B
+Loop Road|B
+Lower Beaver Entrance|K
+Lower Saddle|K
+Nick's Run|B
+North Peril|K
+Palisades|K
+Peril Ridge|K
+Pete's Peril|DK
+Poma Rocks|K
+Pond Slope|K
+S.P. Bowl|K
+Sandy's Corner|B
+Sherwood Creek|K
+South Beaver|DK
+Sunspot|B
+Sympathy Face|K
+Terry's Return|B
+The Buttress|DK
+The Face|K
+The Face Cliffs|K
+The Keyhole|K
+Three Sisters|K
+Top Alpine Bowl|K
+Upper Saddle|K
+Upper Weasel One|B
+Waterfall|K
+Werner's Schuss|B
+West Runout|B
+Wolverine|B
+Wolverine Bowl|K
+Wolverine Saddle|K
+Art's Knob|K
+Bobby's Run|B
+Chute That Seldom Slides|K
+Counterweight Gully|DK
+East Creek|B
+Easy Return Road|B
+Expert Shortcut|K
+Gentian Gully|K
+Hidden Knolls|K
+Lakeview to Weasel|B
+Leisure Lane|B
+Lower 40 Face|K
+Lower 40 Gully|K
+Meadow Beginner Area|G
+Mountain View|B
+Our Father|DK
+Outer Limits|B
+Promised Land|K
+Return Road|B
+Scott Chute|DK
+Scott Meadow|B
+Scott Ridge|B
+Scotty's Beam|B
+Sherwood Cliffs|DK
+Skateboard Alley|B
+Standard Run|B
+Subway Beginner Area|G
+Subway Cirque|K
+Tiegel|B
+To Lakeview|B
+Twilight Zone|B
+Weasel Run|B
+Winter Road|B
+East Gully|K
+Maid Marian|B
+Nottingham's Notch|B
+Ray's Rut|B
+Reily's Run|B
+Robin Hood|B
+Sherwood Face|K
+Sherwood Run|B
+South Face|K
+South Face Access|K
+West Gully|K
