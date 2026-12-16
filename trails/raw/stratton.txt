@@ -1,0 +1,118 @@
+# www.stratton.com mountain report, 2026-12-16
+Buck Shot|B
+Cabin Fever|K
+Dancing Bear|K
+Daniel's Web|G
+Diamond in the Rough|K
+Eclipse|B
+Emerald Forest|B
+Free Fall Gully|DK
+Kidderbrook Ravine|DK
+Moonbeam|B
+Moondance|DK
+Shred Wood Forest|DK
+Squirrel's Nest|DK
+Test Pilot|DK
+Vertigo|DK
+West Pilot|B
+Why Not|DK
+Downtowner|G
+Stage 1|G
+Tyrolienne|G
+Village Walk|G
+Beeline|B
+Betwixt|B
+Cabot's Run|G
+Craig's Run|G
+Daniel Webster|G
+Duck Soup|B
+East Byrnes Side|P
+Ethan's Alley|G
+Flukey's Run|G
+Grizzly Access|G
+Hemlock|G
+Lad's Legacy|G
+Lower Standard|B
+Lower Tamarack|G
+Mark's Run|G
+Old Log Road|G
+Old Smoothie|B
+Overpass|G
+Runaway|G
+Snow Bowl Alley|B
+Spillway|B
+Suntanner|B
+Tink's Link|B
+Tyrolienne Park|P
+Underpass|G
+White Birch|B
+Yodeler|B
+Yodeler Express|G
+91|G
+91 Extension|G
+Big Ben|G
+Buster's Trail|B
+Churchill Downs|G
+Gentle Ben|B
+Home Run|G
+Lower Down Easter|B
+Lower Kidderbrook|G
+Lower Middlebrook|G
+Main Line|G
+Number 6|B
+Rick's Catch 22|K
+Rising Star|K
+Rowley's Run|B
+Shortcut Big Ben|B
+Shortcut Gentle Ben|B
+Solstice Way|G
+Sunbeam|B
+Sunriser Supertrail|B
+Tree Top Way|B
+Way Home|B
+Bear Bottom|B
+Bear Down|DK
+Big D|K
+Black Bear|B
+Dino's Drop|K
+Drifter Link|G
+Frank's Fall Line|K
+Free Fall|DK
+Get My Drift|B
+Interstate|B
+Janeway Junction|B
+Liftline Cut Through|K
+Lower Drifter|B
+Lower East Meadow|G
+Lower Grizzly Bear|B
+Lower Liftline|K
+Lower Slalom Glade|DK
+Lower Spruce|K
+Lower Switchback|K
+Lower Wanderer|G
+Lower West Meadow|G
+Mike's Cut Through|G
+Mike's Way|G
+Old Number 8|B
+Polar Bear|K
+Rimeline|K
+Shooter|B
+Stevek|DK
+Sun Bowl Express|B
+The Chute|K
+Upper Down Easter|DK
+Upper Drifter|B
+Upper East Meadow|G
+Upper Grizzly Bear|DK
+Upper Kidderbrook|K
+Upper Liftline|K
+Upper Middlebrook|K
+Upper Slalom Glade|K
+Upper Spruce|DK
+Upper Standard|K
+Upper Switchback|K
+Upper Tamarack|K
+Upper Wanderer|G
+Upper West Meadow|G
+Work Road|G
+World Cup|DK
