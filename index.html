@@ -511,6 +511,26 @@ body.login-open{overflow:hidden}
 .hrp{margin-left:6px;flex:none}
 .replay{position:fixed;inset:0;z-index:85;overflow:auto;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto}
 .replay>*{flex:none}
+.tmwrap{position:relative;height:min(64vh,680px);min-height:320px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);touch-action:none}
+.tmwrap svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tmu polyline{fill:none;stroke:var(--surface);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tmt polyline{fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tmt polyline.dim{stroke-opacity:.13}.tmu polyline.dim{stroke-opacity:0}
+.tml polyline{fill:none;stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke}.tml circle{fill:var(--ink)}.tml.dim{opacity:.25}
+.tmhl{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#tmLab text{fill:var(--ink);stroke:var(--surface);paint-order:stroke;font-weight:600;text-anchor:middle;dominant-baseline:middle;pointer-events:none;font-family:var(--font-b,inherit)}
+.tmzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.tmzoom button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer;padding:0}
+.tmload{padding:20px;margin:0}
+.tmfacts b{font-size:15px}
+.tmseg{display:flex;overflow-x:auto;max-width:100%;scrollbar-width:none}.tmseg button{flex:none;white-space:nowrap}
+.tminfo{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.tminfo>div{min-width:0}.tminfo b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tminfo small{color:var(--ink-2)}.tminfo .note{margin:0}
+.tmic.lift{width:26px;height:4px;background:var(--ink);border-radius:2px;flex:none}
+.rplegend i.lft{background:var(--ink);height:2px}
+.mapic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--surface-2);overflow:hidden}
+.credit{text-align:center;font-size:12px;color:var(--ink-3);padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+
 .rphead{display:flex;align-items:center;justify-content:space-between;gap:12px}.rphead h2{margin:0}
 .rpmap,.locmap{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);min-height:120px;display:block}
 .rpmap>.note{padding:20px;margin:0}
@@ -630,6 +650,7 @@ body.login-open{overflow:hidden}
         <div class="stack">
           <div class="dayhead"><button class="chip" type="button" id="chip" aria-haspopup="dialog" aria-expanded="false"></button><span class="pill" id="resortPill"></span><div class="setup-pop" id="setupPop" hidden></div></div>
           <div class="card gpscard" id="gpsCard"></div>
+          <div class="card cklcard" id="mapCard" hidden></div>
           <div class="card cklcard" id="cklCard" hidden></div>
           <div class="card trk" id="trk"></div>
           <div class="card"><h2>Today's log</h2><div class="log" id="log"></div></div>
@@ -653,6 +674,7 @@ body.login-open{overflow:hidden}
     <section id="scrGroup" class="screen" hidden><div class="hub" id="grp"></div></section>
     <section id="scrHistory" class="screen" hidden><div class="hub" id="hist"></div></section>
   </main>
+  <footer class="credit">Made by Jacob Mallie and Claude Opus 5.5</footer>
 </div>
 
 <div id="loader" class="loader" hidden><div><div class="ring"></div><h2 id="loadTitle">Building your mountain</h2><p>Shaping terrain, cutting trails, hanging lifts</p></div></div>
@@ -1101,7 +1123,7 @@ function ringSVG(pct,color,r,sw){var c=2*Math.PI*r;return '<svg viewBox="0 0 '+(
 
 function refreshDay(){
   $('#chip').innerHTML=chipHTML();$('#resortPill').textContent=R.name;
-  refreshTrk();wireTrailPickers();refreshStats();refreshActions();refreshLog();refreshGps();refreshCkl();saveDay();
+  refreshTrk();wireTrailPickers();refreshStats();refreshActions();refreshLog();refreshGps();refreshMapCard();refreshCkl();saveDay();
 }
 function refreshTrk(){
   var d=S.day,a=d.active,sc=schemeOf(),h='',el=$('#trk');
@@ -2066,6 +2088,12 @@ function tPrep(w,o){return w.map(function(x){var p=x.g.map(function(q){return xy
   return{n:x.n,d:x.d,p:p,x0:Math.min.apply(null,xs),x1:Math.max.apply(null,xs),y0:Math.min.apply(null,ys),y1:Math.max.apply(null,ys)}})}
 /* One trail map per mountain, loaded once and kept for 30 days on the phone. */
 var TRC={};
+/* Public OpenStreetMap servers get busy, so try three of them, twice. */
+async function ovp(q){
+  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+  for(var i=0;i<hosts.length*2;i++){if(i===hosts.length)await new Promise(function(res){setTimeout(res,4000)});try{var r=await fetch(hosts[i%hosts.length],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok){var x=await r.json();if(x&&x.elements)return x}}catch(e){}}
+  return null;
+}
 function trailObj(rz){
   var o=TRC[rz.id];if(o&&o.status!=='error')return o;
   o=TRC[rz.id]={id:rz.id,ways:null,official:null,status:'loading',lat0:rz.lat,lng0:rz.lng};
@@ -2074,9 +2102,7 @@ function trailObj(rz){
     var key='skiday.pistes.'+rz.id,c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
     if(c&&c.w&&Date.now()-c.t<30*864e5){o.ways=tPrep(c.w,o);o.status=c.w.length?'ready':'none';return o}
     var q='[out:json][timeout:40];way["piste:type"="downhill"](around:9000,'+rz.lat+','+rz.lng+');out tags geom;';
-    /* Public OpenStreetMap servers get busy, so try three of them, twice. */
-    var hosts=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'],j=null;
-    for(var i=0;i<hosts.length*2&&!j;i++){if(i===hosts.length)await new Promise(function(res){setTimeout(res,4000)});try{var r=await fetch(hosts[i%hosts.length],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok){var x=await r.json();if(x&&x.elements)j=x}}catch(e){}}
+    var j=await ovp(q);
     if(!j){if(c&&c.w){o.ways=tPrep(c.w,o);o.status='ready'}else o.status='error';return o}
     var w=(j.elements||[]).filter(function(e){return e.geometry&&e.geometry.length>1}).map(function(e){var t=e.tags||{};return{n:t.name||t['piste:name']||'',d:OSM_LV[t['piste:difficulty']]||'',g:e.geometry.map(function(p){return[+p.lat.toFixed(5),+p.lon.toFixed(5)]})}});
     try{localStorage.setItem(key,JSON.stringify({t:Date.now(),w:w}))}catch(e){}
@@ -2258,6 +2284,172 @@ function trailsLayer(o,F,rz){
     var l=codeToLvl(w.d,rz),c=l?cols[l-1]:'#9AAEC0';
     return '<polyline points="'+w.p.map(function(q){var r=F.Pxy(q);return r[0].toFixed(1)+','+r[1].toFixed(1)}).join(' ')+'" fill="none" stroke="'+c+'" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
   }).join('');
+}
+
+/* ---------- Trail map ----------
+   Every run and lift on the mountain, drawn from OpenStreetMap. Where the resort
+   publishes an official run list, its names and colors are used. Drag to move,
+   pinch or use + and - to zoom, tap a line to see what it is. */
+var LIFT_NAME={chair_lift:'Chairlift',gondola:'Gondola',cable_car:'Tram',mixed_lift:'Chairlift and gondola',drag_lift:'Surface lift','t-bar':'T-bar','j-bar':'J-bar',platter:'Platter lift',rope_tow:'Rope tow',magic_carpet:'Magic carpet'};
+var LFC={};
+function getLifts(rz){
+  var o=LFC[rz.id];if(o&&o.st!=='error')return o.p;
+  o=LFC[rz.id]={st:'loading'};
+  o.p=(async function(){
+    var key='skiday.lifts.'+rz.id,c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
+    if(c&&c.l&&Date.now()-c.t<30*864e5){o.st='ready';return c.l}
+    var q='[out:json][timeout:40];way["aerialway"~"^('+Object.keys(LIFT_NAME).join('|')+')$"](around:9000,'+rz.lat+','+rz.lng+');out tags geom;';
+    var j=await ovp(q);
+    if(!j){o.st='error';return c&&c.l?c.l:[]}
+    var l=j.elements.filter(function(e){return e.geometry&&e.geometry.length>1}).map(function(e){var t=e.tags||{};return{n:t.name||'',k:t.aerialway,g:e.geometry.map(function(p){return[+p.lat.toFixed(5),+p.lon.toFixed(5)]})}});
+    try{localStorage.setItem(key,JSON.stringify({t:Date.now(),l:l}))}catch(e){}
+    o.st='ready';return l;
+  })();
+  return o.p;
+}
+function trailInfo(w,o,rz){var k=tnorm(w.n),off=o.official&&w.n?o.official[k]:null;var n=off?off[0]:w.n,c=off?off[1]:w.d;return{n:n,c:c,k:n?tnorm(n):'',lvl:codeToLvl(c,rz),off:!!off}}
+function tmFrame(o){
+  var xs=[],ys=[];o.ways.forEach(function(w){w.p.forEach(function(q){xs.push(q[0]);ys.push(q[1])})});
+  xs.sort(function(a,b){return a-b});ys.sort(function(a,b){return a-b});
+  function pc(a,f){return a[Math.max(0,Math.min(a.length-1,Math.round((a.length-1)*f)))]}
+  var x0=pc(xs,.01),x1=pc(xs,.99),y0=pc(ys,.01),y1=pc(ys,.99),pad=Math.max(150,Math.max(x1-x0,y1-y0)*.06);
+  x0-=pad;x1+=pad;y0-=pad;y1+=pad;
+  var w=x1-x0,h=y1-y0,W=1000,H=Math.round(W*h/w),sc=W/w;
+  return{W:W,H:H,x0:x0,x1:x1,y0:y0,y1:y1,sc:sc,Pxy:function(q){return[(q[0]-x0)*sc,(y1-q[1])*sc]},inv:function(sx,sy){return[x0+sx/sc,y1-sy/sc]}};
+}
+var TM=null;
+async function openTrailMap(rz){
+  closeTrailMap();
+  var eu=schemeFor(rz)==='eu',cols=SCHEMES[rz.scheme].colors;
+  var filters=[['all','All']].concat((eu?['G','B','K']:['G','B','K','DK']).map(function(c){return[c,codeLabel(c,rz).replace(/^./,function(x){return x.toUpperCase()})]})).concat([['sk','Skied']]);
+  var el=document.createElement('div');el.className='replay tmap';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',rz.name+' trail map');
+  el.innerHTML='<div class="rphead"><div><p class="eyebrow">'+esc(rz.region||'')+'</p><h2>'+esc(rz.name)+'</h2></div><button class="btn ghost sm" type="button" id="tmClose">Close</button></div>'
+    +'<div class="tmwrap" id="tmWrap"><p class="note tmload">Loading the trail map.</p><div class="tmzoom"><button type="button" id="tmIn" aria-label="Zoom in">+</button><button type="button" id="tmOut" aria-label="Zoom out">−</button><button type="button" id="tmMe" aria-label="Show where I am"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>'
+    +'<div class="tminfo" id="tmInfo" aria-live="polite"><span class="note">Tap a line to see the run or lift. Drag to move, pinch to zoom.</span></div>'
+    +'<div class="rpread tmfacts" id="tmFacts">'+tmFacts(rz,null,null)+'</div>'
+    +'<div class="seg tmseg" id="tmF" role="group" aria-label="Show">'+filters.map(function(f,i){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(i===0)+'">'+esc(f[1])+'</button>'}).join('')+'</div>'
+    +'<div class="rplegend" id="tmLeg"></div>'
+    +'<p class="note rpfine" id="tmSrc">Trail map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>';
+  document.body.appendChild(el);document.body.classList.add('rv-open');
+  TM={el:el,rz:rz,filt:'all',sel:null,me:null};
+  $('#tmClose').onclick=closeTrailMap;el.addEventListener('keydown',function(e){if(e.key==='Escape')closeTrailMap()});
+  $('#tmClose').focus({preventScroll:true});
+  $$('#tmF button').forEach(function(b){b.onclick=function(){TM.filt=b.dataset.f;$$('#tmF button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});tmStyle()}});
+  var lp=getLifts(rz).catch(function(){return[]});
+  var o=await getTrails(rz).catch(function(){return null});
+  if(!TM||TM.el!==el)return;
+  if(!o||!o.ways||!o.ways.length){$('#tmWrap').innerHTML='<p class="note tmload">'+(o&&o.status==='error'?'Could not load the trail map. The free map servers may be busy. Try again in a minute.':'This mountain has no runs on the free trail map yet.')+'</p>';return}
+  TM.o=o;TM.F=tmFrame(o);TM.sk=skiedOn(rz.id);
+  TM.T=o.ways.map(function(w){var i=trailInfo(w,o,rz);i.w=w;i.pts=w.p.map(function(q){var r=TM.F.Pxy(q);return r[0].toFixed(1)+','+r[1].toFixed(1)}).join(' ');return i});
+  TM.L=[];
+  $('#tmFacts').innerHTML=tmFacts(rz,o,null);
+  $('#tmLeg').innerHTML=(eu?[1,2,3]:[1,2,3,4]).map(function(l){return '<span><i style="background:'+cols[l-1]+(l===4?';background-image:repeating-linear-gradient(90deg,transparent 0 6px,var(--surface) 6px 9px)':'')+'"></i>'+esc(SCHEMES[rz.scheme].names[l-1])+'</span>'}).join('')+'<span><i style="background:'+cols[4]+'"></i>Park</span><span><i class="lft"></i>Lift</span>';
+  $('#tmSrc').innerHTML=(o.official?'Run names and colors from '+esc(rz.name)+'\'s official run list. ':'Run names and colors from OpenStreetMap, so a few can be off. ')+'Trail map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.';
+  tmBuild();
+  lp.then(function(l){if(!TM||TM.el!==el)return;TM.L=(l||[]).map(function(x){var p=x.g.map(function(q){return xyOf(o,q[0],q[1])});return{n:x.n,k:x.k,p:p,pts:p.map(function(q){var r=TM.F.Pxy(q);return r[0].toFixed(1)+','+r[1].toFixed(1)}).join(' ')}});tmBuild(true);$('#tmFacts').innerHTML=tmFacts(rz,o,TM.L)});
+}
+function tmFacts(rz,o,L){
+  var f=[];
+  if(rz.summitM)f.push(['Summit',fElev(rz.summitM)]);
+  if(rz.summitM&&rz.baseM)f.push(['Vertical',fElev(rz.summitM-rz.baseM)]);
+  var n=o?listOf(o).length:0;f.push(['Runs',o?(n?String(n):'None yet'):'…']);
+  var lifts=L?L.filter(function(x){return x.k!=='magic_carpet'&&x.k!=='rope_tow'}).length:null;f.push(['Lifts',L==null?'…':String(lifts)]);
+  return f.map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
+}
+function tmBuild(keepView){
+  var F=TM.F,rz=TM.rz,cols=SCHEMES[rz.scheme].colors,wrap=$('#tmWrap');
+  var under='',top='',lifts='';
+  TM.T.forEach(function(t,i){
+    var c=t.lvl?cols[t.lvl-1]:'#8FA3B6';
+    under+='<polyline points="'+t.pts+'"/>';
+    top+='<polyline data-i="'+i+'" points="'+t.pts+'" stroke="'+c+'"'+(t.lvl===4&&!/eu/.test(rz.scheme)?' stroke-dasharray="7 4"':'')+'/>';
+  });
+  TM.L.forEach(function(l,i){var a=l.pts.split(' '),s=a[0].split(','),e=a[a.length-1].split(',');lifts+='<g data-l="'+i+'"><polyline points="'+l.pts+'"/><circle cx="'+s[0]+'" cy="'+s[1]+'" r="3.5"/><circle cx="'+e[0]+'" cy="'+e[1]+'" r="3.5"/></g>'});
+  var vb=keepView&&TM.vb?TM.vb:null;
+  wrap.innerHTML='<svg id="tmSvg" viewBox="0 0 '+F.W+' '+F.H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trail map of '+esc(rz.name)+'"><rect x="-5000" y="-5000" width="'+(F.W+10000)+'" height="'+(F.H+10000)+'" fill="var(--surface-2)"/><g class="tmu">'+under+'</g><g class="tmt" id="tmT">'+top+'</g><g class="tml">'+lifts+'</g><g id="tmSel"></g><g id="tmLab"></g><g id="tmMeDot"></g></svg>'
+    +'<div class="tmzoom"><button type="button" id="tmIn" aria-label="Zoom in">+</button><button type="button" id="tmOut" aria-label="Zoom out">−</button><button type="button" id="tmMe" aria-label="Show where I am"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>';
+  TM.svg=$('#tmSvg');
+  var r=wrap.getBoundingClientRect(),a=(r.height||500)/(r.width||360);TM.a=a;
+  if(!vb){var w=F.W,h=F.W*a;if(h<F.H){h=F.H;w=h/a}vb={x:(F.W-w)/2,y:(F.H-h)/2,w:w,h:h};TM.full=Object.assign({},vb)}
+  TM.vb=vb;tmApply();tmStyle();tmWire();
+  if(GPS.on&&GPS.buf.length){var g=GPS.buf[GPS.buf.length-1];TM.me={lat:g.lat,lng:g.lng}}
+  tmMe(false);
+}
+function tmApply(){var v=TM.vb;TM.svg.setAttribute('viewBox',v.x.toFixed(1)+' '+v.y.toFixed(1)+' '+v.w.toFixed(1)+' '+v.h.toFixed(1));clearTimeout(TM.lt);TM.lt=setTimeout(function(){tmLabels();tmMeDraw()},140)}
+function tmZoom(f,cx,cy){
+  var v=TM.vb,full=TM.full,nw=Math.max(full.w/14,Math.min(full.w,v.w/f)),k=nw/v.w;
+  if(cx==null){cx=v.x+v.w/2;cy=v.y+v.h/2}
+  v.x=cx-(cx-v.x)*k;v.y=cy-(cy-v.y)*k;v.w=nw;v.h=nw*TM.a;tmClamp();tmApply();
+}
+function tmClamp(){var v=TM.vb,f=TM.full;v.x=Math.max(f.x-v.w*.25,Math.min(f.x+f.w-v.w*.75,v.x));v.y=Math.max(f.y-v.h*.25,Math.min(f.y+f.h-v.h*.75,v.y))}
+function tmPt(e){var r=TM.svg.getBoundingClientRect(),v=TM.vb,s=Math.max(v.w/r.width,v.h/r.height),ox=(r.width*s-v.w)/2,oy=(r.height*s-v.h)/2;return[v.x+(e.clientX-r.left)*s-ox,v.y+(e.clientY-r.top)*s-oy,s]}
+function tmWire(){
+  var svg=TM.svg,P={},start=null,moved=0;
+  $('#tmIn').onclick=function(){tmZoom(1.6)};$('#tmOut').onclick=function(){tmZoom(1/1.6)};$('#tmMe').onclick=function(){tmMe(true)};
+  svg.addEventListener('wheel',function(e){e.preventDefault();var p=tmPt(e);tmZoom(e.deltaY<0?1.25:1/1.25,p[0],p[1])},{passive:false});
+  svg.addEventListener('pointerdown',function(e){svg.setPointerCapture(e.pointerId);P[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;start=Object.keys(P).length===1?{x:e.clientX,y:e.clientY,t:Date.now()}:null});
+  svg.addEventListener('pointermove',function(e){
+    var p=P[e.pointerId];if(!p)return;var ids=Object.keys(P),r=svg.getBoundingClientRect(),s=Math.max(TM.vb.w/r.width,TM.vb.h/r.height);
+    if(ids.length===1){var dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);TM.vb.x-=dx*s;TM.vb.y-=dy*s;tmClamp();tmApply()}
+    else if(ids.length===2){var o=P[ids[0]===String(e.pointerId)?ids[1]:ids[0]],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);moved+=99;if(d0>0){var m=tmPt({clientX:(e.clientX+o.x)/2,clientY:(e.clientY+o.y)/2});tmZoom(d1/d0,m[0],m[1])}}
+    p.x=e.clientX;p.y=e.clientY;
+  });
+  function up(e){if(!P[e.pointerId])return;delete P[e.pointerId];if(start&&moved<8&&Date.now()-start.t<600)tmTap(e);start=null}
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',function(e){delete P[e.pointerId];start=null});
+}
+function tmTap(e){
+  var p=tmPt(e),F=TM.F,X=F.inv(p[0],p[1]),lim=26*p[2]/F.sc,best=null,bd=lim,kind=null;
+  TM.T.forEach(function(t,i){if(!tmShown(t))return;var w=t.w;if(X[0]<w.x0-lim||X[0]>w.x1+lim||X[1]<w.y0-lim||X[1]>w.y1+lim)return;var d=dWay(X,w);if(d<bd){bd=d;best=i;kind='t'}});
+  TM.L.forEach(function(l,i){var d=dWay(X,l);if(d<bd*.8){bd=d;best=i;kind='l'}});
+  if(best==null){TM.sel=null;$('#tmSel').innerHTML='';$('#tmInfo').innerHTML='<span class="note">Nothing there. Tap right on a line.</span>';return}
+  tmSelect(kind,best);
+}
+function tmSelect(kind,i){
+  var rz=TM.rz,info=$('#tmInfo'),cols=SCHEMES[rz.scheme].colors;
+  if(kind==='l'){var l=TM.L[i];TM.sel={l:i};$('#tmSel').innerHTML='<polyline points="'+l.pts+'" class="tmhl" stroke="#2A72B2"/>';
+    info.innerHTML='<span class="tmic lift" aria-hidden="true"></span><div><b>'+esc(l.n||'Unnamed lift')+'</b><small>'+esc(LIFT_NAME[l.k]||'Lift')+'</small></div>';return}
+  var t=TM.T[i],same=TM.T.filter(function(x){return t.k&&x.k===t.k}),pts=(same.length?same:[t]).map(function(x){return '<polyline points="'+x.pts+'" class="tmhl" stroke="'+(t.lvl?cols[t.lvl-1]:'#8FA3B6')+'"/>'}).join('');
+  TM.sel={k:t.k||null,i:i};$('#tmSel').innerHTML=pts;
+  var x=t.k?TM.sk[t.k]:null;
+  info.innerHTML=(t.lvl?glyph(t.lvl,26):'<span class="tq">?</span>')+'<div><b>'+esc(t.n||'Unnamed run')+'</b><small>'+esc(t.c?codeLabel(t.c,rz).replace(/^./,function(c){return c.toUpperCase()}):'Color unknown')+(t.n?' · '+(x?'Skied '+(x.n>1?x.n+' times':'once'):'Not skied yet'):'')+'</small></div>';
+}
+function tmShown(t){var f=TM.filt;if(f==='all')return true;if(f==='sk')return !!(t.k&&TM.sk[t.k]);if(schemeFor(TM.rz)==='eu'&&f==='K')return t.c==='K'||t.c==='DK';return t.c===f}
+function tmStyle(){
+  if(!TM||!TM.T)return;var ps=$$('#tmT polyline');
+  ps.forEach(function(p){var t=TM.T[+p.dataset.i];p.classList.toggle('dim',!tmShown(t))});
+  var u=$$('.tmu polyline');u.forEach(function(p,i){p.classList.toggle('dim',!tmShown(TM.T[i]))});
+  var tl=$('.tml');if(tl)tl.classList.toggle('dim',TM.filt!=='all');
+  if(TM.filt==='sk'&&!TM.T.some(tmShown))$('#tmInfo').innerHTML='<span class="note">No runs skied here yet. Log a run with a trail name and it lights up.</span>';
+  tmLabels();
+}
+function tmLabels(){
+  if(!TM||!TM.svg)return;var g=$('#tmLab');if(!g)return;
+  var v=TM.vb,z=TM.full.w/v.w;if(z<1.9){g.innerHTML='';return}
+  var r=TM.svg.getBoundingClientRect(),s=Math.max(v.w/r.width,v.h/r.height),fs=12*s,best={};
+  TM.T.forEach(function(t){if(!t.n||!tmShown(t))return;var n=t.w.p.length;var len=Math.hypot(t.w.x1-t.w.x0,t.w.y1-t.w.y0);if(!best[t.k]||len>best[t.k].len)best[t.k]={t:t,len:len}});
+  var boxes=[],out='';
+  Object.keys(best).forEach(function(k){var t=best[k].t,q=TM.F.Pxy(t.w.p[Math.floor(t.w.p.length/2)]);if(q[0]<v.x||q[0]>v.x+v.w||q[1]<v.y||q[1]>v.y+v.h)return;
+    var bw=(t.n.length*7.2+10)*s,bh=18*s,bx=q[0]-bw/2,by=q[1]-bh/2;if(boxes.some(function(b){return bx<b[0]+b[2]&&bx+bw>b[0]&&by<b[1]+b[3]&&by+bh>b[1]}))return;boxes.push([bx,by,bw,bh]);
+    out+='<text x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" font-size="'+fs.toFixed(2)+'" stroke-width="'+(3.2*s).toFixed(2)+'">'+esc(t.n)+'</text>'});
+  g.innerHTML=out;
+}
+function tmMe(ask){
+  function put(){var g=$('#tmMeDot');if(!g||!TM.me||!TM.o)return;var q=TM.F.Pxy(xyOf(TM.o,TM.me.lat,TM.me.lng)),f=TM.full;
+    if(q[0]<f.x-200||q[0]>f.x+f.w+200||q[1]<f.y-200||q[1]>f.y+f.h+200){g.innerHTML='';if(ask)toast('You are not at '+TM.rz.name+' right now');return}
+    TM.meQ=q;tmMeDraw();
+    if(ask){var v=TM.vb;v.x=q[0]-v.w/2;v.y=q[1]-v.h/2;if(TM.full.w/v.w<2.5)tmZoom(2.5/(TM.full.w/v.w),q[0],q[1]);else{tmClamp();tmApply()}}}
+  if(!ask){put();return}
+  if(GPS.on&&GPS.buf.length){var b=GPS.buf[GPS.buf.length-1];TM.me={lat:b.lat,lng:b.lng};put();return}
+  if(!navigator.geolocation){toast('This browser cannot share your location');return}
+  navigator.geolocation.getCurrentPosition(function(p){if(!TM)return;TM.me={lat:p.coords.latitude,lng:p.coords.longitude};put()},function(e){toast(e.code===1?'Location is off for this site. Allow it in your browser settings.':'Could not find your location. Try again outside.')},{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+}
+function tmMeDraw(){var g=$('#tmMeDot');if(!g||!TM.meQ)return;var r=TM.svg.getBoundingClientRect(),s=Math.max(TM.vb.w/(r.width||1),TM.vb.h/(r.height||1)),q=TM.meQ;g.innerHTML='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(16*s).toFixed(2)+'" fill="#2A72B2" fill-opacity=".22"/><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(7*s).toFixed(2)+'" fill="#2A72B2" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/>'}
+function closeTrailMap(){if(!TM)return;clearTimeout(TM.lt);try{TM.el.remove()}catch(e){}document.body.classList.remove('rv-open');TM=null}
+function refreshMapCard(){
+  var el=$('#mapCard');if(!el||!R)return;if(R.lat==null){el.hidden=true;return}
+  el.hidden=false;
+  el.innerHTML='<button type="button" class="cklbtn" id="mapOpen"><span class="mapic" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><path d="M4 36 L17 13 L24 24 L29 17 L40 36 Z" fill="#E9F1F7" stroke="#10283D" stroke-width="2" stroke-linejoin="round"/><path d="M17 13 L14 19 L20 21 L18 28" fill="none" stroke="#2FA36B" stroke-width="2.4" stroke-linecap="round"/><path d="M29 17 L31 24 L27 30" fill="none" stroke="#2D7FD6" stroke-width="2.4" stroke-linecap="round"/><path d="M8 33 L22 9" stroke="#10283D" stroke-width="1.4" stroke-dasharray="2 2"/></svg></span><div><h2>'+esc(R.name)+' trail map</h2><p class="note">Every run and lift. Tap a line to see its name.</p></div><span class="chev" aria-hidden="true">›</span></button>';
+  $('#mapOpen').onclick=function(){openTrailMap(R)};
 }
 
 /* ---------- Replay ---------- */
@@ -2639,7 +2831,7 @@ function init(){
   $('#brandHome').onclick=goHome;
   restoreDay();
   initCloud();
-  window.__ski={S:S,pickResort:pickResort,get R(){return R},trailMatch:trailMatch,trailsLoad:trailsLoad,get TR(){return TR},LOC:LOC,renderLoc:renderLoc,openWrapped:openWrapped,openChecklist:openChecklist,allHist:allHist,G:G,openReplay:openReplay};
+  window.__ski={openTrailMap:openTrailMap,S:S,pickResort:pickResort,get R(){return R},trailMatch:trailMatch,trailsLoad:trailsLoad,get TR(){return TR},LOC:LOC,renderLoc:renderLoc,openWrapped:openWrapped,openChecklist:openChecklist,allHist:allHist,G:G,openReplay:openReplay};
 }
 init();
 })();
