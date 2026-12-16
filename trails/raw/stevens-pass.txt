@@ -1,0 +1,50 @@
+# www.stevenspass.com terrain status, 2026-12-16
+Promenade|G
+Crest Trail|B
+Showcase|B
+Skid Road|B
+I-5|K
+Lower Diamond|K
+Roller Coaster|K
+Trapper|K
+Double Diamond|DK
+Wild Katz|DK
+Brennan's Trail|B
+Broadway|B
+Waterfall|B
+Lower Mavericks Park|P
+Midway Park|P
+Upper Mavericks Park|P
+76 Road|G
+Easy Street|G
+Tye Creek|G
+Barrier Ridge|B
+Blue Trail|B
+Hagen Hill|B
+Hog Heaven|B
+Hog Wild|B
+Hoot 'n Holler|B
+International|B
+Marmot Meadows|B
+Rock n Blue|B
+SkyLine|B
+Slow Poke|B
+Walls Street|B
+Barrier Bowl|K
+Exhibition|K
+Lower Terminal|K
+Panorama|K
+Parachute 1|K
+Training Grounds Park|P
+Aquarius|B
+Gemini|B
+Lower Gemini|B
+Outer Limits|B
+South Divide|B
+Aquarius Face|K
+Borealis|K
+Lower Voltage|K
+Orion|K
+Pegasus|K
+Shooting Star|K
+Corona Bowl|DK
