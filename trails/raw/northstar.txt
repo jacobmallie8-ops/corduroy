@@ -1,0 +1,109 @@
+# www.northstarcalifornia.com terrain status, 2026-12-16
+Lookout Bypass|B
+Schwarzstrasse|B
+Washoe|B
+Boca|K
+Gooseneck|K
+Lookout Glade|K
+Martis|K
+Prosser|K
+Stampede|K
+Sugar Pine Glade|K
+The Camp Glade|K
+Webber|K
+Lower Main Street|G
+Lumberjack|G
+Skid Trail|G
+Upper Main Street|G
+Axe Handle|B
+Bear Crawl|B
+Cascades|B
+Cat's Face|B
+Coyote Crossing|B
+Delight|B
+Drop Off|B
+Dutchman|B
+Eagle Chute|B
+East Ridge|B
+Flying Squirrel|B
+Logger's Loop|B
+Lookout Road|B
+Lower Grouse Alley|B
+Luggi's|B
+Powder Bowl|B
+Stump Alley|B
+The Chute|B
+The Flume|B
+Upper Jibboom|B
+West Ridge|B
+Crosscut|K
+Hornet's Nest|K
+Jibboom|K
+Sawmill Glade|K
+Spring Board|K
+Surprise|K
+The Plunge|K
+Tonini's|K
+Upper Grouse Alley|K
+Carpet Bowl|G
+Easy Street|G
+Lower Lion's Way|G
+The Gulch|G
+Wood Cutter|G
+Bobcat Bowl|B
+Boondocks|B
+Christmas Tree|B
+Cowboy Pass|B
+Deerskin|B
+Gateway|B
+Goldmine|B
+Home Run|B
+Hoot Owl|B
+Lower Pioneer|B
+Northern Lights|B
+Overland Trail|B
+Shortcut|B
+Sodergren's|B
+The Face|B
+The Glades|B
+The Gully|B
+Timberline|B
+Upper Lion's Way|B
+Upper Lookout Bypass|B
+Upper Pioneer|B
+Wagon Wheel KAZ|B
+Lower Chute|B
+Forerunner|P
+Lil Stash|P
+Moonshine|P
+Pinball|P
+Pipeline|P
+Playground|P
+Sidewinder|P
+The Straits|P
+Upper Main St.|P
+Backdoor|B
+Castle Peak|B
+Drifter|B
+Drifter Connector|B
+Lower Burnout|B
+The Islands|B
+Burnout|K
+Challenger|K
+Down Under|K
+Follow Me|K
+Iron Horse|K
+Monument Glade|K
+Polaris|K
+Promised Land|K
+Rail Splitter|K
+Sierra Grande|K
+The Rapids|K
+Why Not|K
+Bearly|G
+Condo Run|G
+Lynx Luge|G
+Village Run|G
+Coyote Fork|B
+Lynx Luge|B
+The Woods|B
