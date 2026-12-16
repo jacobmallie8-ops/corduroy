@@ -1,0 +1,87 @@
+# www.mountsnow.com terrain status, 2026-12-16
+Grommet|P
+Inferno|P
+Iron Run|P
+Junkyard|P
+Lower Fool's Gold|P
+Mineshaft|P
+Narrow Gauge|P
+Nitro|P
+Prospector|P
+Rusty Nail|P
+The Farm|P
+The Gulch|P
+Tunnel Vision|P
+Upper Fool's Gold|P
+Beaver Hill|G
+Cooper's Junction|G
+Deer Run|G
+Launch Pad|G
+Long John|G
+Low Traverse|G
+N.E. Time|G
+Seasons Pass|G
+Snowdance|G
+Somerset Road|G
+Sweet Sixteen|G
+Switchback|G
+Tin Lizzy|G
+Canyon|B
+Cascade|B
+Charlie's Chase|B
+Choke|B
+Committed|B
+Cut-Off|B
+Drifter|B
+Drop|B
+Ego Alley|B
+High Traverse|B
+Hop|B
+Illusion|B
+Ledge|B
+Link|B
+Little John|B
+Lodge|B
+Lower Exhibition|B
+One More Time|B
+Overbrook|B
+Ridge|B
+Roller Coaster|B
+Sap Bucket|B
+Shootout|B
+Short Fuse|B
+Snowdance Pitch|B
+South Bowl|B
+Tramline|B
+Uncles|B
+Under Pressure|B
+Upper Exhibition|B
+Ledge|K
+Pat's Pitch|K
+Yard Sale|K
+River Run|B
+Second Thoughts|B
+Skyline|B
+Boulder Pile|K
+Challenger|K
+Chute|K
+Fallen Timbers|K
+Free Fall|K
+Jaws|K
+Little Steep|K
+Olympic|K
+PDF|K
+Plummet|K
+Ripcord|DK
+Bear Paw|G
+Big Dipper|B
+Cloud Nine|B
+Little Dipper|B
+Milky Way|B
+Moonbeam|B
+Moonwalk|B
+One Small Step|B
+Shooting Star|B
+Sunspot|B
+Thanks Walt|B
+Bear Trap|K
