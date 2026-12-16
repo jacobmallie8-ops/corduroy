@@ -1,0 +1,185 @@
+# www.mammothmountain.com mountain report, 2026-12-16
+Agee's Run|K
+Andy's Double Gold|K
+Apple Pie|G
+Arriba (Lower)|B
+Arriba (Upper)|B
+Blue Ox|K
+Bristlecone|B
+Broadway|B
+Center Bowl|B
+China Bowl|K
+Christmas Bowl|K
+Climax|DK
+Comeback Trail|B
+Comin' Thru|B
+Cornice Bowl|K
+Coyote|B
+Critters|B
+Disco Playground|P
+Drop 18|K
+Dropout Chutes|DK
+Dry Creek|K
+Dry Creek (Lower)|B
+Dry Creek (Upper)|DK
+Easy Rider|G
+Europa Cup|B
+Exhibition|B
+Forest Trail|P
+Glades|K
+Gravy Chute|K
+Gremlins Gulch|B
+Hangman's Hollow|DK
+Huevos Grande|DK
+Jill's Pipe|?
+Jill's Run|G
+Kiwi Flats|DK
+Knee Deep|B
+Lodgepole|B
+Lost in the Woods|B
+MJB's|DK
+Main Park|P
+Main Pipe|?
+Mambo (Lower)|B
+Mambo (Upper)|B
+Monument|DK
+New Critters|B
+Old 10 Breakover|K
+Old Comeback|B
+Oops|B
+Outpost Glades|K
+Over Easy|B
+Paranoid Chutes|DK
+Paranoid Flats|DK
+Patrolmen's|K
+Phantom's Escape|B
+Philippe's|DK
+Ponderosa|B
+Ralphie's|B
+Reds Lake Run|B
+Ricardo Bluffs|K
+Rigley's Bowl|B
+Road Runner (Middle)|B
+Road Runner (Upper)|B
+Road Runner Lower (Bottom Half)|G
+Road Runner Lower (Top Half)|B
+Rogers' Ridge|K
+Rooster Tail|K
+Rusty's|B
+Saddle Bowl|B
+Santiago|B
+Santiago Bowl|K
+Scotty's|K
+Secret Spot|B
+Sesame Street|G
+Silver Tip|B
+Skyline|K
+St. Anton|B
+St. Anton (Lower)|B
+St. Anton (Upper)|B
+St. Moritz|G
+Starr Chutes|K
+Stump Alley|B
+Surprise|B
+Terry's Run|B
+The Bear|DK
+The Hemlocks|DK
+The Hemlocks (Terrain Features)|P
+The Snowflakes / Fascination|K
+Top of the World|DK
+Training Wheels|B
+Twilight Zone|?
+Wall|K
+Wall Street|B
+Walter's|DK
+West Bowl|K
+Whitebark Bowl (Lower)|K
+Whitebark Bowl (Upper)|K
+Whitebark Ridge|B
+Wipeout Chutes|DK
+Woolly's Woods|?
+World Cup|B
+Antin Alley / Chickadee|B
+Avalanche|B
+Avalanche Chutes|DK
+Big Bird|G
+Bluejay|K
+Canyon Connector|B
+Carousel|P
+Cloverleaf|B
+Crosswalk|B
+Downhill (Lower)|B
+Downhill (Upper)|B
+Encore|K
+Face of Five (Lower)|K
+Face of Five (Upper)|K
+Follow Me|B
+Ginger Bread|G
+Grizzly (Upper)|DK
+Grizzly Lower|K
+Hansel|G
+Haven't the Foggiest|B
+Huck's Drop|?
+Hully Gully|B
+Jibs & More|P
+Jibs & More (Trail)|B
+Little Bird|G
+Milk Run|G
+Quicksilver|B
+Redtail|B
+Redwing|B
+Relief|B
+Repeat 22|B
+Roller Coaster (Lower)|B
+Roller Coaster (Upper)|B
+Round About|G
+Round Robin|G
+Sanctuary|K
+School Yard|G
+Shaft|DK
+Side Show|B
+Sliver|K
+Snake Run|P
+Solitude (Lower)|B
+Solitude (Upper)|B
+South Park|P
+Spring Canyon|G
+Sunset|K
+Sunshine Glades|K
+Swell|B
+The Acts|K
+Triangle|K
+Village Ski Back Trail|B
+Viva (Lower)|K
+Viva (Upper)|DK
+Way Home|B
+Wonderland Playground|P
+Back for More (Lower)|G
+Back for More (Upper)|B
+Bridges|B
+Christmas Tree|B
+Dave's Glades|K
+Dave's Run|K
+Dragon Alley|B
+Dragon's Back|DK
+Dragon's Pass|DK
+Dragon's Tail|DK
+Eagle Playground|P
+Goldhill (Lower)|B
+Goldhill (Upper)|B
+Goldie's Flight|?
+Head Chutes|DK
+Holiday|G
+Juniper|B
+Lupin|G
+Main Traverse|B
+Manzanita|B
+Pumpkin|G
+Ricochet (Lower)|B
+Ricochet (Upper)|K
+Roma's Glades|K
+Roma's Road|B
+Sleepy Hollow|G
+Slot|B
+Watertank|B
+Wazoo|DK
