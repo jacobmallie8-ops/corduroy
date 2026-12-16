@@ -491,6 +491,63 @@ body.login-open{overflow:hidden}
 .tsug .tn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tsug small{color:var(--ink-3);font-size:13px;flex:none}
 .tsug .tq{width:18px;text-align:center;color:var(--ink-3);font-weight:700}
+
+.cklcard{padding:0}
+.cklbtn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:inherit}
+.cklbtn h2{margin:0 0 2px;font-size:17px}.cklbtn>div:nth-child(2){flex:1;min-width:0}
+.cklring{position:relative;width:56px;height:56px;flex:none}.cklring svg{width:56px;height:56px}.cklring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-d);font-size:14px}
+.chev{font-size:26px;color:var(--ink-3);flex:none}
+.ckseg{display:flex;margin:10px 0}.ckseg button{flex:1}
+.cklist{display:grid;gap:2px;max-height:46vh;overflow:auto;margin-top:4px}
+.ckrow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px}
+.ckrow .tn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ckrow small{color:var(--ink-3);font-size:13px;flex:none}
+.ckrow.done .tn{font-weight:600}
+.ckbox{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;flex:none}
+.ckrow.done .ckbox{background:#2FA36B;border-color:#2FA36B}
+.ckhrow{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.topspd b{display:block;font-family:var(--font-d);font-size:44px;line-height:1.1;margin:2px 0}.topspd b small{font-size:18px;color:var(--ink-2)}
+.rpcard{display:flex;align-items:center;justify-content:space-between;gap:14px}.rpcard h2{margin:0 0 2px}.rpcard .btn{flex:none}
+.hrp{margin-left:6px;flex:none}
+.replay{position:fixed;inset:0;z-index:85;overflow:auto;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto}
+.replay>*{flex:none}
+.rphead{display:flex;align-items:center;justify-content:space-between;gap:12px}.rphead h2{margin:0}
+.rpmap,.locmap{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);min-height:120px;display:block}
+.rpmap>.note{padding:20px;margin:0}
+.rpmap svg,.locmap svg{display:block;width:100%;height:auto}
+.locmap{margin-top:12px}
+.rpctl{display:flex;align-items:center;gap:12px}.rpctl input{flex:1;min-width:0;accent-color:#2A72B2}
+.rpread{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rpread div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-width:0}
+.rpread span{display:block;font-size:12px;color:var(--ink-3);font-weight:600}.rpread b{display:block;font-family:var(--font-d);font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.rpread{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rplegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--ink-2);align-items:center}.rplegend i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle}.rplegend .u{color:var(--ink-3)}
+.rpruns{display:grid;gap:4px}
+.rprun{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.rprun .tn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rprun small{color:var(--ink-3);flex:none}
+.rprun[aria-pressed=true]{border-color:#2A72B2;box-shadow:0 0 0 2px #2A72B2 inset}
+.rpfine{margin:4px 0 0;font-size:12px}
+.loccard .gpsrow h2{margin:0 0 2px}
+.loclist{display:grid;gap:4px;margin-top:10px}
+.locrow{display:flex;align-items:center;gap:10px;padding:6px 2px}
+.locrow .tn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.locrow small{color:var(--ink-3);font-size:13px;flex:none}
+.lav{width:30px;height:30px;border-radius:50%;background:#6A5ACD;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.pinic{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E0794A;flex:none}
+.locpill{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border-radius:14px;background:var(--surface-2);font-size:14px}
+.locpill span{display:flex;align-items:center;gap:8px;min-width:0}.locpill .lglink{padding:4px 6px}
+.wrap{position:fixed;inset:0;z-index:88;background:radial-gradient(120% 90% at 50% 0%,#2A72B2 0%,#173F66 55%,#0C2338 100%);color:#fff;display:grid;place-items:center;padding:calc(56px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));outline:none}
+.wrbars{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:calc(110px + env(safe-area-inset-right,0px));display:flex;gap:5px;z-index:3}
+.wrbars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}.wrbars i.d{background:#fff}.wrbars i.c{background:#F3C969}
+.wrbody{position:relative;z-index:2;width:min(560px,100%);display:grid;gap:14px;animation:rvPop .55s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.wrbody .arow{pointer-events:auto}
+.wrey{margin:0;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#BFDDF7}
+.wrbig{font-family:var(--font-d);font-weight:700;font-size:clamp(48px,15vw,96px);line-height:1;color:#F3C969;overflow-wrap:anywhere}
+.wrbig small{font-size:.38em;color:#fff;font-weight:600}
+.wrsub{margin:0;font-size:clamp(18px,4.6vw,22px);line-height:1.4;color:#fff;max-width:30ch}
+.wract{margin-top:12px;position:relative;z-index:4}
+.wrghost{color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.wrnav{position:fixed;top:0;bottom:0;width:38%;border:0;background:none;cursor:pointer;z-index:1}.wrprev{left:0}.wrnext{right:0;width:62%}
+.wrap .rvskip{z-index:5}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
@@ -573,6 +630,7 @@ body.login-open{overflow:hidden}
         <div class="stack">
           <div class="dayhead"><button class="chip" type="button" id="chip" aria-haspopup="dialog" aria-expanded="false"></button><span class="pill" id="resortPill"></span><div class="setup-pop" id="setupPop" hidden></div></div>
           <div class="card gpscard" id="gpsCard"></div>
+          <div class="card cklcard" id="cklCard" hidden></div>
           <div class="card trk" id="trk"></div>
           <div class="card"><h2>Today's log</h2><div class="log" id="log"></div></div>
         </div>
@@ -888,14 +946,14 @@ function finalizeEvent(e){
     var est=estRun(e.lvl,dur);
     e.distM=e.distOv>0?e.distOv:est.distM;
     e.dropM=e.dropOv>0?e.dropOv:est.dropM*(e.distOv>0&&est.distM>0?e.distOv/est.distM:1);
-    e.avgMs=dur>0?e.distM/(dur*60):0;e.topMs=e.avgMs*1.4;
+    e.avgMs=dur>0?e.distM/(dur*60):0;e.topMs=e.gpsTop>0?e.gpsTop:0;
   }
   e.kcal=e.met*S.weight*dur/60;e.load=dur*effW(e.met);return e;
 }
 function summarize(evs){
   var s={kcal:0,load:0,runs:[],vert:0,dist:0,top:0,ski:0,lift:0,brk:0,lifts:0,hrN:0,hrSum:0,zones:[0,0,0,0],lv:[0,1,2,3,4].map(function(){return{min:0,runs:0,kcal:0,load:0,met:0}})};
   evs.forEach(function(e){var dur=e.endMin-e.startMin;s.kcal+=e.kcal;s.load+=e.load;var z=e.met<2?0:e.met<4.5?1:e.met<6.5?2:3;s.zones[z]+=dur;
-    if(e.kind==='run'){s.runs.push(e);s.vert+=e.dropM;s.dist+=e.distM;s.top=Math.max(s.top,e.topMs);s.ski+=dur;var L=s.lv[e.lvl-1];L.min+=dur;L.runs++;L.kcal+=e.kcal;L.load+=e.load;L.met+=e.met*dur;if(e.hr>0){s.hrN++;s.hrSum+=e.hr}}
+    if(e.kind==='run'){s.runs.push(e);s.vert+=e.dropM;s.dist+=e.distM;if(e.topMs>s.top){s.top=e.topMs;s.topRun=e.name}s.ski+=dur;var L=s.lv[e.lvl-1];L.min+=dur;L.runs++;L.kcal+=e.kcal;L.load+=e.load;L.met+=e.met*dur;if(e.hr>0){s.hrN++;s.hrSum+=e.hr}}
     else if(e.kind==='break')s.brk+=dur;else{s.lift+=dur;s.lifts++}});
   s.strain=strainOf(s.load);s.avgMs=s.ski?s.dist/(s.ski*60):0;return s;
 }
@@ -1043,7 +1101,7 @@ function ringSVG(pct,color,r,sw){var c=2*Math.PI*r;return '<svg viewBox="0 0 '+(
 
 function refreshDay(){
   $('#chip').innerHTML=chipHTML();$('#resortPill').textContent=R.name;
-  refreshTrk();wireTrailPickers();refreshStats();refreshActions();refreshLog();refreshGps();saveDay();
+  refreshTrk();wireTrailPickers();refreshStats();refreshActions();refreshLog();refreshGps();refreshCkl();saveDay();
 }
 function refreshTrk(){
   var d=S.day,a=d.active,sc=schemeOf(),h='',el=$('#trk');
@@ -1168,7 +1226,7 @@ function showReport(rerender){
   if(!evs.some(function(e){return e.kind==='run'}))return;
   var s=summarize(evs),b=band(s.strain),sc=schemeOf(),runs=s.runs,rz=R;
   var hist=store.get('history',[]),prev=null,ah=allHist();for(var i=ah.length-1;i>=0;i--){if(ah[i].id!==d.id){prev=ah[i];break}}
-  if(!rerender){hist=hist.filter(function(h){return h.id!==d.id});hist.push({id:d.id,date:new Date().toISOString(),resort:rz.name,vertM:s.vert,distM:s.dist,runs:runs.length,strain:s.strain,kcal:s.kcal,skiMin:s.ski,resortId:rz.id});store.set('history',hist.slice(-12));cloudSaveDay(hist[hist.length-1])}
+  if(!rerender){hist=hist.filter(function(h){return h.id!==d.id});var trk=trackOfDay();if(trk)saveTrackLocal(d.id,trk);hist.push({id:d.id,date:new Date().toISOString(),resort:rz.name,vertM:s.vert,distM:s.dist,runs:runs.length,strain:s.strain,kcal:s.kcal,skiMin:s.ski,resortId:rz.id,rn:runNamesOf(runs).slice(0,80),topMs:s.top>0?Math.round(s.top*10)/10:0,topRun:s.top>0?s.topRun:null,hasTrack:!!trk});store.set('history',hist.slice(-40));cloudSaveDay(hist[hist.length-1],trk)}
   var longest=runs.slice().sort(function(a,c){return(c.endMin-c.startMin)-(a.endMin-a.startMin)})[0],big=runs.slice().sort(function(a,c){return c.dropM-a.dropM})[0],hard=runs.slice().sort(function(a,c){return c.met-a.met})[0];
   var tot=s.ski+s.lift+s.brk||1,date=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   var lede=b.n+'. '+runs.length+(runs.length===1?' run':' runs')+' and about '+fElev(s.vert)+' of vertical between '+fClock(evs[0].startMin)+' and '+fClock(evs[evs.length-1].endMin)+'.';
@@ -1178,11 +1236,13 @@ function showReport(rerender){
   var esb=Math.max(.1,s.vert/443),pizza=s.kcal/285,zN=['Rest','Light','Moderate','Vigorous'],zC=['#B8CBDB','#7DB8EA','#EE9A74','#E4674A'],zt=s.zones.reduce(function(a,c){return a+c},0)||1;
   function cmpRow(label,cur,old,fmt){if(old==null)return '';var p=old?(cur-old)/old*100:0,up=p>=0;return '<div><span>'+label+'</span><b>'+fmt(cur)+'</b><span class="'+(up?'up':'dn')+'">'+(up?'▲':'▼')+' '+Math.abs(Math.round(p))+'% vs last day</span></div>'}
   var cmp=prev?'<div class="cmp">'+cmpRow('Vertical',s.vert,prev.vertM,function(v){return fElev(v)})+cmpRow('Runs',runs.length,prev.runs,function(v){return v})+cmpRow('Shred',s.strain,prev.strain,function(v){return Math.round(v)})+'</div><p class="note" style="margin-top:10px">Compared with your previous day, last at '+esc(prev.resort)+'.</p>':'<p class="empty">Finish another day and it will show up here for a side by side. Every day you finish is saved to your account under History.</p>';
-  var runRows=runs.map(function(r){var lv=rz.scheme==='eu'&&r.lvl<5?Math.min(r.lvl,3):r.lvl;return '<div class="rr"><span class="t">'+fClock(r.startMin)+'</span>'+glyph(lv,22)+'<b style="min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(r.name)+'</b><span class="v">'+fMS(r.endMin-r.startMin)+' · about '+fDist(r.distM)+' · about '+fElev(r.dropM)+(r.hr>0?' · '+r.hr+' bpm':'')+'</span></div>'}).join('');
+  var runRows=runs.map(function(r){var lv=rz.scheme==='eu'&&r.lvl<5?Math.min(r.lvl,3):r.lvl;return '<div class="rr"><span class="t">'+fClock(r.startMin)+'</span>'+glyph(lv,22)+'<b style="min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(r.name)+'</b><span class="v">'+fMS(r.endMin-r.startMin)+' · about '+fDist(r.distM)+' · about '+fElev(r.dropM)+(r.hr>0?' · '+r.hr+' bpm':'')+(r.topMs>0?' · top '+fSpd(r.topMs):'')+'</span></div>'}).join('');
   var g=GEAR[S.gear.type];
   var hrTile=s.hrN?'<div class="hl"><span>Avg heart rate</span><b>'+Math.round(s.hrSum/s.hrN)+' bpm</b><i>'+s.hrN+(s.hrN===1?' run':' runs')+' with heart rate</i></div>':'<div class="hl"><span>Heart rate</span><b>Not added</b><i>Add it to a run with Edit</i></div>';
   var html='<div class="rep-hero"><div><p class="eyebrow">'+esc(rz.name)+' · '+date+'</p><h1>Your ski day</h1><p class="lede">'+lede+'</p><p class="arow" style="margin-top:14px"><button class="btn primary sm sharebtn" type="button">Share your day</button><button class="btn soft sm pdfbtn" type="button" hidden>Download PDF report</button></p></div><div class="bigring" id="bigRing">'+ringSVG(0,b.c,84,15).replace('<circle cx="99" cy="99" r="84" fill="none" stroke="'+b.c+'"','<circle class="v" cx="99" cy="99" r="84" fill="none" stroke="'+b.c+'"')+'<div class="c"><div><b id="strainNum">0</b><span>Shred</span><i>'+b.n+'</i></div></div></div></div>';
   html+='<div class="sgrid"><div class="stile"><span class="l">Vertical, est.</span><b id="sV">0</b><span class="s">About '+esb.toFixed(1)+' Empire State Buildings</span></div><div class="stile"><span class="l">Distance, est.</span><b id="sD">0</b><span class="s">Across '+runs.length+(runs.length===1?' run':' runs')+'</span></div><div class="stile"><span class="l">Calories</span><b id="sK">0</b><span class="s">About '+pizza.toFixed(1)+' slices of pizza</span></div><div class="stile"><span class="l">Ski time</span><b>'+fDur(s.ski)+'</b><span class="s">'+Math.round(s.ski/tot*100)+'% of your day</span></div><div class="stile"><span class="l">Lift and queue</span><b>'+fDur(s.lift)+'</b><span class="s">'+s.lifts+(s.lifts===1?' ride':' rides')+' between runs</span></div><div class="stile"><span class="l">Breaks</span><b>'+fDur(s.brk)+'</b><span class="s">Counted as rest</span></div></div>';
+  if(s.top>0)html+='<div class="card topspd"><div><span class="eyebrow">Top speed</span><b>'+Math.round(spdNum(s.top))+'<small> '+spdUnit()+'</small></b><span class="note">'+esc(s.topRun||'')+'. Measured by GPS, so it can be a few '+spdUnit()+' off.</span></div></div>';
+  var rtk=trackOfDay();if(rtk)html+='<div class="card rpcard"><div><h2>Replay your day</h2><p class="note">Watch your whole day on the trail map, colored by speed.</p></div><button class="btn primary sm" type="button" id="repReplay">Open replay</button></div>';
   html+='<div class="card"><h2>Time and Shred by trail level</h2>'+lvRows+'<p class="note">Shred points show how much of your day score came from each level. Harder trails earn more points per minute.</p></div>';
   html+='<div class="card"><h2>Shred through the day</h2><div class="chart">'+strainSVG(evs)+'</div><p class="note" style="margin-top:8px">The line climbs with every run. Dots are runs colored by trail level, and shaded bands are breaks.</p></div>';
   html+='<div class="two"><div class="card"><h2>Where the time went</h2><div class="splitbar"><i style="width:'+(s.ski/tot*100)+'%;background:var(--accent)"></i><i style="width:'+(s.lift/tot*100)+'%;background:var(--ink-3)"></i><i style="width:'+(s.brk/tot*100)+'%;background:var(--warm)"></i></div><div class="legendrow"><div><span class="dot" style="background:var(--accent)"></span>Skiing<b>'+fDur(s.ski)+'</b></div><div><span class="dot" style="background:var(--ink-3)"></span>Lifts and queues<b>'+fDur(s.lift)+'</b></div><div><span class="dot" style="background:var(--warm)"></span>Breaks<b>'+fDur(s.brk)+'</b></div></div></div><div class="card"><h2>Effort zones</h2><div class="splitbar">'+s.zones.map(function(z,i){return '<i style="width:'+(z/zt*100)+'%;background:'+zC[i]+'"></i>'}).join('')+'</div><div class="legendrow">'+s.zones.map(function(z,i){return '<div><span class="dot" style="background:'+zC[i]+'"></span>'+zN[i]+'<b>'+fDur(z)+'</b></div>'}).join('')+'</div><div style="margin-top:12px"><button class="btn soft sm" type="button" id="repInfo">How Shred works</button></div></div></div>';
@@ -1201,6 +1261,8 @@ function showReport(rerender){
   $$('.pdfbtn').forEach(function(x){x.onclick=savePdf});syncPdfBtn();
   $$('.sharebtn').forEach(function(x){x.onclick=function(){shareDay(x)}});
   $('#repGroup').hidden=!CLOUD;$('#repGroup').onclick=openGroups;
+  var rpb=$('#repReplay');if(rpb)rpb.onclick=function(){openReplay({rz:rz,track:trackOfDay(),events:evs,date:date})};
+  PDFCTX.track=trackOfDay();
   $('#repInfo').onclick=openStrainInfo;$('#repBack').onclick=function(){show('day');refreshDay()};
   $('#repNew').onclick=function(){newDay();show('day');refreshDay()};
   $('#repMtn').onclick=function(){S.editing=false;show('onboard');goStep(4)};
@@ -1447,7 +1509,8 @@ var METRICS={
   strain:{n:'Shred',v:function(s){return s.strain},f:function(v){return Math.round(v)+''}},
   vert:{n:'Vertical',v:function(s){return s.vertM},f:function(v){return fElev(v)}},
   runs:{n:'Runs',v:function(s){return s.runs},f:function(v){return v+''}},
-  kcal:{n:'Calories',v:function(s){return s.kcal},f:function(v){return Math.round(v).toLocaleString()+' kcal'}}
+  kcal:{n:'Calories',v:function(s){return s.kcal},f:function(v){return Math.round(v).toLocaleString()+' kcal'}},
+  speed:{n:'Speed',v:function(s){return s.topMs||0},f:function(v){return v>0?fSpd(v):'No GPS'}}
 };
 function nickOf(){return S.nick||'Skier'}
 function initials(n){n=String(n||'?').trim();return(n.charAt(0)||'?').toUpperCase()}
@@ -1467,11 +1530,11 @@ function cloudSaveProfile(){
   if(!CLOUD)return;clearTimeout(saveT);
   saveT=setTimeout(function(){var r=profRow();CPROF={nick:r.nick,height:r.height_cm,weight:r.weight_kg,age:r.age,ability:r.ability,gear:r.gear,units:r.units,resortId:r.resort_id};SB.from('profiles').update(r).eq('id',UID).then(function(x){if(x.error)console.warn(x.error)})},1200);
 }
-function cloudSaveDay(h){
+function cloudSaveDay(h,track){
   if(!CLOUD||!h)return;var o=Object.assign({},h);
   CLOUDHIST=CLOUDHIST.filter(function(x){return x.id!==h.id}).concat([o]);
   var d=new Date(h.date||Date.now()),dd=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
-  SB.from('ski_days').upsert({user_id:UID,client_id:String(h.id),day_date:dd,resort_id:h.resortId||'unknown',summary:o,updated_at:new Date().toISOString()},{onConflict:'user_id,client_id'}).then(function(x){if(x.error)console.warn(x.error)});
+  SB.from('ski_days').upsert(Object.assign({user_id:UID,client_id:String(h.id),day_date:dd,resort_id:h.resortId||'unknown',summary:o,updated_at:new Date().toISOString()},track?{events:track}:{}),{onConflict:'user_id,client_id'}).then(function(x){if(x.error)console.warn(x.error)});
 }
 function allHist(){var m={};store.get('history',[]).concat(CLOUDHIST).forEach(function(h){m[h.id]=h});return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.date<b.date?-1:1})}
 function seasonOf(iso){var d=new Date(iso),y=d.getFullYear();return d.getMonth()>=9?y:y-1}
@@ -1618,7 +1681,7 @@ function openAccount(){
   var pk=$('#acPk');
   if(pk&&SB.auth.passkey){SB.auth.passkey.list().then(function(r){var n=(r&&r.data&&(r.data.passkeys||r.data).length)||0;var st=$('#acPkSt');if(st)st.textContent=n?'Face ID sign in is on for this account.':'Face ID is not set up yet. Without it you cannot sign back in after signing out.';pk.textContent=n?'Add Face ID on another device':'Turn on Face ID'}).catch(function(){})}
   if(pk)pk.onclick=async function(){pk.disabled=true;try{var r=await SB.auth.registerPasskey();if(r.error)throw r.error;closeSheet();toast('Face ID is on for this account')}catch(e){console.warn(e);toast(pkErr(e))}pk.disabled=false};
-  $('#acOut').onclick=async function(){closeSheet();closeGroup();await SB.auth.signOut();['profile','history','day','uid'].forEach(function(k){try{localStorage.removeItem('skiday.'+k)}catch(e){}});location.reload()};
+  $('#acOut').onclick=async function(){closeSheet();locStopShare(true);closeGroup();await SB.auth.signOut();['profile','history','day','uid'].forEach(function(k){try{localStorage.removeItem('skiday.'+k)}catch(e){}});location.reload()};
   $('#acSave').onclick=function(){S.nick=($('#acNick').value||'').trim().slice(0,20);persist();syncNav();closeSheet();toast('Saved')};
 }
 
@@ -1640,9 +1703,9 @@ function scoreDoc(g,memberId,nick,r,by){
 function dayEvents(){if(!S.day||S.day.active)return null;var ev=liveEvents().sort(function(a,b){return a.startMin-b.startMin});return ev.some(isRun)?ev:null}
 async function postScore(memberId,nick,prof,keepHr,by){
   var c=G.cur,g=c.g,evs=dayEvents();if(!evs)return;
-  var d=scoreDoc(g,memberId,nick,scoreWith(prof,evs,keepHr),by);
+  var sw=scoreWith(prof,evs,keepHr),r0top=sw.sm.top>0?Math.round(sw.sm.top*10)/10:0,d=scoreDoc(g,memberId,nick,sw,by);
   chk(await SB.rpc('post_score',{p_code:g.code,p_member_id:memberId,p_strain:d.strain,p_kcal:d.kcal,p_vert_m:d.vertM,p_dist_m:d.distM,p_runs:d.runs,
-    p_detail:{nick:d.nick,skiMin:d.skiMin,liftMin:d.liftMin,brkMin:d.brkMin,lv:d.lv,lvRuns:d.lvRuns,curve:d.curve,t0:d.t0,span:d.span,by:d.by}}));
+    p_detail:{nick:d.nick,topMs:by==='self'&&r0top>0?r0top:0,skiMin:d.skiMin,liftMin:d.liftMin,brkMin:d.brkMin,lv:d.lv,lvRuns:d.lvRuns,curve:d.curve,t0:d.t0,span:d.span,by:d.by}}));
 }
 
 /* row mapping */
@@ -1688,7 +1751,7 @@ async function crewFetch(code){
   }catch(e){console.warn(e);c.slow=true;renderGroup()}
 }
 function crewKick(){var c=G.cur;if(!c)return;clearTimeout(c.kt);c.kt=setTimeout(function(){crewFetch(c.code)},250)}
-function closeGroup(){stopReveal();var c=G.cur;if(!c)return;try{if(c.ch)SB.removeChannel(c.ch)}catch(e){}clearInterval(c.poll);clearTimeout(c.timer);clearTimeout(c.kt);clearTimeout(c.lt);G.cur=null}
+function closeGroup(){stopReveal();var c=G.cur;if(!c)return;if(!LOC.sharing)locLeave();try{if(c.ch)SB.removeChannel(c.ch)}catch(e){}clearInterval(c.poll);clearTimeout(c.timer);clearTimeout(c.kt);clearTimeout(c.lt);G.cur=null}
 function openGroup(code){
   closeGroup();
   var c=G.cur={code:code,g:null,members:[],scores:[],posted:null,metric:'strain',anim:false,prev:null,slow:false,lock:0,lt:null,refreshed:false};
@@ -1696,13 +1759,14 @@ function openGroup(code){
   c.timer=setTimeout(function(){if(!c.g){c.slow=true;renderGroup()}},10000);
   crewFetch(code);
   try{
-    c.ch=SB.channel('crew-'+code)
+    c.ch=SB.channel('crew-'+code,{config:{private:true}})
       .on('postgres_changes',{event:'*',schema:'public',table:'crews',filter:'code=eq.'+code},crewKick)
       .on('postgres_changes',{event:'*',schema:'public',table:'crew_members',filter:'crew_code=eq.'+code},crewKick)
       .on('postgres_changes',{event:'*',schema:'public',table:'crew_scores',filter:'crew_code=eq.'+code},crewKick)
       .subscribe();
   }catch(e){console.warn(e)}
   c.poll=setInterval(function(){if(document.visibilityState==='visible')crewFetch(code)},12000);
+  if(CLOUD)locJoin(code);
 }
 
 function renderGroups(){
@@ -1859,8 +1923,9 @@ function renderGroup(force){
     var pk=Object.keys(past).sort(function(a,b){return b-a});
     if(pk.length)h+='<details class="card pastd"><summary>Past days</summary>'+pk.map(function(r){var w=past[r].slice().sort(function(a,b){return b.strain-a.strain})[0];return '<div class="prow"><span>Day '+r+' · '+new Date(w.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</span><b>'+esc(w.nick)+' won with '+Math.round(w.strain)+'</b></div>'}).join('')+'</details>';
   }
+  h+='<div class="card loccard" id="locCard"></div>';
   if(!cap)h+='<div class="arow" style="margin-top:4px"><button class="btn ghost sm" type="button" id="gLeave">Leave this crew</button></div>';
-  el.innerHTML=h;wireGroup();
+  el.innerHTML=h;wireGroup();renderLoc();
 }
 function wireGroup(){
   var c=G.cur,g=c.g,mem=c.members;function on(id,fn){var e=$(id);if(e)e.onclick=fn}
@@ -1909,7 +1974,7 @@ function skierSheet(id){
   var c=G.cur;if(!c)return;var g=c.g,sc=c.scores.filter(function(s){return s.round===g.round}),s=sc.filter(function(x){return x.memberId===id})[0];if(!s)return;
   var rz=resortOf(g),sch=SCHEMES[rz.scheme],rank=sc.slice().sort(function(a,b){return b.strain-a.strain}).map(function(x){return x.memberId}).indexOf(id)+1,b=band(s.strain),mx=Math.max.apply(null,s.lv)||1;
   var h='<div class="zhead"><div class="mini-ring" style="width:104px;height:104px">'+ringSVG(s.strain,b.c,40,10)+'<div class="num"><div>'+Math.round(s.strain)+'<small>Shred</small></div></div></div><div><h2>'+esc(s.nick)+'</h2><p class="note">'+b.n+' · '+(rank===1?'1st':rank===2?'2nd':rank===3?'3rd':rank+'th')+' of '+sc.length+(s.by==='captain'?' · scored by the captain':'')+'</p></div></div>';
-  h+='<div class="qgrid" style="margin:14px 0"><div class="q"><span>Runs</span><b>'+s.runs+'</b></div><div class="q"><span>Vertical, est.</span><b>'+fElev(s.vertM)+'</b></div><div class="q"><span>Distance, est.</span><b>'+fDist(s.distM)+'</b></div><div class="q"><span>Calories</span><b>'+s.kcal.toLocaleString()+'<small>kcal</small></b></div><div class="q"><span>Ski time</span><b>'+fDur(s.skiMin)+'</b></div><div class="q"><span>Lifts and breaks</span><b>'+fDur(s.liftMin+s.brkMin)+'</b></div></div>';
+  h+='<div class="qgrid" style="margin:14px 0"><div class="q"><span>Runs</span><b>'+s.runs+'</b></div><div class="q"><span>Vertical, est.</span><b>'+fElev(s.vertM)+'</b></div><div class="q"><span>Distance, est.</span><b>'+fDist(s.distM)+'</b></div><div class="q"><span>Calories</span><b>'+s.kcal.toLocaleString()+'<small>kcal</small></b></div><div class="q"><span>Ski time</span><b>'+fDur(s.skiMin)+'</b></div>'+(s.topMs>0?'<div class="q"><span>Top speed</span><b>'+fSpd(s.topMs)+'</b></div>':'')+'<div class="q"><span>Lifts and breaks</span><b>'+fDur(s.liftMin+s.brkMin)+'</b></div></div>';
   h+='<p class="fieldlabel" style="margin-bottom:8px">Time on each trail level</p>'+sch.show.map(function(l){var m=s.lv[l-1]||0;return '<div class="drow"><span class="lvl">'+glyph(l,20)+'</span><div class="bar2"><i style="width:'+(m/mx*100)+'%;background:'+sch.colors[l-1]+'"></i></div><span>'+(m?fDur(m):'None')+'</span></div>'}).join('');
   if(s.curve&&s.curve.length>1)h+='<p class="fieldlabel" style="margin:12px 0 4px">Shred through the day</p>'+curveSVG(s.curve,s.span)+'<div class="axl"><span>'+fClock(s.t0)+'</span><span>'+fClock(s.t0+s.span)+'</span></div>';
   h+='<div style="margin-top:14px"><button class="btn primary" type="button" id="sheetClose">Close</button></div>';
@@ -1940,9 +2005,17 @@ function renderHistory(){
     var a=ss[ks[0]],b=ss[ks[1]],avA=a.strain/a.days,avB=b.strain/b.days;
     h+='<div class="card"><h2>Season over season</h2><p class="note" style="margin-bottom:12px">'+seasonLabel(ks[0])+' against '+seasonLabel(ks[1])+'</p><div class="cmp"><div><span>Days</span><b>'+a.days+'</b>'+pct(a.days,b.days)+'</div><div><span>Vertical</span><b>'+fElev(a.vert)+'</b>'+pct(a.vert,b.vert)+'</div><div><span>Avg Shred</span><b>'+Math.round(avA)+'</b>'+pct(avA,avB)+'</div></div></div>';
   }
+  var curS=seasonOf(new Date().toISOString()),wk=ss[curS]?curS:ks[0];
+  h=h.replace('</div></div>','</div><button class="btn primary sm" type="button" id="wrOpen">'+seasonLabel(wk)+' Wrapped</button></div>');
+  var mm={};hs.forEach(function(d){if(d.resortId)mm[d.resortId]=(mm[d.resortId]||0)+1});
+  var mk=Object.keys(mm).filter(function(id){return RESORTS.some(function(r){return r.id===id})}).sort(function(a,b){return mm[b]-mm[a]});
+  if(mk.length)h+='<div class="card"><h2>Trail checklists</h2><p class="note" style="margin-bottom:8px">How much of each mountain you have skied.</p><div class="hlist">'+mk.map(function(id){var rz=RESORTS.filter(function(r){return r.id===id})[0],o=TRC[id],c=o&&o.status==='ready'?cklCount(rz,o):null;return '<button type="button" class="hrow ckhrow" data-ck="'+id+'"><span class="hm"><b>'+esc(rz.name)+'</b><span>'+mm[id]+(mm[id]===1?' day':' days')+(c?' · '+c.done+' of '+c.total+' trails':'')+'</span></span><span class="chev" aria-hidden="true">›</span></button>'}).join('')+'</div></div>';
   h+='<div class="glist">'+ks.map(function(k){var o=ss[k];return '<div class="gcard sea"><span class="eyebrow">Season '+seasonLabel(k)+'</span><b>'+o.days+(o.days===1?' day':' days')+'</b><span class="meta">'+fElev(o.vert)+' vertical · '+o.runs+' runs</span><span class="meta">Average Shred '+Math.round(o.strain/o.days)+' · '+Math.round(o.kcal).toLocaleString()+' kcal</span></div>'}).join('')+'</div>';
-  h+='<div class="card"><h2>Every day</h2><div class="hlist">'+hs.slice().reverse().map(function(d){var bd=band(d.strain||0);return '<div class="hrow"><span class="hd">'+new Date(d.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+'</span><span class="hm"><b>'+esc(d.resort||'')+'</b><span>'+fElev(d.vertM||0)+' · '+(d.runs||0)+' runs</span></span><span class="hs" style="background:'+bd.c+'">'+Math.round(d.strain||0)+'</span></div>'}).join('')+'</div></div>';
+  h+='<div class="card"><h2>Every day</h2><div class="hlist">'+hs.slice().reverse().map(function(d){var bd=band(d.strain||0);return '<div class="hrow"><span class="hd">'+new Date(d.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+'</span><span class="hm"><b>'+esc(d.resort||'')+'</b><span>'+fElev(d.vertM||0)+' · '+(d.runs||0)+' runs</span></span><span class="hs" style="background:'+bd.c+'">'+Math.round(d.strain||0)+'</span>'+(d.hasTrack?'<button type="button" class="btn ghost sm hrp" data-rp="'+d.id+'">Replay</button>':'')+'</div>'}).join('')+'</div></div>';
   el.innerHTML=h;
+  var wo=$('#wrOpen');if(wo)wo.onclick=function(){openWrapped(wk)};
+  $$('#hist [data-ck]').forEach(function(b){b.onclick=function(){openChecklist(RESORTS.filter(function(r){return r.id===b.dataset.ck})[0])}});
+  $$('#hist [data-rp]').forEach(function(b){b.onclick=async function(){var d=hs.filter(function(x){return String(x.id)===b.dataset.rp})[0];b.disabled=true;var tr=await loadTrack(d);b.disabled=false;if(!tr){toast('Could not load that day\'s map');return}var rz=RESORTS.filter(function(r){return r.id===d.resortId})[0]||{name:d.resort,lat:null,lng:null,scheme:'na'};var ev=(d.rn||[]).length?replayEvents(d,tr):[];openReplay({rz:rz,track:tr,events:ev,date:new Date(d.date).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})})}});
 }
 
 /* ---------- Saved day: survives reloads ---------- */
@@ -1984,27 +2057,38 @@ var OFFICIAL={breck:'trails/breck.json'};
 var OSM_LV={novice:'G',easy:'G',intermediate:'B',advanced:'K',expert:'DK',freeride:'DK',extreme:'DK'};
 var CODE_NAME={G:'green',B:'blue',K:'black',DK:'double black',P:'park'};
 function tnorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/four/g,'4').replace(/[^a-z0-9]/g,'')}
-function tXY(lat,lng){return[(lng-TR.lng0)*Math.cos(TR.lat0*Math.PI/180)*111320,(lat-TR.lat0)*110540]}
-function codeToLvl(c){if(!c)return 0;if(c==='P')return 5;if(R.scheme==='eu')return c==='G'?1:c==='B'?2:3;return{G:1,B:2,K:3,DK:4}[c]||0}
-function codeLabel(c){if(R.scheme==='eu')return{G:'blue',B:'red',K:'black',DK:'black',P:'park'}[c]||'';return CODE_NAME[c]||''}
-function tPrep(w){return w.map(function(x){var p=x.g.map(function(q){return tXY(q[0],q[1])}),xs=p.map(function(a){return a[0]}),ys=p.map(function(a){return a[1]});
+function xyOf(o,lat,lng){return[(lng-o.lng0)*Math.cos(o.lat0*Math.PI/180)*111320,(lat-o.lat0)*110540]}
+function tXY(lat,lng){return xyOf(TR,lat,lng)}
+function schemeFor(rz){return(rz||R||{}).scheme||'na'}
+function codeToLvl(c,rz){if(!c)return 0;if(c==='P')return 5;if(schemeFor(rz)==='eu')return c==='G'?1:c==='B'?2:3;return{G:1,B:2,K:3,DK:4}[c]||0}
+function codeLabel(c,rz){if(schemeFor(rz)==='eu')return{G:'blue',B:'red',K:'black',DK:'black',P:'park'}[c]||'';return CODE_NAME[c]||''}
+function tPrep(w,o){return w.map(function(x){var p=x.g.map(function(q){return xyOf(o,q[0],q[1])}),xs=p.map(function(a){return a[0]}),ys=p.map(function(a){return a[1]});
   return{n:x.n,d:x.d,p:p,x0:Math.min.apply(null,xs),x1:Math.max.apply(null,xs),y0:Math.min.apply(null,ys),y1:Math.max.apply(null,ys)}})}
+/* One trail map per mountain, loaded once and kept for 30 days on the phone. */
+var TRC={};
+function trailObj(rz){
+  var o=TRC[rz.id];if(o&&o.status!=='error')return o;
+  o=TRC[rz.id]={id:rz.id,ways:null,official:null,status:'loading',lat0:rz.lat,lng0:rz.lng};
+  o.p=(async function(){
+    if(OFFICIAL[rz.id]){try{o.official=(await (await fetch(OFFICIAL[rz.id])).json()).trails}catch(e){}}
+    var key='skiday.pistes.'+rz.id,c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
+    if(c&&c.w&&Date.now()-c.t<30*864e5){o.ways=tPrep(c.w,o);o.status=c.w.length?'ready':'none';return o}
+    var q='[out:json][timeout:40];way["piste:type"="downhill"](around:9000,'+rz.lat+','+rz.lng+');out tags geom;';
+    var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'],j=null;
+    for(var i=0;i<hosts.length&&!j;i++){try{var r=await fetch(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok)j=await r.json()}catch(e){}}
+    if(!j){if(c&&c.w){o.ways=tPrep(c.w,o);o.status='ready'}else o.status='error';return o}
+    var w=(j.elements||[]).filter(function(e){return e.geometry&&e.geometry.length>1}).map(function(e){var t=e.tags||{};return{n:t.name||t['piste:name']||'',d:OSM_LV[t['piste:difficulty']]||'',g:e.geometry.map(function(p){return[+p.lat.toFixed(5),+p.lon.toFixed(5)]})}});
+    try{localStorage.setItem(key,JSON.stringify({t:Date.now(),w:w}))}catch(e){}
+    o.ways=tPrep(w,o);o.status=w.length?'ready':'none';return o;
+  })();
+  return o;
+}
+function getTrails(rz){if(!rz||rz.lat==null)return Promise.resolve(null);return trailObj(rz).p}
 async function trailsLoad(rz){
   if(!rz||rz.lat==null)return;
-  if(TR.id===rz.id&&(TR.status==='ready'||TR.status==='loading'))return;
-  TR={id:rz.id,ways:null,official:null,status:'loading',lat0:rz.lat,lng0:rz.lng};refreshGps();
-  var me=TR;
-  if(OFFICIAL[rz.id]){try{me.official=(await (await fetch(OFFICIAL[rz.id])).json()).trails}catch(e){}}
-  var key='skiday.pistes.'+rz.id,c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
-  if(c&&c.w&&Date.now()-c.t<30*864e5){if(TR!==me)return;me.ways=tPrep(c.w);me.status=c.w.length?'ready':'none';refreshGps();return}
-  var q='[out:json][timeout:40];way["piste:type"="downhill"](around:9000,'+rz.lat+','+rz.lng+');out tags geom;';
-  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'],j=null;
-  for(var i=0;i<hosts.length&&!j;i++){try{var r=await fetch(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok)j=await r.json()}catch(e){}}
-  if(TR!==me)return;
-  if(!j){me.status=c&&c.w?'ready':'error';if(c&&c.w)me.ways=tPrep(c.w);refreshGps();return}
-  var w=(j.elements||[]).filter(function(e){return e.geometry&&e.geometry.length>1}).map(function(e){var t=e.tags||{};return{n:t.name||t['piste:name']||'',d:OSM_LV[t['piste:difficulty']]||'',g:e.geometry.map(function(p){return[+p.lat.toFixed(5),+p.lon.toFixed(5)]})}});
-  try{localStorage.setItem(key,JSON.stringify({t:Date.now(),w:w}))}catch(e){}
-  me.ways=tPrep(w);me.status=w.length?'ready':'none';refreshGps();var rn=$('#runName');if(rn&&trailList().length)rn.placeholder='Start typing a trail name';
+  var o=trailObj(rz);if(R&&R.id===rz.id){TR=o;refreshGps()}
+  await o.p;
+  if(R&&R.id===rz.id){TR=o;refreshGps();refreshCkl();var rn=$('#runName');if(rn&&trailList().length)rn.placeholder='Start typing a trail name'}
 }
 function dSeg(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=t<0?0:t>1?1:t;var x=ax+t*dx-px,y=ay+t*dy-py;return Math.sqrt(x*x+y*y)}
 function dWay(P,w){var m=1e9;for(var i=1;i<w.p.length;i++){var d=dSeg(P[0],P[1],w.p[i-1][0],w.p[i-1][1],w.p[i][0],w.p[i][1]);if(d<m)m=d}return m}
@@ -2028,15 +2112,6 @@ function trailMatch(pts){
 
 
 /* trail picker: type a few letters of a real trail, pick it, its color fills in */
-function trailList(){
-  if(!R||TR.id!==R.id)return[];
-  if(TR._list)return TR._list;
-  var m={};
-  if(TR.official){Object.keys(TR.official).forEach(function(k){var o=TR.official[k];if(o[1]&&o[1]!=='P'&&o[1]!=='?')m[k]={n:o[0],c:o[1]}})}
-  else if(TR.ways){TR.ways.forEach(function(w){if(!w.n)return;var k=tnorm(w.n);if(!m[k]||(!m[k].c&&w.d))m[k]={n:w.n,c:w.d||''}})}
-  var L=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.n.localeCompare(b.n)});
-  if(L.length)TR._list=L;return L;
-}
 function attachTrailPicker(inp,onPick){
   if(!inp||inp._tp)return;inp._tp=true;
   var box=document.createElement('div');box.className='tsug';box.hidden=true;box.setAttribute('role','listbox');inp.insertAdjacentElement('afterend',box);
@@ -2061,6 +2136,328 @@ function wireTrailPickers(){
     var hd=$('#trk .runhead');if(hd&&l){var sc=schemeOf();hd.innerHTML=glyph(l,44)+'<div><b>'+sc.names[l-1]+'</b><span><i class="live"></i>Run in progress</span></div>'}
     toast(t.n+(l?', '+codeLabel(t.c):''));
   });
+}
+
+/* ======================================================================
+   Top speed, trail checklist, day replay, find my crew, Season Wrapped
+   ====================================================================== */
+
+/* ---------- Speed ---------- */
+function fSpd(ms){if(!(ms>0))return '';return S.units==='metric'?Math.round(ms*3.6)+' km/h':Math.round(ms*2.23694)+' mph'}
+function spdNum(ms){return S.units==='metric'?ms*3.6:ms*2.23694}
+function spdUnit(){return S.units==='metric'?'km/h':'mph'}
+/* A speed sample counts only with a good fix. Spikes are cut by taking the
+   middle of the last three samples, and anything over 45 m/s (100 mph) is dropped. */
+function gpsSpeedSample(run,s,c){
+  var v=null;
+  if(c.speed!=null&&c.speed>=0&&c.accuracy<=20)v=c.speed;
+  else{var w=null;for(var i=GPS.buf.length-1;i>=0;i--){if(s.t-GPS.buf[i].t>=4000){w=GPS.buf[i];break}}if(w&&c.accuracy<=20)v=hav(w,s)/((s.t-w.t)/1000)}
+  if(v==null||!(v<45))return;
+  run.sp=(run.sp||[]).concat([v]).slice(-3);
+  if(run.sp.length===3){var m=run.sp.slice().sort(function(a,b){return a-b})[1];if(m>(run.top||0))run.top=m}
+}
+
+/* ---------- Trail lists ---------- */
+function listOf(o){
+  if(!o)return[];if(o._list)return o._list;
+  var m={};
+  if(o.official){Object.keys(o.official).forEach(function(k){var x=o.official[k];if(x[1]&&x[1]!=='P'&&x[1]!=='?'&&!/^hike/i.test(x[0]))m[k]={k:k,n:x[0],c:x[1]}})}
+  else if(o.ways){o.ways.forEach(function(w){if(!w.n)return;var k=tnorm(w.n);if(!m[k]||(!m[k].c&&w.d))m[k]={k:k,n:w.n,c:w.d||''}})}
+  var L=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.n.localeCompare(b.n)});
+  if(L.length)o._list=L;return L;
+}
+function trailList(){if(!R||TR.id!==R.id)return[];return listOf(TR)}
+
+/* ---------- Trail checklist ---------- */
+function runNamesOf(evs){return evs.filter(function(e){return e.kind==='run'}).map(function(e){return[String(e.name||'').slice(0,60),e.lvl,Math.round(e.startMin*100)/100,Math.round(e.endMin*100)/100,e.topMs>0?Math.round(e.topMs*10)/10:0]})}
+function replayEvents(d){return(d.rn||[]).filter(function(r){return r[2]!=null}).map(function(r){return{kind:'run',name:r[0],lvl:r[1],startMin:r[2],endMin:r[3],topMs:r[4]||0}})}
+function skiedOn(rzId){
+  var m={};
+  function add(name,when){String(name||'').split(' into ').forEach(function(p){var k=tnorm(p);if(!k)return;var o=m[k]=m[k]||{n:0,last:0};o.n++;if(when>o.last)o.last=when})}
+  allHist().forEach(function(h){if(h.resortId!==rzId||!h.rn)return;var t=Date.parse(h.date)||0;h.rn.forEach(function(r){add(r[0],t)})});
+  if(S.day&&R&&R.id===rzId&&!allHist().some(function(h){return h.id===S.day.id})){liveEvents().forEach(function(e){if(e.kind==='run')add(e.name,Date.now())})}
+  return m;
+}
+function cklCount(rz,o){var L=listOf(o);if(!L.length)return null;var sk=skiedOn(rz.id),d=L.filter(function(t){return sk[t.k]}).length;return{done:d,total:L.length}}
+function refreshCkl(){
+  var el=$('#cklCard');if(!el||!R)return;
+  var o=TRC[R.id],c=o&&o.status==='ready'?cklCount(R,o):null;
+  if(!c){el.hidden=!(o&&o.status==='loading');el.innerHTML='<div class="gpsrow"><div><h2>Trail checklist</h2><p class="note">Loading the trail map.</p></div></div>';return}
+  el.hidden=false;var pc=Math.round(c.done/c.total*100);
+  el.innerHTML='<button type="button" class="cklbtn" id="cklOpen"><div class="cklring">'+ringSVG(pc,'var(--accent)',22,6)+'<b>'+pc+'%</b></div><div><h2>Ski all of '+esc(R.name)+'</h2><p class="note">'+c.done+' of '+c.total+' trails skied. Tap to see what is left.</p></div><span class="chev" aria-hidden="true">›</span></button>';
+  $('#cklOpen').onclick=function(){openChecklist(R)};
+}
+async function openChecklist(rz){
+  openSheet('<h2>'+esc(rz.name)+' checklist</h2><p class="note">Loading the trail map.</p><div style="margin-top:14px"><button class="btn ghost" type="button" id="sheetClose">Close</button></div>');
+  $('#sheetClose').onclick=closeSheet;
+  var o=await getTrails(rz),L=listOf(o);
+  if(!$('#sheet')||$('#sheet').hidden)return;
+  if(!L.length){openSheet('<h2>'+esc(rz.name)+' checklist</h2><p class="note">'+(o&&o.status==='error'?'Could not load the trail map. Try again with signal.':'This mountain has no named trails on the free trail map yet, so there is nothing to check off.')+'</p><div style="margin-top:14px"><button class="btn primary" type="button" id="sheetClose">Close</button></div>');$('#sheetClose').onclick=closeSheet;return}
+  var sk=skiedOn(rz.id),filt='all',q='';
+  var codes=schemeFor(rz)==='eu'?['G','B','K']:['G','B','K','DK'];
+  function draw(){
+    var done=L.filter(function(t){return sk[t.k]}).length,pc=Math.round(done/L.length*100);
+    var bars=codes.map(function(c){var all=L.filter(function(t){return t.c===c||(schemeFor(rz)==='eu'&&c==='K'&&t.c==='DK')});if(!all.length)return '';var d=all.filter(function(t){return sk[t.k]}).length,l=codeToLvl(c,rz);
+      return '<div class="drow"><span class="lvl">'+glyph(l,20)+'</span><div class="bar2"><i style="width:'+(d/all.length*100)+'%;background:'+SCHEMES[rz.scheme].colors[l-1]+'"></i></div><span>'+d+' of '+all.length+'</span></div>'}).join('');
+    var qq=tnorm(q),rows=L.filter(function(t){return(filt==='all'||(filt==='done')===!!sk[t.k])&&(!qq||tnorm(t.n).indexOf(qq)>=0)});
+    var list=rows.slice(0,400).map(function(t){var x=sk[t.k],l=codeToLvl(t.c,rz);return '<div class="ckrow'+(x?' done':'')+'"><span class="ckbox" aria-hidden="true">'+(x?'✓':'')+'</span>'+(l?glyph(l,18):'<span class="tq">?</span>')+'<span class="tn">'+esc(t.n)+'</span><small>'+(x?(x.n>1?x.n+' times':'Skied'):(t.c?codeLabel(t.c,rz):''))+'</small></div>'}).join('');
+    var h='<div class="zhead"><div class="mini-ring" style="width:104px;height:104px">'+ringSVG(pc,'#2A72B2',40,10)+'<div class="num"><div>'+pc+'<small>%</small></div></div></div><div><h2>Ski all of '+esc(rz.name)+'</h2><p class="note">'+done+' of '+L.length+' trails skied. Every run you log with a trail name checks one off.</p></div></div>';
+    h+='<div style="margin:12px 0 6px">'+bars+'</div>';
+    h+='<input class="search" id="ckQ" type="search" placeholder="Find a trail" aria-label="Find a trail" value="'+esc(q)+'"><div class="seg ckseg" id="ckF" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="'+(filt==='all')+'">All</button><button type="button" data-f="todo" aria-pressed="'+(filt==='todo')+'">To ski</button><button type="button" data-f="done" aria-pressed="'+(filt==='done')+'">Skied</button></div>';
+    h+='<div class="cklist">'+(list||'<p class="note">Nothing here yet.</p>')+'</div>';
+    h+='<p class="note" style="margin-top:10px">'+(o.official?'Trail names and colors from the resort\'s official run list.':'Trail names from OpenStreetMap. Colors can be off.')+' Trail map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p><div style="margin-top:12px"><button class="btn primary" type="button" id="sheetClose">Close</button></div>';
+    var sh=$('#sheet .sheetbody')||$('#sheet');
+    openSheet(h);$('#sheetClose').onclick=closeSheet;
+    var qi=$('#ckQ');qi.oninput=function(){q=qi.value;var pos=qi.selectionStart;draw();var n=$('#ckQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+    $$('#ckF button').forEach(function(b){b.onclick=function(){filt=b.dataset.f;draw()}});
+  }
+  draw();
+}
+
+/* ---------- Day track (for replay) ----------
+   Built from the GPS log: one point about every 3 seconds, as
+   [minute of the day, lat, lng, altitude m, speed m/s]. */
+function trackOfDay(){
+  var g=glogLoad();if(!g||!g.fixes||g.fixes.length<10||!S.day||g.day!==S.day.id)return null;
+  var out=[],prev=null;
+  g.fixes.forEach(function(f){
+    if(f[4]>40)return;
+    var p={t:f[0],lat:f[1],lng:f[2]},v=f[6];
+    if(v==null&&prev)v=hav(prev,p)/Math.max(1,(p.t-prev.t)/1000);
+    if(v==null||v>45)v=prev?prev.v:0;
+    out.push([Math.round(gpsMin(f[0])*100)/100,+f[1].toFixed(5),+f[2].toFixed(5),Math.round(f[3]),Math.round(v*10)/10]);
+    p.v=v;prev=p;
+  });
+  if(out.length>2400){var st=Math.ceil(out.length/2400);out=out.filter(function(_,i){return i%st===0||i===out.length-1})}
+  return out.length>=10?out:null;
+}
+function saveTrackLocal(id,tr){if(!tr)return;try{var ix=store.get('tracks',[]).filter(function(x){return x!==id});ix.push(id);while(ix.length>4){try{localStorage.removeItem('skiday.track.'+ix.shift())}catch(e){}}store.set('tracks',ix);localStorage.setItem('skiday.track.'+id,JSON.stringify(tr))}catch(e){}}
+async function loadTrack(h){
+  var t=null;try{t=JSON.parse(localStorage.getItem('skiday.track.'+h.id))}catch(e){}
+  if(t)return t;
+  if(!CLOUD)return null;
+  try{var r=await SB.from('ski_days').select('events').eq('user_id',UID).eq('client_id',String(h.id)).maybeSingle();var ev=r&&r.data&&r.data.events;return Array.isArray(ev)&&ev.length&&Array.isArray(ev[0])?ev:null}catch(e){return null}
+}
+
+/* ---------- Map drawing (shared by replay and find my crew) ---------- */
+var SPD=[[5,'#8FC3EA'],[10,'#3D8FD6'],[15,'#6A5ACD'],[20,'#E0794A'],[99,'#D23F31']];
+function spdColor(v){for(var i=0;i<SPD.length;i++)if(v<SPD[i][0])return SPD[i][1];return SPD[SPD.length-1][1]}
+function mapFrame(o,pts,padM){
+  var xs=[],ys=[];pts.forEach(function(p){var q=xyOf(o,p[0],p[1]);xs.push(q[0]);ys.push(q[1])});
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+  var pad=padM||Math.max(120,Math.max(x1-x0,y1-y0)*.12);x0-=pad;x1+=pad;y0-=pad;y1+=pad;
+  var w=x1-x0,h=y1-y0,W=1000,H=Math.round(Math.min(1300,Math.max(620,W*h/w)));
+  var sc=Math.min(W/w,H/h),ox=(W-w*sc)/2,oy=(H-h*sc)/2;
+  return{W:W,H:H,x0:x0,x1:x1,y0:y0,y1:y1,P:function(lat,lng){var q=xyOf(o,lat,lng);return[ox+(q[0]-x0)*sc,oy+(y1-q[1])*sc]},Pxy:function(q){return[ox+(q[0]-x0)*sc,oy+(y1-q[1])*sc]},sc:sc};
+}
+function trailsLayer(o,F,rz){
+  if(!o||!o.ways)return '';
+  var cols=SCHEMES[rz.scheme].colors;
+  return o.ways.filter(function(w){return w.x1>=F.x0&&w.x0<=F.x1&&w.y1>=F.y0&&w.y0<=F.y1}).map(function(w){
+    var l=codeToLvl(w.d,rz),c=l?cols[l-1]:'#9AAEC0';
+    return '<polyline points="'+w.p.map(function(q){var r=F.Pxy(q);return r[0].toFixed(1)+','+r[1].toFixed(1)}).join(' ')+'" fill="none" stroke="'+c+'" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }).join('');
+}
+
+/* ---------- Replay ---------- */
+var RP=null;
+async function openReplay(opt){
+  closeReplay();
+  var rz=opt.rz,tr=opt.track,evs=(opt.events||[]).filter(function(e){return e.kind==='run'});
+  var el=document.createElement('div');el.className='replay';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Day replay');
+  el.innerHTML='<div class="rphead"><div><p class="eyebrow">'+esc(rz.name)+' · '+esc(opt.date||'')+'</p><h2>Replay your day</h2></div><button class="btn ghost sm" type="button" id="rpClose">Close</button></div><div class="rpmap" id="rpMap"><p class="note">Loading the trail map.</p></div><div class="rpctl"><button class="btn primary sm" type="button" id="rpPlay" aria-label="Play">Play</button><input type="range" id="rpSlide" min="0" max="'+(tr.length-1)+'" value="0" aria-label="Time of day"></div><div class="rpread" id="rpRead" aria-live="polite"></div><div class="rplegend">'+SPD.map(function(x,i){var lo=i?SPD[i-1][0]:0;return '<span><i style="background:'+x[1]+'"></i>'+(i===SPD.length-1?Math.round(spdNum(lo))+'+':Math.round(spdNum(lo))+'-'+Math.round(spdNum(x[0])))+'</span>'}).join('')+'<span class="u">'+spdUnit()+'</span></div><div class="rpruns" id="rpRuns"></div><p class="note rpfine">Trail map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>';
+  document.body.appendChild(el);document.body.classList.add('rv-open');
+  RP={el:el,tr:tr,i:0,play:false,raf:0,sel:null,evs:evs,rz:rz};
+  $('#rpClose').onclick=closeReplay;el.addEventListener('keydown',function(e){if(e.key==='Escape')closeReplay()});
+  var o=await getTrails(rz).catch(function(){return null});
+  if(!RP||RP.el!==el)return;
+  RP.o=o||{lat0:rz.lat,lng0:rz.lng};if(RP.o.lat0==null){RP.o={lat0:tr[0][1],lng0:tr[0][2]}}
+  RP.F=mapFrame(RP.o,tr.map(function(p){return[p[1],p[2]]}));
+  RP.trails=trailsLayer(o,RP.F,rz);
+  function inRun(m){for(var k=0;k<evs.length;k++)if(m>=evs[k].startMin-.05&&m<=evs[k].endMin+.05)return evs[k];return null}
+  RP.runOf=tr.map(function(p){return inRun(p[0])});
+  var top=0;tr.forEach(function(p,i){if(RP.runOf[i]&&p[4]>top)top=p[4]});RP.top=top;
+  $('#rpRuns').innerHTML=evs.length?'<p class="fieldlabel">Runs</p>'+evs.map(function(e,k){var l=e.lvl;return '<button type="button" class="rprun" data-k="'+k+'">'+glyph(l,18)+'<span class="tn">'+esc(e.name)+'</span><small>'+fClock(e.startMin)+(e.topMs>0?' · '+fSpd(e.topMs):'')+'</small></button>'}).join(''):'';
+  $$('#rpRuns .rprun').forEach(function(b){b.onclick=function(){var e=evs[+b.dataset.k];RP.sel=RP.sel===e?null:e;$$('#rpRuns .rprun').forEach(function(x){x.setAttribute('aria-pressed',String(evs[+x.dataset.k]===RP.sel))});drawReplay(true);if(RP.sel){for(var i=0;i<tr.length;i++)if(tr[i][0]>=RP.sel.startMin){setRp(i);break}}}});
+  var sl=$('#rpSlide');sl.oninput=function(){stopPlay();setRp(+sl.value)};
+  $('#rpPlay').onclick=function(){if(RP.play){stopPlay();return}if(RP.i>=tr.length-1)setRp(0);RP.play=true;$('#rpPlay').textContent='Pause';var t0=performance.now(),i0=RP.i,dur=Math.max(8000,Math.min(30000,tr.length*12));(function f(n){if(!RP||!RP.play)return;var i=Math.min(tr.length-1,Math.round(i0+(n-t0)/dur*(tr.length-1)));setRp(i);if(i>=tr.length-1){stopPlay();return}RP.raf=requestAnimationFrame(f)})(t0)};
+  drawReplay(true);setRp(0);
+}
+function stopPlay(){if(!RP)return;RP.play=false;cancelAnimationFrame(RP.raf);var b=$('#rpPlay');if(b)b.textContent='Play'}
+function closeReplay(){if(!RP)return;stopPlay();try{RP.el.remove()}catch(e){}document.body.classList.remove('rv-open');RP=null}
+function drawReplay(){
+  var F=RP.F,tr=RP.tr,seg='',cur=null,lift='';
+  for(var i=1;i<tr.length;i++){
+    var a=F.P(tr[i-1][1],tr[i-1][2]),b=F.P(tr[i][1],tr[i][2]),run=RP.runOf[i]&&RP.runOf[i-1]===RP.runOf[i]?RP.runOf[i]:null;
+    var dim=RP.sel&&run!==RP.sel;
+    if(run)seg+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+spdColor(tr[i][4])+'" stroke-width="'+(RP.sel===run?9:6)+'" stroke-linecap="round"'+(dim?' stroke-opacity=".25"':'')+'/>';
+    else lift+=a[0].toFixed(1)+','+a[1].toFixed(1)+' '+b[0].toFixed(1)+','+b[1].toFixed(1)+' ';
+  }
+  var s0=F.P(tr[0][1],tr[0][2]);
+  $('#rpMap').innerHTML='<svg viewBox="0 0 '+F.W+' '+F.H+'" style="aspect-ratio:'+F.W+'/'+F.H+'" role="img" aria-label="Map of your day"><rect width="'+F.W+'" height="'+F.H+'" fill="var(--surface-2)"/>'+RP.trails+(lift?'<polyline points="'+lift+'" fill="none" stroke="var(--ink-3)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"'+(RP.sel?' stroke-opacity=".3"':'')+'/>':'')+seg+'<circle cx="'+s0[0].toFixed(1)+'" cy="'+s0[1].toFixed(1)+'" r="11" fill="#fff" stroke="var(--ink)" stroke-width="4"/><g id="rpDot"><circle r="22" fill="#2A72B2" fill-opacity=".22"/><circle r="11" fill="#2A72B2" stroke="#fff" stroke-width="4"/></g></svg>';
+}
+function setRp(i){
+  if(!RP)return;var tr=RP.tr;i=Math.max(0,Math.min(tr.length-1,i));RP.i=i;
+  var p=tr[i],q=RP.F.P(p[1],p[2]),d=$('#rpDot');if(d)d.setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')');
+  var sl=$('#rpSlide');if(sl&&+sl.value!==i)sl.value=i;
+  var run=RP.runOf[i];
+  $('#rpRead').innerHTML='<div><span>Time</span><b>'+fClock(p[0])+'</b></div><div><span>'+(run?'On':'Doing')+'</span><b>'+(run?esc(run.name):'Lift or break')+'</b></div><div><span>Speed</span><b>'+(fSpd(p[4])||'0 '+spdUnit())+'</b></div><div><span>Altitude</span><b>'+fElev(p[3])+'</b></div>';
+}
+
+function locPill(){var el=$('#gpsCard');if(!el)return;var o=$('#locPill');if(o)o.remove();if(!LOC.sharing)return;var p=document.createElement('div');p.id='locPill';p.className='locpill';p.innerHTML='<span><i class="gdot g-run"></i>Sharing your location with '+esc(locCrewName())+'</span><button class="lglink" type="button">Stop</button>';p.querySelector('button').onclick=function(){locStopShare()};el.appendChild(p)}
+/* ---------- Find my crew ----------
+   Live location goes over a private realtime channel that only members of
+   the crew can join (enforced by the database). Nothing is stored. Sharing
+   is off until you turn it on and stops when Corduroy closes. */
+var LOC={code:null,ch:null,ok:false,err:false,sharing:false,watch:null,me:null,peers:[],pin:null,lastPush:0,day:null,tick:null};
+function locJoin(code){
+  if(LOC.code===code&&LOC.ch)return;
+  if(LOC.sharing&&LOC.code!==code)locStopShare(true);
+  locLeave();LOC.code=code;LOC.ok=false;LOC.err=false;LOC.peers=[];
+  try{
+    LOC.ch=SB.channel('crewloc:'+code,{config:{private:true,presence:{key:UID}}});
+    LOC.ch.on('presence',{event:'sync'},function(){var st=LOC.ch.presenceState(),out=[];Object.keys(st).forEach(function(k){var a=st[k]||[];var p=a[a.length-1];if(p&&p.lat!=null)out.push(p)});LOC.peers=out;renderLoc()});
+    LOC.ch.subscribe(function(st){if(st==='SUBSCRIBED'){LOC.ok=true;LOC.err=false;if(LOC.sharing)locPush(true)}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){LOC.err=true}renderLoc()});
+  }catch(e){console.warn(e);LOC.err=true}
+  clearInterval(LOC.tick);LOC.tick=setInterval(renderLoc,30000);
+}
+function locLeave(){if(LOC.sharing)return;try{if(LOC.ch)SB.removeChannel(LOC.ch)}catch(e){}LOC.ch=null;LOC.code=null;LOC.ok=false;clearInterval(LOC.tick)}
+function locStartShare(){
+  if(!navigator.geolocation){toast('This browser cannot share your location');return}
+  LOC.sharing=true;LOC.day=new Date().toDateString();
+  LOC.watch=navigator.geolocation.watchPosition(function(p){
+    if(new Date().toDateString()!==LOC.day){locStopShare();toast('Location sharing stopped for the night');return}
+    LOC.me={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)};locPush(false);renderLoc();
+  },function(e){if(e.code===1){locStopShare(true);toast('Location is off for this site. Allow it in your browser settings.')}},{enableHighAccuracy:true,maximumAge:10000,timeout:30000});
+  renderLoc();refreshGps();
+}
+function locStopShare(silent){
+  if(LOC.watch!=null){try{navigator.geolocation.clearWatch(LOC.watch)}catch(e){}}
+  LOC.watch=null;LOC.sharing=false;LOC.me=null;LOC.pin=null;try{if(LOC.ch)LOC.ch.untrack()}catch(e){}
+  if(!G.cur||G.cur.code!==LOC.code)locLeave();
+  if(!silent)toast('Stopped sharing your location');renderLoc();refreshGps();
+}
+function locPush(force){
+  if(!LOC.ch||!LOC.ok||!LOC.sharing||!LOC.me)return;var n=Date.now();if(!force&&n-LOC.lastPush<15000)return;LOC.lastPush=n;
+  LOC.ch.track({uid:UID,nick:nickOf(),lat:+LOC.me.lat.toFixed(5),lng:+LOC.me.lng.toFixed(5),acc:LOC.me.acc,at:n,pin:LOC.pin||null}).catch(function(){});
+}
+function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'}
+function locCrewName(){var c=G.cur;if(c&&c.g&&c.code===LOC.code)return c.g.name;var g=(G.list||[]).filter(function(x){return x.code===LOC.code})[0];return g?g.name:'your crew'}
+function renderLoc(){
+  var el=$('#locCard'),c=G.cur;if(!el||!c||!c.g)return;
+  var rz=resortOf(c.g),mine=LOC.code===c.code;
+  var peers=mine?LOC.peers.filter(function(p){return p.uid!==UID}):[];
+  var pins=(mine?LOC.peers:[]).map(function(p){return p.pin}).filter(Boolean);if(LOC.pin&&mine)pins.push(LOC.pin);
+  var pin=pins.sort(function(a,b){return b.at-a.at})[0]||null;
+  var h='<div class="gpsrow"><div><h2>Find my crew</h2><p class="note">'+(LOC.sharing&&mine?'You are sharing your location with this crew. It stops when you close Corduroy.':'See where your crew is on the mountain. Only people in this crew can see it, and only while you share.')+'</p></div>'+(LOC.sharing&&mine?'<button class="btn ghost sm" type="button" id="locOff">Stop</button>':'<button class="btn primary sm" type="button" id="locOn">Share mine</button>')+'</div>';
+  if(mine&&LOC.err)h+='<p class="note" style="margin-top:8px">Could not connect to live locations. Check your signal.</p>';
+  var pts=peers.map(function(p){return[p.lat,p.lng]});if(LOC.me&&mine)pts.push([LOC.me.lat,LOC.me.lng]);if(pin)pts.push([pin.lat,pin.lng]);
+  if(pts.length){
+    var o=TRC[rz.id]&&TRC[rz.id].ways?TRC[rz.id]:{lat0:rz.lat!=null?rz.lat:pts[0][0],lng0:rz.lng!=null?rz.lng:pts[0][1]};
+    var F=mapFrame(o,pts,pts.length===1?700:null),dots='';
+    if(pin){var q=F.P(pin.lat,pin.lng);dots+='<g transform="translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')"><path d="M0 0 L-16 -34 A18 18 0 1 1 16 -34 Z" fill="#E0794A" stroke="#fff" stroke-width="4"/><circle cy="-40" r="7" fill="#fff"/></g>'}
+    peers.forEach(function(p,i){var q=F.P(p.lat,p.lng),old=Date.now()-p.at>10*60000;dots+='<g transform="translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')"'+(old?' opacity=".45"':'')+'><circle r="22" fill="#6A5ACD" stroke="#fff" stroke-width="5"/><text y="9" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="var(--font-b)">'+esc(initials(p.nick))+'</text><text y="54" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="7" paint-order="stroke" font-family="var(--font-b)">'+esc(p.nick)+'</text></g>'});
+    if(LOC.me&&mine){var m=F.P(LOC.me.lat,LOC.me.lng);dots+='<g transform="translate('+m[0].toFixed(1)+' '+m[1].toFixed(1)+')"><circle r="30" fill="#2A72B2" fill-opacity=".2"/><circle r="14" fill="#2A72B2" stroke="#fff" stroke-width="5"/></g>'}
+    h+='<div class="locmap"><svg viewBox="0 0 '+F.W+' '+F.H+'" style="aspect-ratio:'+F.W+'/'+F.H+'" role="img" aria-label="Map of your crew"><rect width="'+F.W+'" height="'+F.H+'" fill="var(--surface-2)"/>'+trailsLayer(TRC[rz.id],F,rz)+dots+'</svg></div>';
+  }
+  if(mine&&(peers.length||pin)){
+    h+='<div class="loclist">'+(pin?'<div class="locrow pinrow"><span class="pinic" aria-hidden="true"></span><span class="tn">Meet at '+esc(pin.label||'the pin')+'</span><small>'+esc(pin.by||'')+' · '+ago(pin.at)+(LOC.me?' · '+fAway(hav(LOC.me,pin)):'')+'</small></div>':'')+peers.map(function(p){return '<div class="locrow"><span class="lav">'+esc(initials(p.nick))+'</span><span class="tn">'+esc(p.nick)+'</span><small>'+ago(p.at)+(LOC.me?' · '+fAway(hav(LOC.me,p)):'')+'</small></div>'}).join('')+'</div>';
+  }else if(mine&&LOC.ok)h+='<p class="note" style="margin-top:8px">'+(LOC.sharing?'Nobody else in the crew is sharing right now.':'Nobody in the crew is sharing right now.')+'</p>';
+  if(LOC.sharing&&mine)h+='<div class="arow" style="margin-top:10px">'+(LOC.pin?'<button class="btn ghost sm" type="button" id="pinClear">Remove my pin</button>':'<button class="btn soft sm" type="button" id="pinDrop"'+(LOC.me?'':' disabled')+'>Drop a meet-up pin here</button>')+'</div>';
+  if(mine&&pts.length)h+='<p class="note rpfine">Trail map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>';
+  el.innerHTML=h;
+  var on=$('#locOn');if(on)on.onclick=function(){locJoin(c.code);locStartShare()};
+  var off=$('#locOff');if(off)off.onclick=function(){locStopShare()};
+  var pd=$('#pinDrop');if(pd)pd.onclick=function(){
+    openSheet('<h2>Drop a meet-up pin</h2><p class="note" style="margin-bottom:10px">Your crew sees a pin at your spot right now. Add where it is so they can find it.</p><label class="fieldlabel" for="pinLbl">Where is it?</label><input class="search" id="pinLbl" type="text" maxlength="40" placeholder="Base of the Colorado SuperChair"><div class="arow" style="margin-top:12px"><button class="btn primary" type="button" id="pinGo">Drop pin</button><button class="btn ghost" type="button" id="sheetClose">Cancel</button></div>');
+    $('#sheetClose').onclick=closeSheet;$('#pinGo').onclick=function(){LOC.pin={lat:+LOC.me.lat.toFixed(5),lng:+LOC.me.lng.toFixed(5),label:($('#pinLbl').value||'').trim().slice(0,40)||'my spot',by:nickOf(),at:Date.now()};closeSheet();locPush(true);renderLoc();toast('Pin dropped for your crew')};
+  };
+  var pc=$('#pinClear');if(pc)pc.onclick=function(){LOC.pin=null;locPush(true);renderLoc()};
+  if(rz.lat!=null&&!TRC[rz.id])getTrails(rz).then(function(){renderLoc()});
+}
+
+/* ---------- Season Wrapped ---------- */
+async function crewWinsFor(season){
+  if(!CLOUD)return null;
+  try{
+    var cr=chk(await SB.from('crews').select('code,round,status'));if(!cr||!cr.length)return null;
+    var codes=cr.map(function(x){return x.code}),cur={};cr.forEach(function(x){cur[x.code]=x});
+    var sc=chk(await SB.from('crew_scores').select('crew_code,round,member_id,strain,posted_at').in('crew_code',codes))||[];
+    var grp={};sc.forEach(function(r){if(seasonOf(r.posted_at)!==season)return;var c=cur[r.crew_code];if(!(r.round<c.round||c.status==='revealed'))return;var k=r.crew_code+'#'+r.round;(grp[k]=grp[k]||[]).push(r)});
+    var days=0,wins=0,pod=0;Object.keys(grp).forEach(function(k){var a=grp[k];if(a.length<2)return;var me=a.filter(function(r){return r.member_id===UID})[0];if(!me)return;days++;var rk=a.filter(function(r){return Number(r.strain)>Number(me.strain)}).length+1;if(rk===1)wins++;if(rk<=3)pod++});
+    return days?{days:days,wins:wins,podiums:pod}:null;
+  }catch(e){console.warn(e);return null}
+}
+function wrapStats(season){
+  var hs=allHist().filter(function(h){return seasonOf(h.date)===season});if(!hs.length)return null;
+  var w={season:season,days:hs.length,vert:0,dist:0,runs:0,kcal:0,ski:0,mtn:{},trail:{},top:0,topWhere:null,big:null,best:null};
+  hs.forEach(function(h){w.vert+=h.vertM||0;w.dist+=h.distM||0;w.runs+=h.runs||0;w.kcal+=h.kcal||0;w.ski+=h.skiMin||0;w.mtn[h.resort||'?']=(w.mtn[h.resort||'?']||0)+1;
+    if(!w.big||(h.vertM||0)>w.big.vertM)w.big=h;if(!w.best||(h.strain||0)>w.best.strain)w.best=h;
+    if(h.topMs>w.top){w.top=h.topMs;w.topWhere=(h.topRun?h.topRun+', ':'')+(h.resort||'')}
+    (h.rn||[]).forEach(function(r){String(r[0]).split(' into ').forEach(function(p){if(/ run \d+$/.test(p))return;var k=tnorm(p);if(!k)return;var o=w.trail[k]=w.trail[k]||{n:p,c:0};o.c++})})});
+  var tk=Object.keys(w.trail).sort(function(a,b){return w.trail[b].c-w.trail[a].c})[0];w.fav=tk?w.trail[tk]:null;
+  var mk=Object.keys(w.mtn).sort(function(a,b){return w.mtn[b]-w.mtn[a]});w.home=mk[0];w.mtns=mk.length;
+  return w;
+}
+function wrapDate(iso){return new Date(iso).toLocaleDateString(undefined,{month:'long',day:'numeric'})}
+async function openWrapped(season){
+  var w=wrapStats(season);if(!w){toast('Finish a day this season to get your Wrapped');return}
+  var el=document.createElement('div');el.className='wrap';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Season Wrapped');
+  document.body.appendChild(el);document.body.classList.add('rv-open');
+  el.innerHTML='<div class="wrbody"><p class="wrey">Corduroy Wrapped</p><div class="wrbig">'+seasonLabel(season)+'</div><p class="wrsub">Pulling your season together</p></div>';
+  var crew=await crewWinsFor(season);
+  var ev=w.vert/8849,sl=[];
+  sl.push({k:'Your season',big:seasonLabel(season),sub:w.days+(w.days===1?' day':' days')+' on snow at '+w.mtns+(w.mtns===1?' mountain':' mountains')+'. Here is how it went.'});
+  sl.push({k:'You dropped',big:Math.round(eNum(w.vert)).toLocaleString()+'<small> '+eUnit()+'</small>',sub:ev>=.1?'That is '+(ev>=1?ev.toFixed(1)+' Mount Everests':Math.round(ev*100)+'% of Mount Everest')+' of vertical.':'That is '+(w.vert/443).toFixed(1)+' Empire State Buildings, top to bottom.'});
+  sl.push({k:'You skied',big:w.runs+'<small> runs</small>',sub:w.fav&&w.fav.c>1?'Your favorite was '+esc(w.fav.n)+', '+w.fav.c+' times.':'About '+fDist(w.dist)+' of snow under your skis.'});
+  if(w.top>0)sl.push({k:'Top speed',big:Math.round(spdNum(w.top))+'<small> '+spdUnit()+'</small>',sub:'Clocked on '+esc(w.topWhere||'the mountain')+'.'});
+  sl.push({k:'Biggest day',big:wrapDate(w.big.date),sub:Math.round(eNum(w.big.vertM)).toLocaleString()+' '+eUnit()+' at '+esc(w.big.resort||'')+(w.best===w.big?', with your best Shred of '+Math.round(w.best.strain):'. Your best Shred was '+Math.round(w.best.strain)+' on '+wrapDate(w.best.date))+'.'});
+  if(crew)sl.push({k:'With your crew',big:crew.wins+'<small> '+(crew.wins===1?'win':'wins')+'</small>',sub:'You raced your crew on '+crew.days+(crew.days===1?' day':' days')+' and finished on the podium '+crew.podiums+(crew.podiums===1?' time':' times')+'.'});
+  sl.push({k:'You burned',big:Math.round(w.kcal).toLocaleString()+'<small> kcal</small>',sub:w.kcal>=285?'About '+Math.round(w.kcal/285)+(Math.round(w.kcal/285)===1?' slice':' slices')+' of pizza. You earned them.':'A warm-up for bigger days.'});
+  sl.push({k:'Home mountain',big:esc(w.home),sub:w.mtn[w.home]+(w.mtn[w.home]===1?' day':' days')+' there this season.',last:true});
+  var i=0;
+  function draw(){
+    var s=sl[i];
+    el.innerHTML='<div class="wrbars">'+sl.map(function(_,k){return '<i class="'+(k<i?'d':k===i?'c':'')+'"></i>'}).join('')+'</div><button class="rvskip" type="button" id="wrX">Close</button><div class="wrbody" aria-live="polite"><p class="wrey">'+s.k+'</p><div class="wrbig">'+s.big+'</div><p class="wrsub">'+s.sub+'</p>'+(s.last?'<div class="arow wract"><button class="btn primary" type="button" id="wrShare">Share my season</button><button class="btn ghost wrghost" type="button" id="wrAgain">Watch again</button></div>':'')+'</div><button class="wrnav wrprev" type="button" aria-label="Previous"></button><button class="wrnav wrnext" type="button" aria-label="Next"></button>';
+    $('#wrX').onclick=close;$('.wrprev',el).onclick=function(){if(i>0){i--;draw()}};$('.wrnext',el).onclick=function(){if(i<sl.length-1){i++;draw()}};
+    var sh=$('#wrShare');if(sh)sh.onclick=function(){shareWrapped(w,crew,sh)};var ag=$('#wrAgain');if(ag)ag.onclick=function(){i=0;draw()};
+  }
+  function close(){el.remove();document.body.classList.remove('rv-open')}
+  el.tabIndex=-1;el.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='ArrowRight'&&i<sl.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i>0){i--;draw()}});
+  draw();try{el.focus()}catch(e){}
+}
+async function shareWrapped(w,crew,btn){
+  btn.disabled=true;
+  try{
+    try{await Promise.all([document.fonts.load('600 80px Outfit'),document.fonts.load('700 40px "DM Sans"')])}catch(e){}
+    var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+    var FD='Outfit, -apple-system, "Segoe UI", sans-serif',FB='"DM Sans", -apple-system, "Segoe UI", sans-serif';
+    var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2A72B2');g.addColorStop(.6,'#173F66');g.addColorStop(1,'#0C2338');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(255,255,255,.06)';for(var k=0;k<14;k++){x.beginPath();x.ellipse(W/2,H+200,900-k*55,700-k*40,0,Math.PI,2*Math.PI);x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.06)';x.stroke()}
+    x.textAlign='left';x.fillStyle='#BFDDF7';x.font='700 34px '+FB;x.fillText('CORDUROY WRAPPED',90,170);
+    x.fillStyle='#fff';x.font='600 120px '+FD;x.fillText(seasonLabel(w.season),90,300);
+    x.fillStyle='#BFDDF7';x.font='500 40px '+FB;x.fillText(w.days+(w.days===1?' day':' days')+' · '+w.mtns+(w.mtns===1?' mountain':' mountains'),90,370);
+    x.fillStyle='#F3C969';x.font='600 170px '+FD;x.fillText(Math.round(eNum(w.vert)).toLocaleString(),90,600);
+    x.fillStyle='#fff';x.font='700 40px '+FB;x.fillText(eUnit()==='ft'?'FEET OF VERTICAL':'METERS OF VERTICAL',90,660);
+    var ev=w.vert/8849;x.fillStyle='#BFDDF7';x.font='500 36px '+FB;if(ev>=.1)x.fillText(ev>=1?ev.toFixed(1)+' Mount Everests':Math.round(ev*100)+'% of Mount Everest',90,715);
+    var tiles=[['Runs',String(w.runs)],['Calories',Math.round(w.kcal).toLocaleString()]];
+    if(w.top>0)tiles.push(['Top speed',Math.round(spdNum(w.top))+' '+spdUnit()]);
+    if(crew)tiles.push(['Crew wins',String(crew.wins)]);
+    if(tiles.length<4)tiles.push(['Best Shred',String(Math.round(w.best.strain))]);
+    var tw=(W-180-30)/2,th=180;
+    tiles.slice(0,4).forEach(function(t,i){var px=90+(i%2)*(tw+30),py=800+Math.floor(i/2)*(th+30);rr(x,px,py,tw,th,36);x.fillStyle='rgba(255,255,255,.12)';x.fill();
+      x.fillStyle='#BFDDF7';x.font='700 30px '+FB;x.fillText(t[0].toUpperCase(),px+40,py+62);x.fillStyle='#fff';x.font='600 70px '+FD;x.fillText(t[1],px+40,py+140)});
+    var ly=1270;
+    function line(lbl,val){x.fillStyle='#BFDDF7';x.font='700 30px '+FB;x.fillText(lbl.toUpperCase(),90,ly);x.fillStyle='#fff';x.font='600 52px '+FD;var v=val;while(x.measureText(v).width>W-180&&v.length>4)v=v.slice(0,-2);if(v!==val)v=v.slice(0,-1)+'…';x.fillText(v,90,ly+64);ly+=150}
+    line('Home mountain',w.home);
+    if(w.fav&&w.fav.c>1)line('Favorite run',w.fav.n+' · '+w.fav.c+' times');
+    line('Biggest day',wrapDate(w.big.date)+' · '+Math.round(eNum(w.big.vertM)).toLocaleString()+' '+eUnit());
+    x.textAlign='center';x.fillStyle='rgba(255,255,255,.85)';x.font='700 32px '+FB;x.fillText('Tracked with Corduroy',W/2,1850);
+    var blob=await new Promise(function(r){cv.toBlob(r,'image/png')}),nm='Corduroy Wrapped '+seasonLabel(w.season)+'.png',file=new File([blob],nm,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'My ski season'})}catch(e){if(e&&e.name!=='AbortError')throw e}}
+    else{await DL.save({filename:nm,data:blob});toast('Image saved')}
+  }catch(e){console.warn(e);toast('Could not make the image')}
+  btn.disabled=false;
 }
 
 /* ---------- GPS auto tracking ----------
@@ -2102,7 +2499,7 @@ function gpsFix(p){
   if(c.accuracy>50){GPS.state='wait';refreshGps();return}
   var s={t:t,lat:c.latitude,lng:c.longitude,alt:c.altitude};
   GPS.buf.push(s);while(GPS.buf.length&&GPS.buf[0].t<t-90000)GPS.buf.shift();
-  if(GPS.run){var lp=GPS.run.last;GPS.run.dist+=hav(lp,s);GPS.run.minAlt=Math.min(GPS.run.minAlt,s.alt);GPS.run.last=s;GPS.run.lastT=t;if(t-GPS.run.ptT>=2000){GPS.run.pts.push([s.lat,s.lng]);GPS.run.ptT=t}}
+  if(GPS.run){var lp=GPS.run.last;GPS.run.dist+=hav(lp,s);GPS.run.minAlt=Math.min(GPS.run.minAlt,s.alt);GPS.run.last=s;GPS.run.lastT=t;if(t-GPS.run.ptT>=2000){GPS.run.pts.push([s.lat,s.lng]);GPS.run.ptT=t}gpsSpeedSample(GPS.run,s,c)}
   /* motion over the last 20 seconds */
   var w=null;for(var i=0;i<GPS.buf.length;i++){if(GPS.buf[i].t>=t-20000){w=GPS.buf[i];break}}
   var cand='still';
@@ -2133,13 +2530,14 @@ function gpsEndRun(endT){
   if(tm&&codeToLvl(tm.code))lvl=codeToLvl(tm.code);
   if(d.lastEnd!=null&&st<d.lastEnd)st=d.lastEnd+.01;
   addGap(st);
-  var e=pushEv({kind:'run',lvl:lvl,name:(tm&&tm.name)||shortName(lvl)+' run '+(runCount()+1),startMin:st,endMin:Math.max(st+.3,en),hr:0,distOv:Math.round(dist),dropOv:Math.round(drop),gps:true,trail:tm&&tm.name||null,trailSrc:tm?tm.src:null});
+  var e=pushEv({kind:'run',lvl:lvl,name:(tm&&tm.name)||shortName(lvl)+' run '+(runCount()+1),startMin:st,endMin:Math.max(st+.3,en),hr:0,distOv:Math.round(dist),dropOv:Math.round(drop),gps:true,gpsTop:r.top>0?Math.round(r.top*10)/10:0,trail:tm&&tm.name||null,trailSrc:tm?tm.src:null});
   d.lastEnd=e.endMin;finalizeEvent(e);GPS.logged++;var gl=glogLoad();gl.runs.push({start:r.startT,end:endT,drop:Math.round(drop),dist:Math.round(dist),lvl:lvl,trail:tm});glogSave(true);refreshDay();
   toast(tm&&tm.name?e.name+', '+codeLabel(tm.code)+(tm.src==='official'?'':' (map color)')+': '+fMS(e.endMin-e.startMin)+', '+fElev(drop)+' down':e.name+' logged by GPS: '+fMS(e.endMin-e.startMin)+', '+fElev(drop)+' down. Tap Edit to change the color.');
 }
 function trailNote(){if(TR.id!==(R&&R.id))return '';if(TR.status==='loading')return 'Loading the trail map.';if(TR.status==='ready')return 'Runs get real trail names'+(TR.official?' and official colors':'')+'. Trail map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.';if(TR.status==='error')return 'Could not load the trail map, so runs get colors from steepness.';return 'No trail map for this mountain, so runs get colors from steepness.'}
 function refreshGps(){
   var el=$('#gpsCard');if(!el)return;
+  setTimeout(locPill,0);
   if(!GPS.on){
     var hasLog=glogLoad().fixes.length>0;
     el.innerHTML='<div class="gpsrow"><div><h2>Auto tracking</h2><p class="note">Uses GPS to log each run on its own while Corduroy is open. You can still use the buttons below.</p></div><button class="btn primary sm" type="button" id="gpsOn">Turn on</button></div>'+(hasLog?'<button class="lglink gpslog" type="button" id="gpsLog">Send today\'s GPS log</button>':'');
@@ -2187,7 +2585,7 @@ async function buildShareCard(c){
   x.font='700 40px '+FB;var bw=x.measureText(b.n).width+80;rr(x,cx-bw/2,cy+R+48,bw,76,38);x.fillStyle=b.c;x.fill();x.fillStyle='#fff';x.fillText(b.n,cx,cy+R+100);
   /* stats */
   var big=runs.slice().sort(function(a,c2){return c2.dropM-a.dropM})[0];
-  var tiles=[['Vertical',Math.round(eNum(s.vert)).toLocaleString()+' '+eUnit()],['Runs',String(runs.length)],['Calories',Math.round(s.kcal).toLocaleString()],['Ski time',fDur(s.ski)]];
+  var tiles=[['Vertical',Math.round(eNum(s.vert)).toLocaleString()+' '+eUnit()],['Runs',String(runs.length)],['Calories',Math.round(s.kcal).toLocaleString()],s.top>0?['Top speed',fSpd(s.top)]:['Ski time',fDur(s.ski)]];
   var tx=90,ty=1140,tw=(W-180-30)/2,th=170;
   tiles.forEach(function(t,i){var px=tx+(i%2)*(tw+30),py=ty+Math.floor(i/2)*(th+30);rr(x,px,py,tw,th,36);x.fillStyle='rgba(255,255,255,.88)';x.fill();
     x.textAlign='left';x.fillStyle='#47627A';x.font='700 30px '+FB;x.fillText(t[0].toUpperCase(),px+40,py+60);
@@ -2240,7 +2638,7 @@ function init(){
   $('#brandHome').onclick=goHome;
   restoreDay();
   initCloud();
-  window.__ski={S:S,pickResort:pickResort,get R(){return R},trailMatch:trailMatch,trailsLoad:trailsLoad,get TR(){return TR}};
+  window.__ski={S:S,pickResort:pickResort,get R(){return R},trailMatch:trailMatch,trailsLoad:trailsLoad,get TR(){return TR},LOC:LOC,renderLoc:renderLoc,openWrapped:openWrapped,openChecklist:openChecklist,allHist:allHist,G:G,openReplay:openReplay};
 }
 init();
 })();
