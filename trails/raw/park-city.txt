@@ -1,0 +1,350 @@
+# www.parkcitymountain.com terrain status, 2026-12-16
+Bonanza|G
+Flat Iron|G
+Homerun (Full)|G
+Mid-Mountain|G
+Mid-Mountain Cutoff|G
+Shortline|G
+Woodside|G
+Blaster|B
+Comstock|B
+Georgeanna|B
+Hawkeye|B
+Jonesy's|B
+Lucky Boy|B
+Mid-Mountain Meadows|B
+Muckers|B
+Powder Monkey|B
+Red Fox|B
+Silver Queen|B
+10th Mountain|K
+Belmont|K
+Buckeye|K
+Pioneer|K
+Sampson|K
+Sundog|K
+Tycoon|K
+Berg's Bowl|DK
+Black Forest|DK
+Blueslip Bowl|DK
+McConkey's Bowl|DK
+Molly's|DK
+O-Zone|DK
+P-Zone|DK
+Pinyon Ridge|DK
+Pioneer Ridge|DK
+Puma Bowl|DK
+The Chutes|DK
+Little Kings|P
+Alley|B
+Apex Ridge|B
+EZ Street|B
+Lower Boa|B
+Spur|B
+Upper Apex Ridge|B
+Upper Boa|B
+Aplande|K
+Canis Lupus|K
+Devil's Friend|K
+Kestrel|K
+Rendezvous Bowl|K
+Rendezvous Ridge|K
+Renegade|K
+Snow Draw|K
+Thrasher|K
+Twister|K
+A-Chute|DK
+After Shock|DK
+Condor Woods|DK
+Five Trees|DK
+Funnel Cloud|DK
+High Peak|DK
+Junipers|DK
+Lone Pine|DK
+Murdock Bowl|DK
+One Hundred Turns|DK
+Renny's Ridge|DK
+Saddle Chutes|DK
+Sticks & Stones|DK
+Western Boundary|DK
+Whippets Chutes|DK
+Yard Sale|DK
+Alpenglow|B
+Apparition|B
+Backstreet|B
+Bliss|B
+Bugle Ridge Bypass|B
+Dawn|B
+Day Dream|B
+Déjà Vu|B
+Elk Dance|B
+Lazy Day|B
+McDonalds Meadow|B
+Mirage|B
+OO2|B
+Oops|B
+Panorama|B
+Reaper|B
+Sandman|B
+Snow Meadow|B
+Trance|B
+Twilight|B
+Whitewater|B
+Winter Way|B
+Boogeyman|K
+Bugle Ridge|K
+Chimera|K
+Fools Paradise|K
+Illusion|K
+Phantasm|K
+Pipe Dream|K
+Shadow Lands|K
+Sleeper|K
+Specter|K
+Blaise's Way|B
+Cascade|B
+Chrome Alley|B
+Copperhead|B
+Double Nickel|B
+Golden Spruce|B
+Lead Foot|B
+Mercury|B
+Mimi's Way|B
+Silver Streak|B
+Snowonder|B
+The Highway|B
+Tin Cup|B
+Upper White Pine|B
+White Pine|B
+Cobalt Woods|K
+Goldfinger|K
+Heavy Metal|K
+Iron Man|K
+Platinum Woods|K
+1st Bowl|DK
+6 Bells|DK
+Constellation|DK
+Dead Tree|DK
+Fortune Teller|DK
+Half Moon|DK
+Homelite|DK
+Indicator|DK
+Limelite|DK
+Lite's Out|DK
+Main Bowl|DK
+New Moon|DK
+Pinecone Bowl|DK
+Pinecone Ridge|DK
+Portuguese Gap|DK
+Quarter Moon|DK
+Rhino|DK
+Sam's Knob|DK
+Scott's Bowl|DK
+Shadow Ridge|DK
+Silver Cliff|DK
+Two Goons|DK
+War Zone|DK
+West Face|DK
+West Scott's Bowl|DK
+Broadway|G
+King Con Access|G
+Road to Thaynes Canyon|G
+Rosebud|G
+Chance|B
+Courchevel|B
+Eureka|B
+Gotcha Cut-Off|B
+High Card|B
+Hot Spot|B
+King Con Ridge|B
+King Con Run|B
+Liberty|B
+Monitor|B
+Shamus|B
+Silver Star|B
+Sitka|B
+Spiro|B
+Temptation|B
+Commitment|K
+C.B.'s Run|K
+Climax|K
+Combustion|K
+Ligety Split|K
+Picabo's|K
+Seldom Seen|K
+Vista|K
+Pick Axe|P
+Alley Cat|G
+Hidden Bear|G
+Mellow Moose|G
+Sweet Pea|G
+Upper Mainline|G
+Arrowhead|B
+Badger's Bypass|B
+Boomer|B
+Broken Arrow|B
+Doc's Run|B
+Echo|B
+Eclipse|B
+Flume|B
+Flying Salmon|B
+Hurricane Alley|B
+Kokopelli|B
+Lookout Ridge|B
+Mainline|B
+Outlaw|B
+Painted Horse|B
+Pine Draw|B
+Raptor Way|B
+Retreat|B
+Road D.O.|B
+Sixes|B
+Snow Dancer|B
+Spider Monkey|B
+Sunrise|B
+The Drain|B
+Thunder Rd.|B
+Tunnel of Fun|B
+Upper Lookout Ridge|B
+Willow Draw|B
+Badlands|K
+Black Hole|K
+Diablo|K
+Eagle|K
+Ecstasy|K
+Elk Ridge|K
+G-Force|K
+Gallery|K
+Golden Glades|K
+Grizzly|K
+Lynx|K
+Massacre|K
+Mine Shaft|K
+STH|K
+Shadows|K
+Silver Horse|K
+Silverado|K
+Silverado Bowl|K
+Super Fury|K
+The Aspens|K
+The Pines|K
+Tower|K
+Tree Time|K
+Tube|K
+Wapiti|K
+Transitions Terrain Park|P
+1/4 Load|G
+3/4 Load|G
+Blanche|G
+Bonanza Access|G
+Drift|G
+First Time Run|G
+Homerun (Lower)|G
+Stope|G
+Turtle Trail|G
+Upper First Time|G
+1/2 Load|B
+Alloy Alley|B
+Creole|B
+Dividend|B
+Heckler|B
+King's Crown|B
+Ladies' Slalom|B
+Lower Silver Skis|B
+PayDay Run|B
+Quit 'N Time|B
+RDR|B
+Silver Hollow|B
+Town Run|B
+Treasure Hollow|B
+Crescent|K
+Erika's Gold|K
+Men's Slalom|K
+Nail Driver|K
+Shaft|K
+Silver King|K
+Silver Skis|K
+Waterfall|K
+Widowmaker|K
+Willy's Run|K
+3 Kings|P
+Half Pipe|P
+Mini Pipe|P
+Pick 'N Shovel|P
+Another World|B
+Chicane|B
+Encore|B
+Escape|B
+Lower Crowning Glory|B
+Lower Harmony|B
+Middle Crowning Glory|B
+Peace|B
+Power Alley|B
+Red Pine Road|B
+Rhapsody|B
+Ripsaw|B
+Royal|B
+Sanctuary|B
+Serenity|B
+Showcase|B
+Silver Spur|B
+South Fork|B
+Tombstone Alley|B
+Upper Crowning Glory|B
+Upper Harmony|B
+Cloud 9|K
+Diamond Ridge|K
+Escapade Woods|K
+Lightning|K
+Mystic Pines|K
+Paradise|K
+Paradise Bowl|K
+Paradise Chutes|K
+Pinball Alley|K
+Sidewinder|K
+Solace|K
+The Drop|K
+Thunder|K
+Tranquility|K
+94 Turns|DK
+Aspen Grove|DK
+Charlie Brown|DK
+Deschutes|DK
+Dutch Hollow|DK
+End Zone|DK
+Fright Gully|DK
+Grande|DK
+Lower East Face|DK
+Magic Line|DK
+Moraine|DK
+Red Pine Chutes|DK
+Talus Garden|DK
+The Abyss|DK
+Upper East Face|DK
+Claimjumper|G
+Assessment|B
+Carbide Cut|B
+Detonator|B
+Hidden Splendor|B
+Jupiter Access|B
+Keystone|B
+Mel's Alley|B
+Parley's Park|B
+Powder Keg|B
+Short Fuse|B
+Single Jack|B
+Sunnyside|B
+TNT|B
+Thaynes Canyon|B
+Zeke's Road|B
+Double Jack|K
+Dynamite|K
+Fool's Gold|K
+Glory Hole|K
+Lost Prospector|K
+Mikey's|K
+Newport|K
+Prospector|K
+Thaynes|K
+The Hoist|K
+Motherlode Meadows|DK
