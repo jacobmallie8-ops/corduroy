@@ -1,0 +1,235 @@
+# www.deervalley.com mountain report, 2026-12-16
+Birdseye|B
+Black Forest|K
+Blue Ledge|K
+Edgar's Alley|B
+Emerald|K
+Evergreen|K
+Finis|K
+Fortune Teller|K
+Free Thinker|K
+Gilt Edge|G
+Grizzly|K
+Homeward Bound (Lower)|G
+Homeward Bound (Mid)|G
+Homeward Bound (Upper)|G
+Kebob|K
+Keno|B
+Legal Tender|B
+Little Reb|B
+Mayflower Bowl|K
+Mayflower Chutes|DK
+McHenry (Lower)|G
+McHenry (Mid)|G
+McHenry (Upper)|G
+Miners Delight|B
+Morning Star|K
+Nabob|B
+Narrow Gauge|K
+North Star|B
+Northern Light (Lower)|G
+Northern Light (Upper)|G
+Orient Express|K
+Ottobahn|B
+Paradise|K
+Peerless|K
+Perseverance|?
+Perseverance Bowl|K
+Rattler|K
+Reward|K
+Ruins Of Pompeii|K
+Seldom Seen|K
+Son of Rattler|K
+Star|B
+Stein's Way|K
+Sultan Connection|G
+Sunset|B
+Sunset Glade|K
+Thunderer|K
+Trainer|G
+Triangle Trees|K
+Tycoon|?
+Wizard|?
+All Right|B
+Corner Stone|B
+Dart|G
+Daylight|G
+Lady of the Lake|B
+Lake Shore|B
+Little Giant|G
+Lone Tree|B
+Lucky Find|G
+Mayflower Link|G
+Overlooked|B
+Prospect|G
+Road to Sultan|G
+Short Line|B
+Waterloo|B
+Yaup|B
+Argus|K
+Centennial|K
+Dakota|B
+Hillside|K
+Magnet (Lower)|K
+Magnet (Upper)|K
+Margus|K
+Pearl|G
+Walker|G
+Webster|G
+Bandana|G
+Banner|G
+Bluebell|B
+Boulder Bumps|B
+Custer|G
+DT's Trees|K
+Four Ply|K
+Gemini|B
+Guardsman Glade|K
+Gumby Glade|K
+Hawkeye|B
+Hidden Treasure|B
+Lily (Lower)|G
+Lily (Upper)|G
+Lost Boulder|B
+Lucky Jack|G
+Lucky Star|B
+Mountain Daisy|G
+Ontario (Lower)|G
+Ontario (Upper)|G
+Ontario Bowl|K
+Peeler|?
+Sidewinder|B
+Silver Buck (Lower)|B
+Silver Buck (Upper)|B
+Square Deal|K
+Star Gazer|B
+Three Ply|K
+Trump|G
+Woodside|G
+Age of Reason (Lower)|B
+Age of Reason (Mid)|B
+Age of Reason (Upper)|B
+Bet Your Boots|K
+Carbenite (Lower)|B
+Carbenite (Upper)|B
+Cataract|K
+Catch All (Lower)|K
+Catch All (Upper)|K
+Clipper (Lower)|G
+Clipper (Upper)|G
+Crown Prince|G
+Deep Enuf|K
+Dream|G
+Dream Meadow|G
+Exchange|G
+Fallon|B
+Free Will|?
+Golden Age|G
+Green Monster (Lower)|G
+Green Monster (Mid)|G
+Green Monster (Upper)|G
+Hellcat|K
+Humbug|B
+June Bug|G
+Nemesis|K
+Nondescript|K
+Ophelia|K
+Papa Joe|K
+Pay Rock|B
+Persistance|B
+Pinto|B
+Redemption|?
+Reliance|B
+Straddle Bug|B
+Trilby|B
+Ampheon|B
+Dispute|K
+Divide|B
+Minnow|G
+Nettie|G
+Niagara|B
+Olive Branch|G
+Pioche Access|B
+Uno|G
+Viola|G
+Anchor Trees|K
+Buckeye|K
+Conviction|K
+Daly Bowl|DK
+Daly Chutes|DK
+Domingo|K
+Empire Bowl|K
+Lady Morgan Bowl|K
+Nugget|B
+Ore Cart|B
+Orion|?
+Quincy Knoll|K
+Solace|B
+Supreme (Lower)|B
+Supreme (Upper)|B
+X-Files|K
+Zebra Trees|K
+Cascade|K
+Crescent|K
+Deer Hollow (Lower)|G
+Deer Hollow (Upper)|G
+Deertrail|G
+Dynamic|K
+Fairview|B
+Gnat's Eye|G
+Jordanelle|?
+Mountaineer|B
+Silver Hill|B
+Caledonia|B
+Evening Star|B
+Glencoe|K
+Good Luck|B
+Joker|B
+Klondyke|B
+Magnolia|G
+Matchless|B
+Mountain Monarch|B
+Pinafore|B
+Primrose|B
+Rebellion|K
+Spitfire|K
+Sure Thing|B
+To the Max|B
+Torpedo|B
+Tug of War (Lower)|G
+Tug of War (Upper)|G
+U Bet|G
+Welcome Stranger|K
+Big Stick (Lower)|?
+Big Stick (Upper)|B
+Champion|K
+Dew Drop|B
+Kimberly|B
+Know You Don't|K
+Last Chance|B
+Little Bell|G
+Little Kate|B
+Little Stick (Lower)|B
+Little Stick (Mid)|B
+Little Stick (Upper)|B
+Lucky Bill|K
+Lucky Bud|K
+Navigator|G
+Rising Star|B
+Roamer|B
+Rosebud|G
+Silver Dollar|G
+Silver Link|B
+Solid Muldoon|B
+Success|G
+Sunrise|B
+White Owl|K
+Wide West|G
+Yes You Do|K
+Conflict|K
+Eclipse|B
+Euclid|B
+Hill Yeah (Lower)|G
+Hill Yeah (Upper)|G
+Olympia|K
+Roaring Lion|B
