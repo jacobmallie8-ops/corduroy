@@ -2074,8 +2074,9 @@ function trailObj(rz){
     var key='skiday.pistes.'+rz.id,c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
     if(c&&c.w&&Date.now()-c.t<30*864e5){o.ways=tPrep(c.w,o);o.status=c.w.length?'ready':'none';return o}
     var q='[out:json][timeout:40];way["piste:type"="downhill"](around:9000,'+rz.lat+','+rz.lng+');out tags geom;';
-    var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'],j=null;
-    for(var i=0;i<hosts.length&&!j;i++){try{var r=await fetch(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok)j=await r.json()}catch(e){}}
+    /* Public OpenStreetMap servers get busy, so try three of them, twice. */
+    var hosts=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'],j=null;
+    for(var i=0;i<hosts.length*2&&!j;i++){if(i===hosts.length)await new Promise(function(res){setTimeout(res,4000)});try{var r=await fetch(hosts[i%hosts.length],{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok){var x=await r.json();if(x&&x.elements)j=x}}catch(e){}}
     if(!j){if(c&&c.w){o.ways=tPrep(c.w,o);o.status='ready'}else o.status='error';return o}
     var w=(j.elements||[]).filter(function(e){return e.geometry&&e.geometry.length>1}).map(function(e){var t=e.tags||{};return{n:t.name||t['piste:name']||'',d:OSM_LV[t['piste:difficulty']]||'',g:e.geometry.map(function(p){return[+p.lat.toFixed(5),+p.lon.toFixed(5)]})}});
     try{localStorage.setItem(key,JSON.stringify({t:Date.now(),w:w}))}catch(e){}
