@@ -1,0 +1,140 @@
+# www.sugarbush.com mountain report, 2026-12-16
+Allyn's Traverse|B
+Jester|B
+Lower Paradise|K
+Lower Ripcord|K
+Organgrinder|K
+Paradise|DK
+Paradise Extension|K
+Sigi's Ripcord|DK
+Spillsville|K
+Birdland|B
+Cat's Meow|B
+Coffee Run|G
+Domino|K
+Domino Chute|B
+Downspout|B
+Gondolier|G
+Header|B
+Heaven's Gate Traverse|B
+Lixi's Twist|K
+Lower Birdland|K
+Lower Domino|B
+Lower Downspout|B
+Lower Jester|B
+Lower Moonshine|B
+Lower Organgrinder|K
+Lower Snowball|B
+Lower Twist|K
+Moonshine|B
+Murphy's Glades|B
+Racer's Edge|B
+Snowball|B
+Spring Fling|B
+Spring Road|B
+Stein's Run|DK
+The Mall|K
+Valley House Traverse|B
+Bailout|B
+Castlerock Run|K
+Cotillion|K
+Hi & Lo Road|K
+Lift Line|DK
+Lower Castlerock Run|K
+Lower Lift Line|K
+Middle Earth|K
+Rumble|DK
+Runout|B
+Troll Road|B
+Birch Run|B
+Castlerock Connection|B
+Easy Rider|G
+First Time|G
+Hot Shot|B
+In Road|G
+Lower Hot Shot|B
+Lower Pushover|G
+Morning Star|K
+Out Road|G
+Out to Lunch|G
+Overshot|B
+Pushover|G
+Pushover Chute|B
+Second Thoughts|B
+Sleeper|B
+Sleeper Chutes|K
+Sleeper Road|B
+Slowpoke|B
+Sugarbear Forest|G
+Sugarbear Road|G
+Sunrise|K
+Village Run|B
+Waterfall|K
+Black Diamond|DK
+Bravo|K
+Crackerjack|G
+Cruiser|B
+Easy Does It|G
+Elbow|B
+Encore|K
+Exterminator|DK
+F.I.S.|DK
+Graduation|G
+Hammerhead|K
+Lookin' Good|B
+Lower Crackerjack|G
+Lower Elbow|B
+Lower Exterminator|K
+Lower F.I.S.|K
+Lower North Star|G
+Lower Rim Run|B
+Mainstream|G
+North Star|G
+Northridge Expressway|G
+Northway|G
+Panorama|B
+Riemergasse|G
+Rim Run|B
+Rob Roy|B
+Snowflake|G
+Southbound|K
+Spin Out|K
+Straight Shot|G
+Sugar Run|G
+The Cliffs|K
+Tumbler|K
+Upper Lookin' Good|B
+Way Back|B
+Which Way|B
+Brambles|B
+Inverness|B
+Semi-Tough|B
+Walt's Trail|G
+Big Birch|?
+Brambles Woods|?
+Bravinator Woods|?
+Bravo Woods|?
+Christmas Tree Woods|?
+Deeper Sleeper|?
+Eden|?
+Egan's Woods|?
+Ellen's Woods|?
+Exterminator Woods|?
+Fisher Cat|?
+Gangstas' Grotto|?
+Graduation Woods|?
+Grand Stand|?
+Lew's Line|?
+Lower Snowball Woods|?
+Moose Run Woods|?
+Race Course Woods|?
+Ruffed Up|?
+Sap Line|?
+Semi Tough Woods|?
+Stein's Woods|?
+Tumbler Woods|?
+Walt's Woods|?
+Way Back Woods|?
+Wild Turkey|?
+Witch Hazel|?
+Wood Lot|?
